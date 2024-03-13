@@ -6,7 +6,7 @@ import { useAuth } from "../context/AuthContext";
 import { useLocations } from "../context/LocationsContext";
 import { useTravels } from "../context/TravelsContext";
 import "../scss/Crearviaje.scss";
-import { IoAirplaneOutline, IoPersonOutline } from "react-icons/io5";
+import { IoAirplaneOutline, IoCloudyNight, IoPersonOutline } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
 
 function Crearviajepage() {
@@ -16,7 +16,7 @@ function Crearviajepage() {
   const { registerNewTravelFunc } = useTravels();
 
   const [value2, setValue2] = useState("");
-  const [value, setValue] = useState({ label: "", value: "" });
+  const [value, setValue] = useState(0);
   const [quantity, setQuantity] = useState("");
   const [companions, setCompanions] = useState(2);
   const [extra, setExtra] = useState("");
@@ -34,7 +34,6 @@ function Crearviajepage() {
     async function fetchData() {
       try {
         await getLocations_Transports();
-        data1 = locAndTransp?.locations;
       } catch (error) {}
     }
     fetchData();
@@ -48,8 +47,9 @@ function Crearviajepage() {
   };
 
   const handleInputChange = (event) => {
-    const newValue = event.target.value.replace(/[^0-9]/g, "");
-    setValue(`${newValue}`);
+    const value = event.target.value
+    const newValue = value.replace(/[^0-9]/g, "");
+    setValue(newValue);
     setQuantity(newValue);
   };
 
@@ -60,7 +60,7 @@ function Crearviajepage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (value2 == "") {
-      setValue2("1");
+      return alert("No ha seleccionado una locacion")
     } else {
       setValue2(value2);
     }
@@ -76,7 +76,7 @@ function Crearviajepage() {
     try {
       const newTravel = {
         id_user1,
-        id_location: parseInt(value2),
+        id_location: value2,
         travel_date,
         id_transportation: parseInt(newTypeTransportation()),
         expense: typeOfExpenses,
@@ -138,7 +138,7 @@ function Crearviajepage() {
                       <span className="spancosto">$</span>
                       <input
                         type="text"
-                        value={value ? value.value : ""}
+                        value={value ? value : ""}
                         onChange={handleInputChange}
                       />
                     </div>
@@ -217,16 +217,21 @@ function Crearviajepage() {
                             value={
                               typeTransportation ? typeTransportation.value : ""
                             }
-                            onChange={(e) =>
-                              setTypeTransportation(e.target.value)
+                            onChange={
+                              (e) => {setTypeTransportation(e.target.value)
+                              console.log(e.target.value)}
                             }
                           >
                             {data2
-                              ? data2.map((transport, i) => (
-                                  <option key={i} value={transport.transport}>
-                                    {transport.transport}
-                                  </option>
-                                ))
+                              ? data2.map((transport, i) => {
+                                if (transport.id != 5) {
+                                 return(
+                                    <option key={i} value={transport.id}>
+                                      {transport.transport}
+                                    </option>
+                                  )
+                                }
+                              })
                               : null}
                           </select>
                         </label>
