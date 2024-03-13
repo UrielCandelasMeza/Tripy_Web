@@ -1,0 +1,57 @@
+.mainContainerTravelUsers{
+    margin-inline-end: -40px;
+    cursor: pointer;
+}
+.divTravelUserCard {
+    height: 10rem;
+    min-width: 420px; 
+    border-radius: 10px;
+    background-color: rgb(100,204,197);
+    color: rgb(255,255,255);
+    margin-bottom: 45px;
+    padding: 15px;
+}
+
+.pTravelUserCardUserName {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.divOtherInfoTravelUsersCard p {
+    font-size: 13px;
+}
+
+.divCantPersonasTravelUsersCard {
+    display: flex;
+    margin-top: 5px;
+}
+
+.divCostTravelUsersCard {
+    margin-top: 5px;
+    display: flex;
+    margin-bottom: 5px;
+}
+
+.divBtnTravelUserCard {
+    margin-top: 13px;
+}
+
+.divBtnTravelUserCard .btnTravelUserCard {
+    display: inline-block;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      border-radius: 10px;
+      color: #fff;
+      background-color: #ff0000;
+      border: 2px solid #ff0000;
+      transition: background-color 0.3s, color 0.3s;;
+}
+
+.divBtnTravelUserCard .btnTravelUserCard:hover {
+    background-color: #fff;
+    color: #ff0000;
+}

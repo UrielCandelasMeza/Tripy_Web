@@ -1,0 +1,120 @@
+.generalContainer {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.divContentCrearviaje,
+.sideBarCrearviaje {
+    box-sizing: border-box;
+    display: inline-block;
+    vertical-align: top;
+}
+
+.sideBarCrearviaje {
+    background-color: #a0a0a0;
+}
+
+.divContentCrearviaje {
+    flex: 1;
+    margin-top: 50px;
+}
+
+.content {
+    flex: 1;
+    padding-left: 10vh;
+    padding-top: 2vh;
+
+}
+
+.title {
+    font-size: 32px;
+    font-weight: bold;
+    padding-bottom: 2vh;
+}
+
+.iconCrearviaje {
+    margin-right: 10px;
+}
+
+.costo-input-container input {
+    border: 1px solid #E2E2E2;
+    width: 20vh;
+    height: 35px;
+    border-radius: 6px;
+    flex: 1;
+    font-size: 18px;
+    padding: 10px;
+}
+
+.costo-input-container {
+    margin-bottom: 2vh;
+}
+
+.rounded-buttonCrearviaje {
+    padding: 1.5vh 2vh;
+    border-radius: 10px;
+    background-color: #64CCC5;
+    color: #fff;
+    font-size: 18px;
+    border: none;
+    cursor: pointer;
+    position: fixed;
+    top: 85%;
+    right: 10vh;
+}
+
+.textCrearviaje {
+    padding-top: 3.5vh;
+    padding-bottom: 1.5vh;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.text1Crearviaje {
+    padding-top: 3.5vh;
+    padding-bottom: 1.5vh;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.rounded-inputCrearviaje {
+    border-radius: 10px;
+    border: 1px solid #E2E2E2;
+    height: 20vh;
+    font-size: 18px;
+    width: 60vh;
+    position: relative;
+    padding: 10px;
+    padding-top: 5px;
+}
+
+
+.spancosto {
+    margin-right: 10px;
+}
+
+.radiobuttonGastos {
+    font-size: 18px;
+    margin-bottom: 10px;
+    input {
+        margin-right: 10px;
+    }
+}
+
+.spanNumusuarios {
+    margin-right: 10px;
+}
+
+.iconPerson {
+    font-size: 18px;
+}
+
+.divContentCrearviaje2 {
+    display: flex;
+}
+
+.selectTransport {
+    margin-top: 140px;
+}

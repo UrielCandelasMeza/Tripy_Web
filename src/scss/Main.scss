@@ -1,0 +1,68 @@
+.generalContainer {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.divContentMain,
+.sideBarMain {
+  box-sizing: border-box;
+  display: inline-block;
+  vertical-align: top;
+  flex-shrink: 0;
+}
+
+.divContentMain {
+  margin-top: 50px;
+  margin-left: 50px;
+  width: 75%;
+  flex-shrink: 1;
+}
+
+.searchBarMain {
+  width: 100%;
+
+}
+
+.divSearchInputMain {
+  padding: 15px;
+  border-radius: 10px;
+  background-color: rgb(245,246,250);
+  margin-top: 20px;
+  display: flex;
+}
+
+.divSearchInputMain .iconSearchMain {
+  margin-right: 10px;
+}
+
+.searchInputMain {
+  background: none;
+  border: none;
+  width: 100%; 
+  outline: none;
+}
+
+.generalContentMain {
+  margin-top: 80px;
+  max-height: 65vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.pContentMain {
+  margin-bottom: 10px;
+}
+//modify Csar
+.divConsultTravelCards {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  overflow: hidden;
+}
+::-webkit-scrollbar{
+  display: none;
+
+}
+

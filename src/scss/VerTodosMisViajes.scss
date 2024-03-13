@@ -1,0 +1,67 @@
+.generalContainerMisViajes {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sideBarMisViajes {
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.divContentMisViajes {
+  margin-top: 50px;
+  margin-left: 50px;
+  width: 75%;
+}
+
+.divTitleMisViajes {
+  display: flex;
+  align-items: center;
+}
+
+.divTitleMisViajes h1 {
+  font-size: 30px;
+  margin-left: 30px;
+}
+
+.divTitleMisViajes .iconMisViajes {
+  font-size: 90px;
+}
+
+.divTravelCardsMisViajesOG {
+  margin-top: 80px;
+  display: flex;
+}
+
+.divTravelCardsMisViajesOG h3 {
+  margin-bottom: 3vh;
+}
+
+.divTravelCardsMisViajes {
+  width: 40%;
+  max-height: 65vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.divTravelCardsMisViajesCompartidos {
+  width: 40%;
+  max-height: 65vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  margin-left: 20vh;
+}
+
+.travelUsersCardMisViajes {
+  box-sizing: border-box;
+  display: inline-block;
+  box-sizing: border-box;
+}
+
+@media (max-width: 800px) {
+  .divTravelCardsMisViajes {
+    column-count: 1;
+  }
+}

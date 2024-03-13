@@ -1,0 +1,100 @@
+.generalContainerTodosViajes {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+  }
+  
+  .sideBarTodosViajes {
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+  
+  .divContentTodosViajes {
+    margin-top: 50px;
+    margin-left: 50px;
+    width: 75%;
+  }
+
+  .divUserTodosViajes {
+    width: 100%;
+    text-align: center;
+  }
+
+  .divUserTodosViajes h2 {
+    margin-bottom: 10px;
+  }
+
+  .divProfilePictureTodosViajes {
+    flex: 0 0 auto;
+    margin-right: 10px;
+  }
+  
+  .profilePictureTodosViajes {
+    border-radius: 50%;
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    background-color: rgb(242, 242, 242);
+  }
+
+  .divTitleTodosViajes {
+    margin-top: 7vh;
+    display: flex;
+  }
+
+  .divTitleIzquierda {
+    display: flex;
+    align-items: center;
+  }
+
+  .divTitleDerecha {
+    margin-left: auto;
+  }
+
+  .divTitleDerecha .link {
+    text-decoration: none;
+    color: black;
+  }
+
+  .divTitleTodosViajes p{
+    margin-left: 10px;
+  }
+
+  .divTitleTodosViajes .iconTodosViajes {
+    font-size: 30px;
+  }
+
+  .divTravelCardsTodosViajesOG {
+    margin-top: 40px;
+    height: 25vh;
+    scrollbar-width: thin;
+  }
+  
+  .divTravelCardsTodosViajes {
+    display: flex;
+    flex-direction: row;
+  }
+  
+  .travelCardsTodosViajes {
+    box-sizing: border-box;
+    display: inline-block;
+    box-sizing: border-box;
+  }
+
+  .divReviews{
+    overflow-y: auto;
+  }
+  
+
+  @media  (max-width: 1500px) {
+    .divReviews{
+        height: 30%;
+        overflow: auto;
+      }
+  }
+
+  .divUserTodosViajes .link {
+    color: gray;
+    text-decoration: none;
+  }

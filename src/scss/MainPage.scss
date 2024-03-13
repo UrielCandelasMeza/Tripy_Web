@@ -1,0 +1,20 @@
+.mainPage_container{
+    box-sizing: border-box;
+    background-color: rgb(100, 204, 197);
+    width: 100%;
+}
+.mainPage_section{
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.paragraph_container1{
+    margin-bottom: 50px;
+    font-size: 50px;
+}
+.paragraph_container2{
+    font-size: 20px;
+}
+

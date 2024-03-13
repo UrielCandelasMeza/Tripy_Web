@@ -1,0 +1,25 @@
+.divTravelCard{
+    min-width: 40vh;
+    overflow: hidden;
+}
+.divTravelCard::-webkit-scrollbar{
+    width: 0px;
+}
+.divTravelCardImg {
+    width: 100%;
+    background-color: rgb(231,232,234);
+    height: 200px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.imgTravelCard {
+    width: 100%;
+    height: 200px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.pTravelCard {
+    font-size: small;
+}

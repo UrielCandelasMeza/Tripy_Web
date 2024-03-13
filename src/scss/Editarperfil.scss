@@ -1,0 +1,114 @@
+.generalContainerEditarperfil {
+    display: flex;
+
+}
+
+.divContentEditarperfil,
+.sideBarEditarperfil{
+    box-sizing: border-box;
+    vertical-align: top;
+}
+
+.sideBarEditarperfil {
+    background-color: #a0a0a0;
+}
+
+.divContentEditarperfil {
+    width: 100%;
+    padding-top: 2vh;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    padding-left: 10vh;
+    padding-top: 5vh;
+    
+}
+
+.contentEditarperfil {
+    text-align: center;
+    width: 100%;
+    padding-top: 2vh;
+    display: flex;
+    height: 100vh;
+    margin: 0;
+    flex-direction: column;
+}
+
+.titleEditarperfil {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    display: inline-flex;
+}
+
+.userPorfileImg {
+    width: 100%;
+    height: 100px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.imgperfil {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+}
+
+.iconEditarperfil{
+    font-size: 32px; 
+    margin-right: 15px;
+
+}
+
+.rounded-buttonEditarperfil {
+    width: 165px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: #DAFFFB;
+    color: #000000;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    align-self: center;
+    margin-top: 20px;
+}
+
+.formEditarperfil {
+    width: 60%;
+    align-self: center;
+    text-align: start;
+}
+
+.formEditarperfil p {
+    margin-top: 3vh;
+    color: #6B7888;
+    font-weight: 500;
+}
+
+.formEditarperfil input {
+    border: 1px solid #E2E2E2;
+    width: 100%;
+    height: 35px;
+    border-radius: 6px;
+    flex: 1;
+    font-size: 18px;
+    padding: 10px;
+    margin-top: 2vh;
+}
+
+.usuarioEditarperfil p {
+    margin-top: 5vh;
+    color: #6B7888;
+    font-weight: 500;
+}
+
+.deleteaccountEditarperfil {
+    color: #FF5757;
+    font-weight: 600;
+    margin-top: 6vh;
+    cursor: pointer;
+
+}

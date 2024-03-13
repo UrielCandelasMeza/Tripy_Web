@@ -1,0 +1,55 @@
+.generalContainerRequestsCards {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+}
+
+.divImgRequestsCards {
+  flex: 0 0 auto;
+  margin-right: 10px;
+}
+
+.imgRequestsCards {
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  background-color: rgb(242,242,242);
+}
+
+.divDetailsRequestsCards {
+  flex: 1;
+}
+
+.pUserNameRequestsCards {
+  font-weight: bold;
+}
+
+.pLocationRequestsCards,
+.pDateRequestsCards {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #888;
+}
+
+.divButtonRequestsCards {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.checkIconRequestsCards,
+.closeIconRequestsCards {
+  margin-left: 10px;
+}
+
+.checkIconRequestsCards {
+  font-size: 30px;
+  color: green;
+}
+
+.closeIconRequestsCards {
+  font-size: 30px;
+  color: red;
+}

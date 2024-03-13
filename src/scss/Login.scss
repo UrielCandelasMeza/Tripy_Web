@@ -1,0 +1,72 @@
+body {
+  font-family: Helvetica;
+  height: 100%;
+  margin: 0;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+  flex-wrap: wrap;
+}
+
+.divMensaje {
+  text-align: center;
+  background-color: rgb(100, 204, 197);
+  width: 50%;
+  color: white;
+}
+
+.divMensaje h1 {
+  margin-top: 120px;
+}
+
+.divLogin {
+  width: 50%;
+}
+
+.divLogin2 {
+  margin-top: 120px;
+  margin-right: auto;
+  margin-bottom: auto;
+  margin-left: auto;
+  width: 100%;
+  text-align: center;
+}
+
+.divLogin2 h1 {
+    margin-bottom: 20px;
+}
+
+.divLogin2 p {
+    color: rgb(143,149,158);
+    margin-bottom: 25%;
+}
+
+.divLogin2 input {
+    width: 75%;
+    height: 40px;
+    margin-bottom: 40px;
+    border-top: none;
+    border-right: none;
+    border-left: none;
+    padding: 10px;
+}
+
+.divLogin2 input:focus {
+    outline: none;
+}
+
+.divLogin2 .inputPassword {
+    margin-bottom: 100px;
+}
+
+.divLogin2 button {
+    width: 50%;
+    height: 40px;
+    background-color: rgb(100, 204, 197);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    margin-bottom: 40px;
+}

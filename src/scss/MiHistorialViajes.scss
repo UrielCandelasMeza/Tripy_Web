@@ -1,0 +1,76 @@
+.generalContainerMiHistorial {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+  }
+  
+  .sideBarMiHistorial {
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+  
+  .divContentMiHistorial {
+    margin-top: 50px;
+    margin-left: 50px;
+    width: 75%;
+  }
+
+  .divUserMiHistorial {
+    width: 100%;
+    text-align: center;
+  }
+
+  .divUserMiHistorial h2 {
+    margin-bottom: 10px;
+  }
+
+  .divProfilePictureMiHistorial {
+    flex: 0 0 auto;
+    margin-right: 10px;
+  }
+  
+  .profilePictureMiHistorial {
+    border-radius: 50%;
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    background-color: rgb(242, 242, 242);
+  }
+
+  .divTitleMiHistorial {
+    margin-top: 7vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .divTitleMiHistorial p{
+    margin-left: 10px;
+  }
+
+  .divTitleMiHistorial .iconMiHistorial {
+    font-size: 30px;
+  }
+
+  .divTravelCardsMiHistorialOG {
+    margin-top: 40px;
+    max-height: 65vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  
+  .divTravelCardsMiHistorial {
+    column-count: 2;
+    column-gap: 110px;
+  }
+  
+  .travelCardsMiHistorial {
+    box-sizing: border-box;
+    display: inline-block;
+    box-sizing: border-box;
+  }
+  
+  @media (max-width: 800px) {
+    .divTravelCardsMiHistorial {
+      column-count: 1;
+    }
+  }

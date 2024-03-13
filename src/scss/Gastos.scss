@@ -1,0 +1,31 @@
+.generalContainer {
+    display: block;
+}
+
+.divContentGastos,
+.sideBarGastos {
+    box-sizing: border-box;
+    display: inline-block;
+    vertical-align: top;
+}
+
+.sideBarGastos {
+    background-color: #a0a0a0;
+}
+
+.contentGastos {
+    flex: 1;
+    padding-left: 10vh;
+    padding-top: 5vh;
+
+}
+
+.titleGastos{
+    font-size: 32px;
+    font-weight: bold;
+    padding-bottom: 5vh;
+}
+
+.iconGastos{
+    margin-right: 15px;
+}

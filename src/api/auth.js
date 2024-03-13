@@ -1,0 +1,21 @@
+import axios from './axios.js'
+
+export const registerUser = (data) => axios.post('/register', data)
+
+export const login = (data) => axios.post('/login', data)
+
+export const logout = () => axios.post('/logout')
+
+export const editUserAcount = (data) => axios.put('/edit/acount', data)
+
+export const verifyToken = (data) => axios.get('/auth/verify', data)
+
+export const googleAuth = () => axios.get('/oauth')
+
+export const getAuthorizedURL = () => axios.get('/request')
+
+export const verifyOTP = (otp) => axios.post('/auth/otp', otp)
+
+export const verifyIsActive = (id) => axios.get(`/auth/active/${id}`)
+
+

@@ -1,0 +1,33 @@
+.generalContainer {
+    display: flex;
+}
+
+.divContentViajespendientes,
+.sideBarViajespendientes {
+    box-sizing: border-box;
+    display: inline-block;
+    vertical-align: top;
+}
+
+.sideBarViajespendientes {
+    background-color: #a0a0a0;
+}
+
+.divContentViajespendientes{
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+
+}
+
+.contentViajespendientes {
+    flex: 1;
+    padding-left: 10vh;
+    padding-top: 5vh;
+}
+
+.titleViajespendientes{
+    font-size: 32px;
+    font-weight: bold;
+    padding-bottom: 5vh;
+}
