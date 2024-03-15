@@ -24,7 +24,7 @@ function Location() {
 
   //console.log(arrTrav);
   const image = arrTrav.image?.image;
-  const travels = arrTrav.travelsFound;
+  const travelCards = arrTrav?.travelCards;
   return (
     <>
       <div className="generalContainerLocation">
@@ -73,26 +73,26 @@ function Location() {
             </div>
             <div className="divTravelCardsLocationOG">
               <div className="divTravelCardsLocation">
-                {travels?.length > 0 ? (
-                  travels?.map((travel, i) => {
+                {travelCards?.length > 0 ? (
+                  travelCards?.map((card, i) => {
                     if (
-                      user.id != travel.id_user1 &&
-                      travel.isActive == true &&
-                      travel != null
+                      user.id != card.user.id_user1 &&
+                      card.travel.isActive == true &&
+                      card != null
                     ) {
                       return (
                         <TravelUsersCards
                           key={i}
-                          userName={"name"}
-                          expenses={"expenses"}
-                          travelDate={travel.travel_date}
+                          sharedExpenses={card.expense.expense}
+                          userName={card.user.name}
+                          personsCuantity={card.travel.companions}
+                          expenses={card.expense.quantity}
+                          travelDate={card.travel.travel_date}
                           className="travelCardsTodosViajes"
-                          personsCuantity={travel.companions}
-                          sharedExpenses={exName[i]}
                           onClick={() =>
-                            navigate(
-                              `/verviaje/${travel.id}/${travel.id_user1}/${myId}/${names[i]}/${travel.companions}/${ex[i]}/${exName[i]}/${travel.id_extras}/${location.location_name}`
-                            )
+                            navigate("/verviaje", {
+                              state: { element, card, image },
+                            })
                           }
                         />
                       );

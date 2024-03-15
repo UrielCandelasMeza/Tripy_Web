@@ -56,10 +56,7 @@ function App() {
                       path="/verperfil/:id/:name"
                       element={<VerPerfil />}
                     />
-                    <Route
-                      path="/verviaje/:id_travel/:id_user1/:myId/:name/:companions/:expenses/:typeOfExpenses/:extras/:destination"
-                      element={<Verviaje />}
-                    />
+                    <Route path="/verviaje" element={<Verviaje />} />
                     <Route path="/crearviaje" element={<Crearviaje />} />
                     <Route path="/editarperfil" element={<Editarperfil />} />
                     <Route path="/addgasto" element={<Addgasto />} />

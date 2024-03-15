@@ -6,7 +6,11 @@ import { useAuth } from "../context/AuthContext";
 import { useLocations } from "../context/LocationsContext";
 import { useTravels } from "../context/TravelsContext";
 import "../scss/Crearviaje.scss";
-import { IoAirplaneOutline, IoCloudyNight, IoPersonOutline } from "react-icons/io5";
+import {
+  IoAirplaneOutline,
+  IoCloudyNight,
+  IoPersonOutline,
+} from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
 
 function Crearviajepage() {
@@ -47,7 +51,7 @@ function Crearviajepage() {
   };
 
   const handleInputChange = (event) => {
-    const value = event.target.value
+    const value = event.target.value;
     const newValue = value.replace(/[^0-9]/g, "");
     setValue(newValue);
     setQuantity(newValue);
@@ -60,7 +64,7 @@ function Crearviajepage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (value2 == "") {
-      return alert("No ha seleccionado una locacion")
+      return alert("No ha seleccionado una locacion");
     } else {
       setValue2(value2);
     }
@@ -84,13 +88,10 @@ function Crearviajepage() {
         extra,
         companions: parseInt(companions),
       };
-      console.log(newTravel);
-
-      //const res = await registerNewTravelFunc(newTravel);
-      //navigate("/main");
+      const res = await registerNewTravelFunc(newTravel);
+      navigate("/main");
     } catch (error) {
       alert("Ha ocurrido un error: " + error);
-      console.log(error);
     }
   };
 
@@ -217,21 +218,20 @@ function Crearviajepage() {
                             value={
                               typeTransportation ? typeTransportation.value : ""
                             }
-                            onChange={
-                              (e) => {setTypeTransportation(e.target.value)
-                              console.log(e.target.value)}
-                            }
+                            onChange={(e) => {
+                              setTypeTransportation(e.target.value);
+                            }}
                           >
                             {data2
                               ? data2.map((transport, i) => {
-                                if (transport.id != 5) {
-                                 return(
-                                    <option key={i} value={transport.id}>
-                                      {transport.transport}
-                                    </option>
-                                  )
-                                }
-                              })
+                                  if (transport.id != 5) {
+                                    return (
+                                      <option key={i} value={transport.id}>
+                                        {transport.transport}
+                                      </option>
+                                    );
+                                  }
+                                })
                               : null}
                           </select>
                         </label>
