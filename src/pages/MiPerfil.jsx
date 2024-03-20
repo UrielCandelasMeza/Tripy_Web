@@ -20,14 +20,12 @@ function MiPerfil() {
     getTravelsComents(user.id);
   }, []);
 
-  const users = travelsAndComents?.users;
-  const comentaries = travelsAndComents?.commentaries;
+  const reviews = travelsAndComents?.reviews;
+  const users = reviews?.users;
+  const comentaries = reviews?.comentary;
 
-  const travels = travelsAndComents?.travels;
-  const expenses = travelsAndComents?.expenses;
-  const locations = travelsAndComents?.locations;
-  const extras = travelsAndComents?.extras;
-  console.log(travelsAndComents);
+  const travels = travelsAndComents?.myTravels;
+  const sharedTravels = travelsAndComents?.sharedTravels;
 
   return (
     <>
@@ -54,8 +52,12 @@ function MiPerfil() {
               <p>Mi historial de viajes</p>
             </div>
             <div className="divTitleDerecha">
-              {travels?.length > 0 ? (
-                <Link to="/mihistorialviajes" className="link">
+              {travels?.length > 0 && sharedTravels.length > 0 ? (
+                <Link
+                  to="/mihistorialviajes"
+                  state={{ travels, sharedTravels }}
+                  className="link"
+                >
                   <p>Ver todo</p>
                 </Link>
               ) : null}
@@ -69,12 +71,34 @@ function MiPerfil() {
                     return (
                       <TravelUsersCards
                         key={i}
-                        userName={locations[i].location_name}
-                        expenses={expenses[i].quantity}
-                        travelDate={travel.travel_date}
+                        userName={travel.location.location_name}
+                        expenses={travel.quantity}
+                        travelDate={travel.travel.travel_date}
                         className="travelCardsTodosViajes"
-                        personsCuantity={travel.companions}
-                        sharedExpenses={expenses[i].expense}
+                        personsCuantity={travel.travel.companions}
+                        sharedExpenses={travel.expense}
+                        onClick={() =>
+                          navigate(`/vermiviaje`, { state: { travel } })
+                        }
+                      />
+                    );
+                  }
+                })
+              ) : (
+                <p>No hay viajes</p>
+              )}
+              {sharedTravels?.length > 0 ? (
+                sharedTravels?.map((travel, i) => {
+                  if (i < 5) {
+                    return (
+                      <TravelUsersCards
+                        key={i}
+                        userName={travel.location.location_name}
+                        expenses={travel.quantity}
+                        travelDate={travel.travel.travel_date}
+                        className="travelCardsTodosViajes"
+                        personsCuantity={travel.travel.companions}
+                        sharedExpenses={travel.expense}
                         onClick={() =>
                           navigate(`/vermiviaje`, { state: { travel } })
                         }

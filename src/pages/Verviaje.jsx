@@ -47,7 +47,7 @@ function Verviajepage() {
 
           <div className="contentVerviaje">
             <p className="titleVerviaje">{element?.location_name}</p>
-            <Link to={`/verperfil`} className="link">
+            <Link to={`/verperfil`} state={travelUser?.id} className="link">
               <p className="usernameVerviaje">{travelUser?.name}</p>
             </Link>
 

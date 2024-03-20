@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import AdminMain from "../components/MainComponents/AdminMain";
 import ConsultLocations from "../components/MainComponents/ConsultLocations";
 import SideBar from "../components/MainComponents/SideBar";
@@ -8,6 +8,9 @@ import "../scss/Vermiviaje.scss";
 
 function Vermiviaje() {
   const { isAdmin } = useAuth();
+  const location = useLocation();
+  const travel = location.state.travel;
+  const image = useMemo(() => travel.image, [travel]);
   return (
     <>
       {isAdmin ? (
@@ -19,39 +22,38 @@ function Vermiviaje() {
           </div>
           <div className="divContentVermiviaje">
             <div className="destino-picture-container">
-              <img src="" className="destino-pictureVermiviaje" />
+              <img src={image} className="destino-pictureVermiviaje" />
             </div>
 
             <div className="contentVermiviaje">
-              <p className="titleVermiviaje">Destino</p>
+              <p className="titleVermiviaje">{travel.location.location_name}</p>
 
               <div>
                 <p className="info">
                   Se comparten los gatos de{" "}
-                  <a className="text1">estancia, transporte</a>
+                  <a className="text1">{travel.expense}</a>
                 </p>
                 <p className="info">
-                  Máximo de personas en el viaje <a className="text1">#</a>
+                  Usuario con el cual se realizo el viaje{" "}
+                  <a className="text1">{travel.expense}</a>
                 </p>
                 <p className="info">
-                  Gasto total aproximado <a className="text1">$</a>
+                  Máximo de personas en el viaje{" "}
+                  <a className="text1">#{travel.travel.companions}</a>
                 </p>
                 <p className="info">
-                  Gastos totales hasta el momento: <a className="text1">$</a>
+                  Gastos totales hasta el momento:{" "}
+                  <a className="text1">${travel.quantity}</a>
                 </p>
                 <p className="info2">Requisitos extra:</p>
 
-                <div className="rounded-container">Tu texto aquí</div>
-              </div>
-
-              <div className="boton">
-                <button className="rounded-buttonVermiviaje">
-                  Eliminar viaje
-                </button>
+                <div className="rounded-container">
+                  {travel?.extras
+                    ? travel?.extras?.extra_commentary
+                    : "No se registro ningun extra"}
+                </div>
               </div>
             </div>
-
-            <ConsultLocations />
           </div>
         </div>
       )}

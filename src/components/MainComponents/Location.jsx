@@ -93,14 +93,14 @@ function Location() {
                           }
                         />
                       );
-                    } else {
+                    } else if (i < 1) {
                       return (
                         <p key={i}>No hay viajes creados para esta locacion</p>
                       );
                     }
                   })
                 ) : (
-                  <p>No hay viajes creados para esta locacion</p>
+                  <p>No hay viajes creados para esta locacion asas</p>
                 )}
               </div>
             </div>
