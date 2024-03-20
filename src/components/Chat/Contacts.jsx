@@ -18,7 +18,7 @@ function Contacts({ contacts, changeChat }) {
           key={index}
           onClick={() => changeCurrentChat(index, contact)}
         >
-          <img className="profile-picture-contacts" />
+          <img className="profile-picture-contacts" src={contact.profileImg} />
           <div className="contact-content">
             <p className="contact-list-name">{contact.name}</p>
           </div>

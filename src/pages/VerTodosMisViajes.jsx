@@ -41,52 +41,69 @@ function VerTodosMisViajes() {
           <div className="divTravelCardsMisViajesOG">
             <div className="divTravelCardsMisViajes">
               <h3>Mis viajes</h3>
-              {myTravels?.map((travel, i) => (
-                <TravelUsersCards
-                  key={i}
-                  userName={
-                    myLocations ? myLocations[i].location_name : <p>Cargando</p>
-                  }
-                  expenses={
-                    myExpenses ? myExpenses[i].quantity : <p>Cargando</p>
-                  }
-                  myTravel={true}
-                  travelDate={travel.travel_date}
-                  id_travel={travel.id}
-                  className="travelUsersCardMisViajes"
-                  personsCuantity={travel.companions}
-                  sharedExpenses={
-                    myExpenses ? myExpenses[i].expense : <p>Cargando</p>
-                  }
-                />
-              ))}
+              {myTravels?.length > 0 ? (
+                myTravels?.map((travel, i) => (
+                  <TravelUsersCards
+                    key={i}
+                    userName={
+                      myLocations ? (
+                        myLocations[i].location_name
+                      ) : (
+                        <p>Cargando</p>
+                      )
+                    }
+                    expenses={
+                      myExpenses ? myExpenses[i].quantity : <p>Cargando</p>
+                    }
+                    myTravel={true}
+                    travelDate={travel.travel_date}
+                    id_travel={travel.id}
+                    className="travelUsersCardMisViajes"
+                    personsCuantity={travel.companions}
+                    sharedExpenses={
+                      myExpenses ? myExpenses[i].expense : <p>Cargando</p>
+                    }
+                  />
+                ))
+              ) : (
+                <p>No tiene viajes pendientes</p>
+              )}
             </div>
             <div className="divTravelCardsMisViajesCompartidos">
               <h3>Mis viajes compartidos</h3>
-              {sharedTravels?.map((travel, i) => (
-                <TravelUsersCards
-                  userName={
-                    sharedLocations ? (
-                      sharedLocations[i].location_name
-                    ) : (
-                      <p>Cargando</p>
-                    )
-                  }
-                  expenses={
-                    sharedExpenses ? (
-                      sharedExpenses[i].quantity
-                    ) : (
-                      <p>Cargando</p>
-                    )
-                  }
-                  travelDate={sharedTravels.travel_date}
-                  className="travelUsersCardMisViajes"
-                  personsCuantity={travel.companions}
-                  sharedExpenses={
-                    sharedExpenses ? sharedExpenses[i].expense : <p>Cargando</p>
-                  }
-                />
-              ))}
+              {sharedTravels?.length > 0 ? (
+                sharedTravels?.map((travel, i) => (
+                  <TravelUsersCards
+                    key={i}
+                    userName={
+                      sharedLocations ? (
+                        sharedLocations[i].location_name
+                      ) : (
+                        <p>Cargando</p>
+                      )
+                    }
+                    expenses={
+                      sharedExpenses ? (
+                        sharedExpenses[i].quantity
+                      ) : (
+                        <p>Cargando</p>
+                      )
+                    }
+                    travelDate={sharedTravels.travel_date}
+                    className="travelUsersCardMisViajes"
+                    personsCuantity={travel.companions}
+                    sharedExpenses={
+                      sharedExpenses ? (
+                        sharedExpenses[i].expense
+                      ) : (
+                        <p>Cargando</p>
+                      )
+                    }
+                  />
+                ))
+              ) : (
+                <p>No tiene viajes compartidos pendientes</p>
+              )}
             </div>
           </div>
         </div>

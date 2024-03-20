@@ -13,3 +13,5 @@ export const getContacts = id => axios.get(`/user/contacts/${id}`)
 export const sendMessage = (data) => axios.post('/user/message', data)
 
 export const getUserMessages = (data) => axios.post('/user/get/messages', data)
+
+export const getComentsAndTravelsInactive = (id) => axios.get(`/user/coments/travels/${id}`)

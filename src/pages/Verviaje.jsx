@@ -12,22 +12,25 @@ import "../scss/Verviaje.scss";
 function Verviajepage() {
   const { user } = useAuth();
   const location = useLocation();
-  const { card, element, image } = location.state;
+  const data = location?.state;
 
-  const expense = card.expense;
-  const extra = card.extra;
-  const transport = card.transport;
-  const travel = card.travel;
-  const travelUser = card.user;
+  const card = data?.card;
+  const element = data?.element;
+  const image = data?.image;
+  const expense = card?.expense;
+  const extra = card?.extra;
+  const transport = card?.transport;
+  const travel = card?.travel;
+  const travelUser = card?.user;
 
   const { addRequest } = useTravels();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const data = {
-      id_travel: travel.id,
-      id_user1: travelUser.id,
-      id_user2: user.id,
+      id_travel: travel?.id,
+      id_user1: travelUser?.id,
+      id_user2: user?.id,
     };
     const res = await addRequest(data);
   };
@@ -43,28 +46,28 @@ function Verviajepage() {
           </div>
 
           <div className="contentVerviaje">
-            <p className="titleVerviaje">{element.location_name}</p>
+            <p className="titleVerviaje">{element?.location_name}</p>
             <Link to={`/verperfil`} className="link">
-              <p className="usernameVerviaje">{travelUser.name}</p>
+              <p className="usernameVerviaje">{travelUser?.name}</p>
             </Link>
 
             <div>
               <p className="info">
                 Se comparten los gastos de{" "}
-                <a className="text1">{expense.expense}</a>
+                <a className="text1">{expense?.expense}</a>
               </p>
               <p className="info">
                 Máximo de personas en el viaje{" "}
-                <a className="text1"># {travel.companions}</a>
+                <a className="text1"># {travel?.companions}</a>
               </p>
               <p className="info">
                 Gasto total aproximado{" "}
-                <a className="text1">$ {expense.quantity}</a>
+                <a className="text1">$ {expense?.quantity}</a>
               </p>
               <p className="info2">Requisitos extra:</p>
 
               <div className="rounded-container">
-                {extra ? extra.extra_commentary : "No hay requisitos extra"}
+                {extra ? extra?.extra_commentary : "No hay requisitos extra"}
               </div>
             </div>
 

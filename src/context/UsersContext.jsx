@@ -6,6 +6,7 @@ import {
   getUsersByRequest,
   registerCommentaries,
   sendMessage,
+  getComentsAndTravelsInactive,
 } from "../api/users";
 
 export const UserContext = createContext();
@@ -24,6 +25,7 @@ const UserProvider = ({ children }) => {
   const [commentaries, setCommentaries] = useState([]);
   const [contacts, setContacts] = useState([]);
   const [messages, setMessages] = useState([]);
+  const [travelsAndComents, setTravelsAndComents] = useState([]);
 
   const getUserRequest = async (id) => {
     try {
@@ -69,6 +71,7 @@ const UserProvider = ({ children }) => {
       setContacts(res.data);
       return res.data;
     } catch (error) {
+      console.log(error);
       if (Array.isArray(error.response.data)) {
         return setErrors(error.response.data);
       }
@@ -101,6 +104,19 @@ const UserProvider = ({ children }) => {
     }
   };
 
+  const getTravelsComents = async (id) => {
+    try {
+      const res = await getComentsAndTravelsInactive(id);
+      setTravelsAndComents(res.data);
+      return res.data;
+    } catch (error) {
+      if (Array.isArray(error.response.data)) {
+        return setErrors(error.response.data);
+      }
+      setErrors([error.response.data.message]);
+    }
+  };
+
   useEffect(() => {
     if (errors.length > 0) {
       const timmer = setTimeout(() => {
@@ -117,6 +133,7 @@ const UserProvider = ({ children }) => {
         commentaries,
         contacts,
         messages,
+        travelsAndComents,
         setMessages,
         getMessages,
         getUserRequest,
@@ -124,6 +141,7 @@ const UserProvider = ({ children }) => {
         getUserContacts,
         registerNewCommentary,
         getComentaries,
+        getTravelsComents,
       }}
     >
       {children}

@@ -14,28 +14,20 @@ function MiPerfil() {
   const navigate = useNavigate();
 
   const { user } = useAuth();
-  const { getComentaries, commentaries } = useUser();
-  const {
-    getTravelsInactive,
-    travelsInactive,
-    getTravelsActive,
-    travelsActive,
-  } = useTravels();
+  const { getTravelsComents, travelsAndComents } = useUser();
 
   useEffect(() => {
-    getTravelsInactive(user.id);
-    getTravelsActive(user.id);
-    getComentaries(user.id);
-    console.log(user);
+    getTravelsComents(user.id);
   }, []);
 
-  const users = commentaries.users;
-  const comentaries = commentaries.commentaries;
+  const users = travelsAndComents?.users;
+  const comentaries = travelsAndComents?.commentaries;
 
-  const travels = travelsInactive.travels;
-  const expenses = travelsInactive.expenses;
-  const locations = travelsInactive.locations;
-  const extras = travelsInactive.extras;
+  const travels = travelsAndComents?.travels;
+  const expenses = travelsAndComents?.expenses;
+  const locations = travelsAndComents?.locations;
+  const extras = travelsAndComents?.extras;
+  console.log(travelsAndComents);
 
   return (
     <>
@@ -83,6 +75,9 @@ function MiPerfil() {
                         className="travelCardsTodosViajes"
                         personsCuantity={travel.companions}
                         sharedExpenses={expenses[i].expense}
+                        onClick={() =>
+                          navigate(`/vermiviaje`, { state: { travel } })
+                        }
                       />
                     );
                   }

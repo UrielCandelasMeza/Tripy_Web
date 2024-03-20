@@ -18,15 +18,17 @@ import {
 import { LuSendHorizonal } from "react-icons/lu";
 import { IoHomeOutline } from "react-icons/io5";
 import { useTravels } from "../context/TravelsContext";
-import { useAuth } from "../context/AuthContext";
 import { io } from "socket.io-client";
 import Contacts from "../components/Chat/Contacts";
 import ChatContainer from "../components/Chat/ChatContainer";
 import MainPage from "../components/Chat/MainPage";
+import { useUser } from "../context/UsersContext";
+import { useAuth } from "../context/AuthContext";
 
 function Chat() {
   const socket = useRef();
-  const { user, getUserContacts, contacts } = useAuth();
+  const { user } = useAuth();
+  const { getUserContacts, contacts } = useUser();
   const [currentChat, setCurrentChat] = useState(undefined);
   const host = "http://localhost:3000";
 
@@ -42,7 +44,9 @@ function Chat() {
   };
 
   useEffect(() => {
-    getUserContacts(user ? user.id : 0);
+    if (user) {
+      getUserContacts(user.id);
+    }
   }, []);
 
   return (
@@ -52,7 +56,7 @@ function Chat() {
           <div className="options-contacts">
             <div className="opt">
               <div className="left-opt">
-                <img className="profile-Picture" />
+                <img className="profile-Picture" src={user.profileImg} />
               </div>
               <div className="right-opt">
                 <Link to="/main" className="link">
@@ -80,7 +84,10 @@ function Chat() {
           <div className="container-chat">
             <div className="options">
               <div className="left-options">
-                <img className="profile-picture-contact" />
+                <img
+                  className="profile-picture-contact"
+                  src={currentChat ? currentChat?.profileImg : ""}
+                />
                 <h3 className="contact-name">
                   {currentChat != undefined
                     ? currentChat.name

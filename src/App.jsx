@@ -52,10 +52,7 @@ function App() {
                       element={<EditLocation />}
                     />
                     <Route path="/perfil" element={<MiPerfil />} />
-                    <Route
-                      path="/verperfil/:id/:name"
-                      element={<VerPerfil />}
-                    />
+                    <Route path="/verperfil" element={<VerPerfil />} />
                     <Route path="/verviaje" element={<Verviaje />} />
                     <Route path="/crearviaje" element={<Crearviaje />} />
                     <Route path="/editarperfil" element={<Editarperfil />} />
