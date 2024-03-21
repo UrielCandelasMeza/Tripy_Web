@@ -32,13 +32,13 @@ function VerPerfil() {
   const otherUser = travelsAndComents?.user;
   const image = travelsAndComents?.image;
 
-  const onClickHandler = (i) => {
-    if (user.id === users[i].id) {
-      navigate("/perfil");
-    } else {
-      navigate(`/verperfil`);
-    }
-  };
+  function getDate(dateparams) {
+    const date = new Date(dateparams);
+    const day = date.getDate();
+    const month = date.getMonth() + 1;
+    const year = date.getFullYear();
+    return `${day}/${month}/${year}`;
+  }
 
   return (
     <>
@@ -122,22 +122,26 @@ function VerPerfil() {
               text="Añadir reseña"
               className="buttonReviews"
               onClickHandler={() => {
-                navigate(`/reseñaUsuario/${id}`);
+                navigate(`/reseñaUsuario`, { state: state });
               }}
             />
           </div>
           <div className="divReviews">
-            {comentaries?.length > 0 ? (
-              comentaries?.map((comentary, i) => (
+            {reviews?.length > 0 ? (
+              reviews?.map((comentary, i) => (
                 <ReviewCard
                   key={i}
-                  onClick={() =>
-                    navigate(`/verperfil/${users[i].id}/${users[i].name}`)
-                  }
-                  comment={comentary.comentary_text}
-                  date={comentary.createdAt}
-                  punctuation={comentary.rate}
-                  userName={users[i].userName}
+                  onClick={() => {
+                    if (comentary.user.id === user.id) {
+                      return navigate("/perfil");
+                    }
+                    return navigate("/verperfil", { state: comentary.user.id });
+                  }}
+                  comment={comentary.comentary.comentary_text}
+                  date={getDate(comentary.comentary.createdAt)}
+                  punctuation={comentary.comentary.rate}
+                  userName={comentary.user.userName}
+                  usersImg={comentary.imgReviews}
                 />
               ))
             ) : (

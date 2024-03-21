@@ -90,23 +90,24 @@ export const AuthProvider = ({ children }) => {
 
   const editAcount = async (user) => {
     try {
-      const password = user.newPassword;
-      const confirmPassword = user.confirmNewPassword;
+      const password = user.password;
+      const confirmPassword = user.confirmPassword;
       if (password != confirmPassword) {
         return setErrors(["No coninciden las 2 contraseñas"]);
       }
       const data = {
         userName: user.userName,
         email: user.email,
-        newEmail: user.newEmail,
-        newPassword: user.newPassword,
-        password: user.password,
+        newPassword: user.password,
+        oldPassword: user.oldPassword,
+        image: user.image,
         id: user.id,
       };
+      //console.log(data);
       const res = await editUserAcount(data);
-      setUser(res.data);
-      setIsAuthenticated(true);
       return res.data;
+      //setUser(res.data);
+      //setIsAuthenticated(true);
     } catch (error) {
       setErrors([error.response.data]);
     }

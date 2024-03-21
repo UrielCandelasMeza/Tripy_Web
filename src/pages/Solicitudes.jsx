@@ -48,6 +48,9 @@ function Solicitudes() {
     deleteRequest(data);
     navigate("/main");
   };
+  const handleNavigateUser = (id) => {
+    navigate("/verperfil", { state: id });
+  };
 
   return (
     <>
@@ -74,6 +77,7 @@ function Solicitudes() {
                     handlerAccept(users[i].id, travels[i].id, request.id)
                   }
                   Decline={() => handlerDecline(request.id)}
+                  navigateUser={() => handleNavigateUser(users[i].id)}
                 />
               ))
             ) : (

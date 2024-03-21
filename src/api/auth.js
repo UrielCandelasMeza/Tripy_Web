@@ -6,7 +6,11 @@ export const login = (data) => axios.post('/login', data)
 
 export const logout = () => axios.post('/logout')
 
-export const editUserAcount = (data) => axios.put('/edit/acount', data)
+export const editUserAcount = (data) => axios.put('/edit/acount', data, {
+  headers: {
+    'Content-Type': 'multipart/form-data',
+  },
+})
 
 export const verifyToken = (data) => axios.get('/auth/verify', data)
 

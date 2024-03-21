@@ -27,6 +27,14 @@ function MiPerfil() {
   const travels = travelsAndComents?.myTravels;
   const sharedTravels = travelsAndComents?.sharedTravels;
 
+  function getDate(dateparams) {
+    const date = new Date(dateparams);
+    const day = date.getDate();
+    const month = date.getMonth() + 1;
+    const year = date.getFullYear();
+    return `${day}/${month}/${year}`;
+  }
+
   return (
     <>
       <div className="generalContainerTodosViajes">
@@ -113,17 +121,18 @@ function MiPerfil() {
           </div>
           <p className="p-Reviews">Reseñas</p>
           <div className="divReviews">
-            {comentaries?.length > 0 ? (
-              comentaries?.map((comentary, i) => (
+            {reviews?.length > 0 ? (
+              reviews?.map((comentary, i) => (
                 <ReviewCard
                   key={i}
                   onClick={() =>
-                    navigate(`/verperfil/${users[i].id}/${users[i].name}`)
+                    navigate(`/verperfil`, { state: comentary.user.id })
                   }
-                  comment={comentary.comentary_text}
-                  date={comentary.createdAt}
-                  punctuation={comentary.rate}
-                  userName={users[i].userName}
+                  comment={comentary.comentary.comentary_text}
+                  date={getDate(comentary.comentary.createdAt)}
+                  punctuation={comentary.comentary.rate}
+                  userName={comentary.user.userName}
+                  usersImg={comentary.imgReviews}
                 />
               ))
             ) : (

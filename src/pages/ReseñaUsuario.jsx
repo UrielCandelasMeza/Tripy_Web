@@ -3,15 +3,17 @@ import SideBar from "../components/MainComponents/SideBar";
 import "../scss/ReseñaUsuario.scss";
 import { MdOutlineRateReview } from "react-icons/md";
 import { useAuth } from "../context/AuthContext";
-import { useParams, Link } from "react-router-dom";
-import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, Link } from "react-router-dom";
+import { useState } from "react";
+import { useUser } from "../context/UsersContext";
 
 function ReseñaUsuario() {
   const navigate = useNavigate();
 
-  const { registerNewCommentary, user } = useAuth();
-  const { id } = useParams();
+  const { user } = useAuth();
+  const { registerNewCommentary } = useUser();
+  const location = useLocation();
+  const id = location.state;
 
   const [rating, setRating] = useState(0);
   const [comentary, setComentary] = useState("");
@@ -26,7 +28,7 @@ function ReseñaUsuario() {
         commentary_text: comentary,
         rate: parseInt(rating),
         id_userComent: user.id,
-        id_userComented: parseInt(id),
+        id_userComented: id,
       };
       const res = await registerNewCommentary(data);
       navigate(-1);
