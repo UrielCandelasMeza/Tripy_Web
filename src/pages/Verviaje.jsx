@@ -1,17 +1,15 @@
-import React, { useEffect } from "react";
-import { useParams, Link, useLocation } from "react-router-dom";
-import AdminMain from "../components/MainComponents/AdminMain";
-import ConsultLocations from "../components/MainComponents/ConsultLocations";
+import React from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import SideBar from "../components/MainComponents/SideBar";
 import { useAuth } from "../context/AuthContext";
 import { useTravels } from "../context/TravelsContext";
-import { io } from "socket.io-client";
 
 import "../scss/Verviaje.scss";
 
 function Verviajepage() {
   const { user } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
   const data = location?.state;
 
   const card = data?.card;
@@ -33,6 +31,7 @@ function Verviajepage() {
       id_user2: user?.id,
     };
     const res = await addRequest(data);
+    navigate("/main");
   };
   return (
     <>

@@ -1,5 +1,5 @@
 import { useForm } from "react-hook-form";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
@@ -14,6 +14,7 @@ function RegisterPage() {
     register,
     handleSubmit,
     formState: { errors },
+    getValues,
   } = useForm();
 
   const {
@@ -29,6 +30,12 @@ function RegisterPage() {
       navigate("/main");
     }
   }, [isAuthenticated]);
+
+  useEffect(() => {
+    if (isOnProcessing) {
+      navigate("/verify");
+    }
+  }, [isOnProcessing]);
 
   const onSubmit = handleSubmit(async (values) => {
     signup(values);

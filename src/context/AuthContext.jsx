@@ -10,6 +10,8 @@ import {
   googleAuth,
   verifyIsActive,
   verifyOTP,
+  changeEmail,
+  resendOTP,
 } from "../api/auth";
 
 export const AuthContext = createContext();
@@ -29,6 +31,7 @@ export const AuthProvider = ({ children }) => {
   const [errors, setErrors] = useState([]);
   const [isAdmin, setIsAdmin] = useState(false);
   const [isOnProcessing, setIsOnProcessing] = useState(false);
+  const [provUser, setProvUser] = useState(null);
 
   const signup = async (user) => {
     const confirmPassword = user.confirmPassword;
@@ -46,9 +49,8 @@ export const AuthProvider = ({ children }) => {
     };
     try {
       const res = await registerUser(data);
-      //setIsAuthenticated(true);
-      //setUser(res.data);
       setIsOnProcessing(true);
+      setProvUser(res.data);
     } catch (error) {
       if (Array.isArray(error.response.data)) {
         return setErrors(error.response.data);
@@ -62,7 +64,6 @@ export const AuthProvider = ({ children }) => {
       setIsAuthenticated(true);
       setUser(res.data);
       if (res.data.isAdmin) {
-        console.log(res.data.isAdmin);
         setIsAdmin(true);
       }
     } catch (error) {
@@ -103,11 +104,8 @@ export const AuthProvider = ({ children }) => {
         image: user.image,
         id: user.id,
       };
-      //console.log(data);
       const res = await editUserAcount(data);
       return res.data;
-      //setUser(res.data);
-      //setIsAuthenticated(true);
     } catch (error) {
       setErrors([error.response.data]);
     }
@@ -118,8 +116,38 @@ export const AuthProvider = ({ children }) => {
       const res = await verifyOTP(otp);
       if (res.status == 200) {
         setIsAuthenticated(true);
+        setIsOnProcessing(false);
+        setProvUser(null);
+        setUser(res.data);
       }
       return res.status;
+    } catch (error) {
+      if (Array.isArray(error.response.data)) {
+        return setErrors(error.response.data);
+      }
+      setErrors([error.response.data.message]);
+    }
+  };
+
+  const resendOTPFunc = async (data) => {
+    try {
+      const email = {
+        email: data,
+      };
+      const res = await resendOTP(email);
+      setIsOnProcessing(true);
+    } catch (error) {
+      if (Array.isArray(error.response.data)) {
+        return setErrors(error.response.data);
+      }
+      setErrors([error.response.data.message]);
+    }
+  };
+
+  const changeEmailFunc = async (data, id) => {
+    try {
+      const res = await changeEmail(data, id);
+      setIsOnProcessing(true);
     } catch (error) {
       if (Array.isArray(error.response.data)) {
         return setErrors(error.response.data);
@@ -181,6 +209,9 @@ export const AuthProvider = ({ children }) => {
         errors,
         isAdmin,
         isOnProcessing,
+        provUser,
+        changeEmailFunc,
+        resendOTPFunc,
         verifyOTPFunc,
         setIsOnProcessing,
         signup,

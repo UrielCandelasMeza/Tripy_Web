@@ -1,13 +1,22 @@
 import React from "react";
 
-function GeneralInput({dataType,placeholder,hookFormFunc,name,onChangeHandler,className}) {
+function GeneralInput({
+  dataType,
+  placeholder,
+  hookFormFunc,
+  name,
+  onChangeHandler,
+  className,
+  value,
+}) {
   return (
     <input
       type={dataType}
-      {...hookFormFunc(name,{required: true})}
+      {...hookFormFunc(name, { required: true })}
       placeholder={placeholder}
       onChange={onChangeHandler}
-      className = {className}
+      className={className}
+      value={value}
     />
   );
 }

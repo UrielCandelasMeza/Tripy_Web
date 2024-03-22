@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -7,19 +7,20 @@ import GeneralButton from "../components/GeneralComponents/GeneralButton";
 
 function VerifyOTP() {
   const navigate = useNavigate();
-  const { verifyOTPFunc } = useAuth();
+  const { verifyOTPFunc, resendOTPFunc, isAuthenticated, provUser } = useAuth();
 
   const { register, handleSubmit } = useForm();
 
   const onSubmit = handleSubmit(async (data) => {
-    console.log(data);
     try {
       const res = await verifyOTPFunc(data);
-      if (res == "OK" || res == 200) {
-        navigate("/main");
-      }
     } catch (error) {}
   });
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate("/main");
+    }
+  }, [isAuthenticated]);
   return (
     <div>
       <form onSubmit={onSubmit}>
@@ -31,6 +32,16 @@ function VerifyOTP() {
             name="otp"
             hookFormFunc={register}
           />
+        </label>
+        <label>
+          <p>
+            <Link to={"/changeEmail"}>Cambiar Email</Link>
+          </p>
+          <p>
+            <a onClick={() => resendOTPFunc(provUser?.email)}>
+              Volver a enviar OTP
+            </a>
+          </p>
         </label>
         <label>
           <GeneralButton text={"Verificar"} type={"submit"} />

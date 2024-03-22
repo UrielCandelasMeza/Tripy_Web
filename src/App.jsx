@@ -30,6 +30,7 @@ import Viajescompartidos from "./pages/Viajescompartidos";
 import MiHistorialViajes from "./pages/MiHistorialViajes";
 import VerifyOTP from "./pages/VerifyOTP";
 import UserProvider from "./context/UsersContext";
+import ChangeEmail from "./pages/ChangeEmail";
 
 function App() {
   return (
@@ -39,50 +40,50 @@ function App() {
           <UserProvider>
             <BrowserRouter>
               <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/login" element={<Login />} />
+
                 <Route element={<OTPRoute />}>
-                  <Route path="/" element={<Home />} />
-                  <Route path="/register" element={<Register />} />
-                  <Route path="/login" element={<Login />} />
                   <Route path="/verify" element={<VerifyOTP />} />
-                  <Route element={<ProtectedRoute />}>
-                    <Route path="/main" element={<Main />} />
-                    <Route path="/location" element={<Location />} />
-                    <Route
-                      path="/location/edit/:id"
-                      element={<EditLocation />}
-                    />
-                    <Route path="/perfil" element={<MiPerfil />} />
-                    <Route path="/verperfil" element={<VerPerfil />} />
-                    <Route path="/verviaje" element={<Verviaje />} />
-                    <Route path="/crearviaje" element={<Crearviaje />} />
-                    <Route path="/editarperfil" element={<Editarperfil />} />
-                    <Route path="/addgasto" element={<Addgasto />} />
-                    <Route path="/vermiviaje" element={<Vermiviaje />} />
-                    <Route path="/gastos" element={<Gastos />} />
-                    <Route path="/reseñaUsuario/" element={<ReseñaUsuario />} />
-                    <Route path="/solicitudes" element={<Solicitudes />} />
-                    <Route
-                      path="/viajescompartidos"
-                      element={<Viajescompartidos />}
-                    />
-                    <Route
-                      path="/mihistorialviajes"
-                      element={<MiHistorialViajes />}
-                    />
-                    <Route
-                      path="/viajespendientes"
-                      element={<Viajespendientes />}
-                    />
-                    <Route
-                      path="/verTodosLosViajes/:id/:name"
-                      element={<VerTodosLosViajes />}
-                    />
-                    <Route path="/chat" element={<Chat />} />
-                    <Route
-                      path="/verTodosMisViajes"
-                      element={<VerTodosMisViajes />}
-                    />
-                  </Route>
+                  <Route path="/changeEmail" element={<ChangeEmail />} />
+                </Route>
+
+                <Route element={<ProtectedRoute />}>
+                  <Route path="/main" element={<Main />} />
+                  <Route path="/location" element={<Location />} />
+                  <Route path="/location/edit/:id" element={<EditLocation />} />
+                  <Route path="/perfil" element={<MiPerfil />} />
+                  <Route path="/verperfil" element={<VerPerfil />} />
+                  <Route path="/verviaje" element={<Verviaje />} />
+                  <Route path="/crearviaje" element={<Crearviaje />} />
+                  <Route path="/editarperfil" element={<Editarperfil />} />
+                  <Route path="/addgasto" element={<Addgasto />} />
+                  <Route path="/vermiviaje" element={<Vermiviaje />} />
+                  <Route path="/gastos" element={<Gastos />} />
+                  <Route path="/reseñaUsuario/" element={<ReseñaUsuario />} />
+                  <Route path="/solicitudes" element={<Solicitudes />} />
+                  <Route
+                    path="/viajescompartidos"
+                    element={<Viajescompartidos />}
+                  />
+                  <Route
+                    path="/mihistorialviajes"
+                    element={<MiHistorialViajes />}
+                  />
+                  <Route
+                    path="/viajespendientes"
+                    element={<Viajespendientes />}
+                  />
+                  <Route
+                    path="/verTodosLosViajes/:id/:name"
+                    element={<VerTodosLosViajes />}
+                  />
+                  <Route path="/chat" element={<Chat />} />
+                  <Route
+                    path="/verTodosMisViajes"
+                    element={<VerTodosMisViajes />}
+                  />
                 </Route>
               </Routes>
             </BrowserRouter>

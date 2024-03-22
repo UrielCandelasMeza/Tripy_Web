@@ -22,4 +22,7 @@ export const verifyOTP = (otp) => axios.post('/auth/otp', otp)
 
 export const verifyIsActive = (id) => axios.get(`/auth/active/${id}`)
 
+export const changeEmail = (data, id) => axios.put(`/email/change/${id}`, data)
+
+export const resendOTP = (data) => axios.post('/resend/otp', data)
 
