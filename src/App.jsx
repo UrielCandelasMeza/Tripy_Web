@@ -31,6 +31,11 @@ import MiHistorialViajes from "./pages/MiHistorialViajes";
 import VerifyOTP from "./pages/VerifyOTP";
 import UserProvider from "./context/UsersContext";
 import ChangeEmail from "./pages/ChangeEmail";
+import VerifyID from "./pages/VerifyID";
+import GetAccountRequests from "./pages/GetAccountRequests";
+import AdminRoute from "./auth/AdminRoutes";
+import GetRequest from "./pages/GetRequest";
+import RedirectRoute from "./auth/RedirectRoute";
 
 function App() {
   return (
@@ -43,6 +48,8 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/login" element={<Login />} />
+                <Route path="/verifyID" element={<VerifyID />} />
+                <Route path="/redirectRoute" element={<RedirectRoute />} />
 
                 <Route element={<OTPRoute />}>
                   <Route path="/verify" element={<VerifyOTP />} />
@@ -84,6 +91,13 @@ function App() {
                     path="/verTodosMisViajes"
                     element={<VerTodosMisViajes />}
                   />
+                  <Route element={<AdminRoute />}>
+                    <Route
+                      path="/getAccountRequests"
+                      element={<GetAccountRequests />}
+                    />
+                    <Route path="/seeRequest" element={<GetRequest />} />
+                  </Route>
                 </Route>
               </Routes>
             </BrowserRouter>

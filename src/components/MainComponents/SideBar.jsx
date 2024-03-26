@@ -12,11 +12,12 @@ import {
   IoChatboxEllipsesOutline,
   IoAddCircleOutline,
 } from "react-icons/io5";
+import { CiSquareQuestion } from "react-icons/ci";
 import { useAuth } from "../../context/AuthContext";
 import { useTravels } from "../../context/TravelsContext";
 
 function SideBar({ src, alt }) {
-  const { user, logoutFunc } = useAuth();
+  const { user, logoutFunc, isAdmin } = useAuth();
   return (
     <>
       <div className="sideBar">
@@ -75,7 +76,19 @@ function SideBar({ src, alt }) {
               </p>
             </Link>
           </div>
+
+          {isAdmin && (
+            <div className="divOneOptionsSideBar">
+              <Link to="/getAccountRequests" className="link">
+                <p>
+                  <CiSquareQuestion className="iconSideBar" />
+                  Ver solicitudes de creacion de cuenta
+                </p>
+              </Link>
+            </div>
+          )}
         </div>
+
         <div className="divLogOutSideBar">
           <Link className="link" onClick={logoutFunc}>
             <p>

@@ -16,7 +16,7 @@ export const verifyToken = (data) => axios.get('/auth/verify', data)
 
 export const googleAuth = () => axios.get('/oauth')
 
-export const getAuthorizedURL = () => axios.get('/request')
+export const getAuthorizedURL = () => axios.post('/request')
 
 export const verifyOTP = (otp) => axios.post('/auth/otp', otp)
 

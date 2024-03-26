@@ -115,10 +115,10 @@ export const AuthProvider = ({ children }) => {
     try {
       const res = await verifyOTP(otp);
       if (res.status == 200) {
-        setIsAuthenticated(true);
-        setIsOnProcessing(false);
-        setProvUser(null);
-        setUser(res.data);
+        //setIsAuthenticated(true);
+        setIsOnProcessing(true);
+        //setProvUser(null);
+        //setUser(res.data);
       }
       return res.status;
     } catch (error) {
@@ -148,6 +148,19 @@ export const AuthProvider = ({ children }) => {
     try {
       const res = await changeEmail(data, id);
       setIsOnProcessing(true);
+    } catch (error) {
+      if (Array.isArray(error.response.data)) {
+        return setErrors(error.response.data);
+      }
+      setErrors([error.response.data.message]);
+    }
+  };
+
+  const googleAuthFunc = async () => {
+    try {
+      const res = await getAuthorizedURL();
+      const data = res.data;
+      window.location.href = data.url;
     } catch (error) {
       if (Array.isArray(error.response.data)) {
         return setErrors(error.response.data);
@@ -219,6 +232,7 @@ export const AuthProvider = ({ children }) => {
         logout,
         editAcount,
         logoutFunc,
+        googleAuthFunc,
       }}
     >
       {children}

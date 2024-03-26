@@ -14,6 +14,7 @@ function VerifyOTP() {
   const onSubmit = handleSubmit(async (data) => {
     try {
       const res = await verifyOTPFunc(data);
+      navigate("/verifyID");
     } catch (error) {}
   });
   useEffect(() => {
