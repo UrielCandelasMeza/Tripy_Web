@@ -7,7 +7,6 @@ function GeneralInput({
   name,
   onChangeHandler,
   className,
-  value,
 }) {
   return (
     <input
@@ -16,7 +15,6 @@ function GeneralInput({
       placeholder={placeholder}
       onChange={onChangeHandler}
       className={className}
-      value={value}
     />
   );
 }

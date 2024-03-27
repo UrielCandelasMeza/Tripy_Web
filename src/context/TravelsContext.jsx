@@ -1,25 +1,17 @@
 import { useContext, createContext, useEffect, useState } from "react";
 
 import {
-  getAllTravels,
-  getTravel,
-  getSharedTravels,
   addSecondUser,
-  getTravelsI,
-  getTravelsA,
-  registerNewTravel,
-  declineRequest,
-  getSharedTravel,
-  getAllTransports,
-  getAllLocationTravels,
-  getAllExpenses,
-  getAllExtras,
   addTravelRequest,
-  getRequest,
+  declineRequest,
+  deleteSecondUser,
   deleteTravel,
+  getRequest,
+  getTravel,
+  getTravelsA,
+  getTravelsI,
+  registerNewTravel,
 } from "../api/travels.js";
-
-import io from "socket.io-client";
 
 import { useAuth } from "../context/AuthContext";
 

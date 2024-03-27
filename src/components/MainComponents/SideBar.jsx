@@ -1,8 +1,4 @@
-import React, { useEffect } from "react";
-import { useLocations } from "../../context/LocationsContext";
-import { useParams, useNavigate, Link } from "react-router-dom";
-import GeneralButton from "../GeneralComponents/GeneralButton";
-import "../../scss/SideBar.scss";
+import { Link } from "react-router-dom";
 import {
   IoHomeOutline,
   IoCashOutline,
@@ -14,7 +10,7 @@ import {
 } from "react-icons/io5";
 import { CiSquareQuestion } from "react-icons/ci";
 import { useAuth } from "../../context/AuthContext";
-import { useTravels } from "../../context/TravelsContext";
+import "../../scss/SideBar.scss";
 
 function SideBar({ src, alt }) {
   const { user, logoutFunc, isAdmin } = useAuth();
@@ -32,7 +28,9 @@ function SideBar({ src, alt }) {
           </div>
         </div>
 
-        <div className="divOptionsSideBar">
+        <div
+          className={isAdmin ? "divOptionsSideBarAdmin" : "divOptionsSideBar"}
+        >
           <div className="divOneOptionsSideBar">
             <Link to="/main" className="link">
               <p>
@@ -41,6 +39,16 @@ function SideBar({ src, alt }) {
               </p>
             </Link>
           </div>
+
+          <div className="divOneOptionsSideBar">
+            <Link to="/crearviaje" className="link">
+              <p>
+                <IoAddCircleOutline className="iconSideBar" />
+                Crear viaje
+              </p>
+            </Link>
+          </div>
+
           <div className="divOneOptionsSideBar">
             <Link to="/solicitudes" className="link">
               <p>
@@ -60,10 +68,10 @@ function SideBar({ src, alt }) {
           </div>
 
           <div className="divOneOptionsSideBar">
-            <Link to="/crearviaje" className="link">
+            <Link to="/añadirGasto" className="link">
               <p>
-                <IoAddCircleOutline className="iconSideBar" />
-                Crear viaje
+                <IoCashOutline className="iconSideBar" />
+                Añadir Gasto
               </p>
             </Link>
           </div>
@@ -78,14 +86,24 @@ function SideBar({ src, alt }) {
           </div>
 
           {isAdmin && (
-            <div className="divOneOptionsSideBar">
-              <Link to="/getAccountRequests" className="link">
-                <p>
-                  <CiSquareQuestion className="iconSideBar" />
-                  Ver solicitudes de creacion de cuenta
-                </p>
-              </Link>
-            </div>
+            <>
+              <div className="divOneOptionsSideBar">
+                <Link to="/getAccountRequests" className="link">
+                  <p>
+                    <CiSquareQuestion className="iconSideBar" />
+                    Ver solicitudes de creacion de cuenta
+                  </p>
+                </Link>
+              </div>
+              <div className="divOneOptionsSideBar">
+                <Link to="/getAccountRequests" className="link">
+                  <p>
+                    <CiSquareQuestion className="iconSideBar" />
+                    Registrar Locaciones
+                  </p>
+                </Link>
+              </div>
+            </>
           )}
         </div>
 
