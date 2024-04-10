@@ -69,8 +69,8 @@ function VerifyID() {
 
   return (
     <div>
-      <button onClick={startCamera}>Start Camera</button>
-      <button onClick={takePhoto}>Take Photo</button>
+      <button onClick={startCamera}>Iniciar Camara</button>
+      <button onClick={takePhoto}>Tomar Fotografia</button>
       <video ref={videoRef} autoPlay />
       {photoFile && <img src={URL.createObjectURL(photoFile)} alt="Captured" />}
       <canvas
@@ -81,13 +81,16 @@ function VerifyID() {
       />
       <form onSubmit={onSubmit}>
         <label>
+          <p>Frente de la tarjeta de identidad</p>
           <input type="file" {...register("image1", { required: true })} />
         </label>
         <label>
+          <p>Parte trasera de la tarjeta de identidad</p>
           <input type="file" {...register("image2", { required: true })} />
         </label>
         {visibleSecondInput && (
           <label>
+            <p>Fotografia del usuario</p>
             <input type="file" {...register("image3", { required: true })} />
           </label>
         )}
