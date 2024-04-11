@@ -68,7 +68,7 @@ function App() {
                   <Route path="/añadirGasto" element={<Addgasto />} />
                   <Route path="/vermiviaje" element={<Vermiviaje />} />
                   <Route path="/gastos" element={<Gastos />} />
-                  <Route path="/reseñaUsuario/" element={<ReseñaUsuario />} />
+                  <Route path="/reseñaUsuario" element={<ReseñaUsuario />} />
                   <Route path="/solicitudes" element={<Solicitudes />} />
                   <Route
                     path="/viajescompartidos"

@@ -23,3 +23,5 @@ export const getTravelsI = (id) =>
 export const getTravelsA = (id) => axios.get(`/travels/requested/active/${id}`)
 
 export const getRequest = id => axios.get(`/request/get/${id}`)
+
+export const getRegisterComent = (comentario) => axios.post(`/travels/locacionComentario`,comentario)

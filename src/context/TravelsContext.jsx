@@ -6,6 +6,7 @@ import {
   declineRequest,
   deleteSecondUser,
   deleteTravel,
+  getRegisterComent,
   getRequest,
   getTravel,
   getTravelsA,
@@ -246,6 +247,19 @@ const TravelProvider = ({ children }) => {
     }
   };
 
+  const registerComent = async (data) => {
+    try {
+
+      const res = await getRegisterComent(data);
+    } catch (error) {
+      if (Array.isArray(error.response.data)) {
+        return setErrors(error.response.data);
+      }
+      setErrors([error.response.data.message]);
+    }
+  }
+
+
   useEffect(() => {
     if (errors.length > 0) {
       const timmer = setTimeout(() => {
@@ -254,6 +268,7 @@ const TravelProvider = ({ children }) => {
       return () => clearTimeout(timmer);
     }
   }, [errors]);
+
 
   /*useEffect(() => {
     socket.on('send_request', (data) => {
@@ -298,6 +313,7 @@ const TravelProvider = ({ children }) => {
         locationTravels,
         getImages,
         images,
+        registerComent,
       }}
     >
       {children}
