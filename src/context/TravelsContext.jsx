@@ -7,6 +7,7 @@ import {
   deleteSecondUser,
   addNewExpense,
   deleteTravel,
+  getRegisterComent,
   getRequest,
   getTravel,
   getTravelsA,
@@ -231,6 +232,17 @@ const TravelProvider = ({ children }) => {
     }
   };
 
+  const registerComent = async (data) => {
+  try {
+      const res = await getRegisterComent(data);
+    } catch (error) {
+      if (Array.isArray(error.response.data)) {
+        return setErrors(error.response.data);
+      }
+      setErrors([error.response.data.message]);
+    }
+  }
+
   const registerExpense = async (data) => {
     try {
       const res = await addNewExpense(data);
@@ -240,7 +252,7 @@ const TravelProvider = ({ children }) => {
       }
       setErrors([error.response.data.message]);
     }
-  };
+  }
 
   const getExpensesFunc = async (id) => {
     try {
@@ -262,6 +274,7 @@ const TravelProvider = ({ children }) => {
       return () => clearTimeout(timmer);
     }
   }, [errors]);
+
 
   /*useEffect(() => {
     socket.on('send_request', (data) => {
@@ -307,6 +320,7 @@ const TravelProvider = ({ children }) => {
         transports,
         locationTravels,
         images,
+        registerComent,
       }}
     >
       {children}
