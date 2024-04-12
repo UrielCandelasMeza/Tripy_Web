@@ -22,6 +22,8 @@ function VerTodosMisViajes() {
   const myTravels = travelsActive.travels;
   const myLocations = travelsActive.locations_user1;
   const myExpenses = travelsActive.expenses_user1;
+  console.log();
+  //
 
   const sharedTravels = travelsActive.sharedTravels;
   const sharedLocations = travelsActive.locations_user2;
@@ -53,7 +55,7 @@ function VerTodosMisViajes() {
                       )
                     }
                     expenses={
-                      myExpenses ? myExpenses[i].quantity : <p>Cargando</p>
+                      myExpenses ? myExpenses[i].totalExpenses : <p>Cargando</p>
                     }
                     myTravel={true}
                     travelDate={travel.travel_date}
@@ -61,7 +63,18 @@ function VerTodosMisViajes() {
                     className="travelUsersCardMisViajes"
                     personsCuantity={travel.companions}
                     sharedExpenses={
-                      myExpenses ? myExpenses[i].expense : <p>Cargando</p>
+                      myExpenses ? (
+                        myExpenses[i]?.expenses?.find(
+                          (expense) => expense.id_user2 === null
+                        ).expense
+                      ) : (
+                        <p>Cargando</p>
+                      )
+                    }
+                    onClick={() =>
+                      navigate(`/gastos`, {
+                        state: { expenses: myExpenses[i]?.expenses },
+                      })
                     }
                   />
                 ))

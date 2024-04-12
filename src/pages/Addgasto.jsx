@@ -3,15 +3,42 @@ import GeneralInput from "../components/GeneralComponents/GeneralInput";
 import { useForm } from "react-hook-form";
 import { useAuth } from "../context/AuthContext";
 import { IoCashOutline } from "react-icons/io5";
+import { useTravels } from "../context/TravelsContext";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "../scss/Addgasto.scss";
 
 function Addgasto() {
-  const { isAdmin } = useAuth();
+  const { user } = useAuth();
+  const { getTravelsActive, travelsActive, registerExpense } = useTravels();
   const { register, handleSubmit } = useForm();
+  const navigate = useNavigate();
 
-  const onSubmit = handleSubmit((data) => {
-    console.log(data);
+  useEffect(() => {
+    getTravelsActive(user?.id);
+  }, []);
+
+  const onSubmit = handleSubmit(async (data) => {
+    const obj = {
+      id_travel: data.id_travel,
+      id_user1: travels.find((travel) => travel.id === data.id_travel).id_user1,
+      id_user2: travels.find((travel) => travel.id === data.id_travel).id_user2,
+      expense: data.expense,
+      quantity: data.quantity,
+    };
+    try {
+      await registerExpense(obj);
+      navigate("/main");
+    } catch (error) {
+      alert(error);
+    }
   });
+  console.log(travelsActive);
+  const travels = travelsActive?.travels;
+  const locations_user1 = travelsActive?.locations_user1;
+  const locations_user2 = travelsActive?.locations_user2;
+  const users1 = travelsActive?.usersU1;
+  const users2 = travelsActive?.usersU2;
 
   return (
     <>
@@ -33,20 +60,25 @@ function Addgasto() {
             </p>
 
             <form onSubmit={onSubmit}>
-              <select id="lang" {...register("id_travel", { required: true })}>
-                <option value="viaje1">Viaje 1</option>
-                <option value="viaje2">Viaje 2</option>
-                <option value="viaje3">Viaje 3</option>
+              <select
+                id="lang"
+                required
+                {...register("id_travel", { required: true })}
+              >
+                <option value="">Seleccionar</option>
+                {locations_user1?.map((location, i) => (
+                  <option value={travels[i].id} key={i}>
+                    {location.location_name}
+                  </option>
+                ))}
+                {locations_user2?.map((location, i) => (
+                  <option value={travels[i].id} key={i}>
+                    {location.location_name}
+                  </option>
+                ))}
               </select>
 
               <div className="numusuAddGasto">
-                <p className="spacetextAddGasto">
-                  Usuario al que deseas añadir el gasto
-                </p>
-                <select id="lang" {...register("id_user", { required: true })}>
-                  <option value="miID">Yo</option>
-                  <option value="IDusuario2">Nombre de otro usuario</option>
-                </select>
                 <p className="spacetextAddGasto">Cantidad del gasto</p>
                 <span>$</span>
                 <GeneralInput
