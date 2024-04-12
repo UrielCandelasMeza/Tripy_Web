@@ -3,12 +3,13 @@ import AdminMain from "../components/MainComponents/AdminMain";
 import ConsultLocations from "../components/MainComponents/ConsultLocations";
 import SideBar from "../components/MainComponents/SideBar";
 import { useAuth } from "../context/AuthContext";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import "../scss/Vermiviaje.scss";
 
 function Vermiviaje() {
   const { isAdmin } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
   const travel = location.state.travel;
   const image = useMemo(() => travel.image, [travel]);
   return (
@@ -35,7 +36,7 @@ function Vermiviaje() {
                 </p>
                 <p className="info">
                   Usuario con el cual se realizo el viaje{" "}
-                  <a className="text1">{travel.expense}</a>
+                  <a className="text1">{travel.user.userName}</a>
                 </p>
                 <p className="info">
                   Máximo de personas en el viaje{" "}
@@ -44,6 +45,15 @@ function Vermiviaje() {
                 <p className="info">
                   Gastos totales hasta el momento:{" "}
                   <a className="text1">${travel.quantity}</a>
+                </p>
+                <p className="info">
+                  <button
+                    onClick={() =>
+                      navigate("/gastos", { state: { id: travel.travel.id } })
+                    }
+                  >
+                    Registro de gastos
+                  </button>
                 </p>
                 <p className="info2">Requisitos extra:</p>
 

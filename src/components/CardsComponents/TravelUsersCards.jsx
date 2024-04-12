@@ -1,7 +1,7 @@
-import { IoPerson } from 'react-icons/io5'
-import { MdOutlineAttachMoney } from 'react-icons/md'
-import { useTravels } from '../../context/TravelsContext'
-import '../../scss/TravelUsersCards.scss'
+import { IoPerson } from "react-icons/io5";
+import { MdOutlineAttachMoney } from "react-icons/md";
+import { useTravels } from "../../context/TravelsContext";
+import "../../scss/TravelUsersCards.scss";
 
 function TravelUsersCards({
   userName,
@@ -14,16 +14,15 @@ function TravelUsersCards({
   myTravel = false,
   id_travel = null,
 }) {
-
-  const { deleteSomeTravel } = useTravels()
+  const { deleteSomeTravel } = useTravels();
 
   const killSomeTravel = async (id) => {
     try {
-      const res = await deleteSomeTravel(id)
+      const res = await deleteSomeTravel(id);
     } catch (error) {
-      console.log(error)
+      console.log(error);
     }
-  }
+  };
 
   return (
     <div className="mainContainerTravelUsers" onClick={onClick}>
@@ -32,7 +31,7 @@ function TravelUsersCards({
         <div className="divOtherInfoTravelUsersCard">
           <div className="divSharedExpensesTravelUsersCard">
             <p className="pTravelUserExpensesP">
-              Gastos a compartir: {sharedExpenses}
+              Gastos iniciales a compartir: {sharedExpenses}
             </p>
           </div>
           <div className="divCantPersonasTravelUsersCard">
@@ -46,13 +45,18 @@ function TravelUsersCards({
           <p className="pTravelUserTravelDate">Fecha del viaje: {travelDate}</p>
         </div>
         {myTravel && (
-        <div className="divBtnTravelUserCard">
-          <button className="btnTravelUserCard" onClick={() => killSomeTravel(id_travel)}>Terminar viaje</button>
-        </div>
-      )}
+          <div className="divBtnTravelUserCard">
+            <button
+              className="btnTravelUserCard"
+              onClick={() => killSomeTravel(id_travel)}
+            >
+              Terminar viaje
+            </button>
+          </div>
+        )}
       </div>
     </div>
-  )
+  );
 }
 
-export default TravelUsersCards
+export default TravelUsersCards;

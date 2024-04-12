@@ -5,12 +5,14 @@ import {
   addTravelRequest,
   declineRequest,
   deleteSecondUser,
+  addNewExpense,
   deleteTravel,
   getRequest,
   getTravel,
   getTravelsA,
   getTravelsI,
   registerNewTravel,
+  getExpenses,
 } from "../api/travels.js";
 
 import { useAuth } from "../context/AuthContext";
@@ -205,23 +207,6 @@ const TravelProvider = ({ children }) => {
       setErrors([error.response.data]);
     }
   };
-  const getImages = () => {
-    const arrimages = [
-      "https://raw.githubusercontent.com/ElliotFrias/imgsTripy/main/images/defaultTestA.jpg",
-      "https://raw.githubusercontent.com/ElliotFrias/imgsTripy/main/images/defaultTestC.jpg",
-      "https://raw.githubusercontent.com/ElliotFrias/imgsTripy/main/images/defaultTestE.jpg",
-      "https://raw.githubusercontent.com/ElliotFrias/imgsTripy/main/images/defaultTestI.jpg",
-      "https://raw.githubusercontent.com/ElliotFrias/imgsTripy/main/images/defaultTestM.jpg",
-      "https://raw.githubusercontent.com/ElliotFrias/imgsTripy/main/images/defaultTestU.jpg",
-      "https://raw.githubusercontent.com/ElliotFrias/imgsTripy/main/images/acapulcoMain.jpg",
-      "https://raw.githubusercontent.com/ElliotFrias/imgsTripy/main/images/cañonMain.jpg",
-      "https://raw.githubusercontent.com/ElliotFrias/imgsTripy/main/images/tajinMain.png",
-      "https://raw.githubusercontent.com/ElliotFrias/imgsTripy/main/images/uxmalMain.jpg",
-      "https://raw.githubusercontent.com/ElliotFrias/imgsTripy/main/images/monteMain.jpg",
-      "https://raw.githubusercontent.com/ElliotFrias/imgsTripy/main/images/izamalMain.png",
-    ];
-    setImages(arrimages);
-  };
 
   const getUserRequest = async (id) => {
     try {
@@ -238,6 +223,29 @@ const TravelProvider = ({ children }) => {
   const deleteSomeTravel = async (id) => {
     try {
       const res = await deleteTravel(id);
+    } catch (error) {
+      if (Array.isArray(error.response.data)) {
+        return setErrors(error.response.data);
+      }
+      setErrors([error.response.data.message]);
+    }
+  };
+
+  const registerExpense = async (data) => {
+    try {
+      const res = await addNewExpense(data);
+    } catch (error) {
+      if (Array.isArray(error.response.data)) {
+        return setErrors(error.response.data);
+      }
+      setErrors([error.response.data.message]);
+    }
+  };
+
+  const getExpensesFunc = async (id) => {
+    try {
+      const res = await getExpenses(id);
+      setExpenses(res.data);
     } catch (error) {
       if (Array.isArray(error.response.data)) {
         return setErrors(error.response.data);
@@ -285,6 +293,8 @@ const TravelProvider = ({ children }) => {
         getTravelsActive,
         getUserRequest,
         setRequests,
+        registerExpense,
+        getExpensesFunc,
         requests,
         travelsActive,
         travelsInactive,
@@ -296,7 +306,6 @@ const TravelProvider = ({ children }) => {
         travels,
         transports,
         locationTravels,
-        getImages,
         images,
       }}
     >
