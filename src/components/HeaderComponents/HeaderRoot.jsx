@@ -1,6 +1,6 @@
 import React from "react";
-import { Link } from 'react-router-dom';
-import '../../scss/Header.scss'
+import { Link } from "react-router-dom";
+import "../../scss/Header.scss";
 
 function HeaderRoot() {
   return (

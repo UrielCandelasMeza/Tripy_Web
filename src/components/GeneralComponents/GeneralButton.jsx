@@ -1,9 +1,11 @@
-import React from 'react'
+import React from "react";
 
-function GeneralButton({text,type,className, onClickHandler}) {
+function GeneralButton({ text, type, className, onClickHandler }) {
   return (
-    <button type={type} onClick={onClickHandler} className={className}>{text}</button>
-  )
+    <button type={type} onClick={onClickHandler} className={className}>
+      {text}
+    </button>
+  );
 }
 
-export default GeneralButton
+export default GeneralButton;

@@ -3,7 +3,7 @@ import GeneralInput from "../GeneralComponents/GeneralInput";
 import GeneralButton from "../GeneralComponents/GeneralButton";
 import { useForm } from "react-hook-form";
 import { useLocations } from "../../context/LocationsContext";
-import { useNavigate,useParams } from 'react-router-dom';
+import { useNavigate, useParams } from "react-router-dom";
 
 function EditLocation() {
   const {
@@ -16,15 +16,19 @@ function EditLocation() {
   const navigate = useNavigate();
   const { id } = useParams();
 
-  const { editSomeLocation, getSomeLocation, errors: locationAdminErrors } = useLocations();
+  const {
+    editSomeLocation,
+    getSomeLocation,
+    errors: locationAdminErrors,
+  } = useLocations();
 
   const onSubmit = handleSubmit(async (values) => {
-    editSomeLocation(values,id)
-    navigate("/main")
+    editSomeLocation(values, id);
+    navigate("/main");
   });
 
   useEffect(() => {
-    async function loadLocation (){
+    async function loadLocation() {
       if (id) {
         const loc = await getSomeLocation(id);
         setValue("location_name", loc.location_name);
@@ -34,14 +38,14 @@ function EditLocation() {
         setValue("schedule", loc.schedule);
       }
     }
-    loadLocation()
-  },[])
+    loadLocation();
+  }, []);
   return (
     <>
       {locationAdminErrors.map((error, i) => (
         <div key={i}>{error}</div>
       ))}
-      <GeneralButton text={"Volver"} onClickHandler={() =>navigate(-1)}/>
+      <GeneralButton text={"Volver"} onClickHandler={() => navigate(-1)} />
       <h1>Editar la locacion: {id}</h1>
       <form onSubmit={onSubmit}>
         <GeneralInput

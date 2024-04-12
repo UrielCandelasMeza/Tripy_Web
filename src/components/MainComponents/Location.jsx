@@ -17,7 +17,6 @@ function Location() {
   const { registerComent } = useTravels();
   const { register, handleSubmit } = useForm();
 
-
   const element = locationHook?.state;
 
   const { isAdmin, user } = useAuth();
@@ -33,11 +32,10 @@ function Location() {
     const obj = {
       uComent: data.uComent,
       idUser: user?.id,
-      idLocation: element?.id
-    }
+      idLocation: element?.id,
+    };
     registerComent(obj);
-
-  })
+  });
 
   return (
     <>
@@ -124,47 +122,41 @@ function Location() {
             <section>
               <form onSubmit={submit}>
                 <label htmlFor="comentario">
-
-                  <textarea placeholder="Ingresa comentario..." cols="50" rows="10"
-                    {...register('uComent', { required: true })}>
-
-                  </textarea>
+                  <textarea
+                    placeholder="Ingresa comentario..."
+                    cols="50"
+                    rows="10"
+                    {...register("uComent", { required: true })}
+                  ></textarea>
                 </label>
 
                 <label htmlFor="boton">
                   <input type="submit" value="Subir comentario" />
                 </label>
-
-
               </form>
             </section>
             <section className="divComentsCards">
-              {
-                comentsComp?.length > 0 ? (
-                  comentsComp?.map((card, i) => (
-
-                    <ComentsUsersCards
-                      key={i}
-                      userName={card?.name}
-                      comentario={card?.comentario}
-                      className="divComentsCardsUsers"
-                      onClick={() => {
-                        if (card?.id == user?.id) {
-                          return navigate("/perfil")
-                        }
-                        navigate("/verperfil", {
-                          state: card.id,
-                        })
+              {comentsComp?.length > 0 ? (
+                comentsComp?.map((card, i) => (
+                  <ComentsUsersCards
+                    key={i}
+                    userName={card?.name}
+                    comentario={card?.comentario}
+                    className="divComentsCardsUsers"
+                    onClick={() => {
+                      if (card?.id == user?.id) {
+                        return navigate("/perfil");
                       }
-                      }
-                    />
-                  ))
-                )
-                  : <p>no hay comentarios</p>
-
-              }
+                      navigate("/verperfil", {
+                        state: card.id,
+                      });
+                    }}
+                  />
+                ))
+              ) : (
+                <p>no hay comentarios</p>
+              )}
             </section>
-
           </div>
         </div>
       </div>

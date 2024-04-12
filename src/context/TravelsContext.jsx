@@ -233,7 +233,7 @@ const TravelProvider = ({ children }) => {
   };
 
   const registerComent = async (data) => {
-  try {
+    try {
       const res = await getRegisterComent(data);
     } catch (error) {
       if (Array.isArray(error.response.data)) {
@@ -241,7 +241,7 @@ const TravelProvider = ({ children }) => {
       }
       setErrors([error.response.data.message]);
     }
-  }
+  };
 
   const registerExpense = async (data) => {
     try {
@@ -252,7 +252,7 @@ const TravelProvider = ({ children }) => {
       }
       setErrors([error.response.data.message]);
     }
-  }
+  };
 
   const getExpensesFunc = async (id) => {
     try {
@@ -274,7 +274,6 @@ const TravelProvider = ({ children }) => {
       return () => clearTimeout(timmer);
     }
   }, [errors]);
-
 
   /*useEffect(() => {
     socket.on('send_request', (data) => {
