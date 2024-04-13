@@ -9,89 +9,89 @@ import "../scss/Login.scss";
 import { useEffect } from "react";
 
 function LoginPage() {
-  const navigate = useNavigate();
+	const navigate = useNavigate();
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm();
+	const {
+		register,
+		handleSubmit,
+		formState: { errors },
+	} = useForm();
 
-  const {
-    signin,
-    errors: loginErrors,
-    isOnProcessing,
-    googleAuthFunc,
-    isAuthenticated,
-  } = useAuth();
-  const onSubmit = handleSubmit(async (data) => {
-    try {
-      await signin(data);
-      navigate("/main");
-    } catch (error) {}
-  });
-  useEffect(() => {
-    if (isAuthenticated) {
-      navigate("/main");
-    }
-  }, [isAuthenticated]);
+	const {
+		signin,
+		errors: loginErrors,
+		isOnProcessing,
+		googleAuthFunc,
+		isAuthenticated,
+	} = useAuth();
+	const onSubmit = handleSubmit(async (data) => {
+		try {
+			await signin(data);
+			navigate("/main");
+		} catch (error) {}
+	});
+	useEffect(() => {
+		if (isAuthenticated) {
+			navigate("/main");
+		}
+	}, [isAuthenticated]);
 
-  useEffect(() => {
-    if (isOnProcessing) {
-      navigate("/verify");
-    }
-  }, [isOnProcessing]);
-  const googleAuth = async () => {
-    try {
-      const res = await googleAuthFunc();
-    } catch (error) {}
-  };
+	useEffect(() => {
+		if (isOnProcessing) {
+			navigate("/verify");
+		}
+	}, [isOnProcessing]);
+	const googleAuth = async () => {
+		try {
+			const res = await googleAuthFunc();
+		} catch (error) {}
+	};
 
-  return (
-    <div className="container">
-      <div className="divMensaje">
-        <h1>¡Bienvenido a Tripy!</h1>
-      </div>
-      <div className="divLogin">
-        <div className="divLogin2">
-          {loginErrors.map((error, i) => (
-            <div key={i}>{error}</div>
-          ))}
+	return (
+		<div className='container'>
+			<div className='divMensaje'>
+				<h1>¡Bienvenido a Tripy!</h1>
+			</div>
+			<div className='divLogin'>
+				<div className='divLogin2'>
+					{loginErrors.map((error, i) => (
+						<div key={i}>{error}</div>
+					))}
 
-          <h1>Iniciar Sesión</h1>
-          <p>Ingresa tus datos para continuar</p>
+					<h1>Iniciar Sesión</h1>
+					<p>Ingresa tus datos para continuar</p>
 
-          <form onSubmit={onSubmit}>
-            <GeneralInput
-              dataType="email"
-              hookFormFunc={register}
-              name="email"
-              placeholder="Correo Electrónico"
-            />
-            {errors.email && <p>El email es requerido</p>}
-            <GeneralInput
-              dataType="password"
-              hookFormFunc={register}
-              name="password"
-              placeholder="Contraseña"
-              className="inputPassword"
-            />
-            {errors.password && <p>La contraseña es requerida</p>}
+					<form onSubmit={onSubmit}>
+						<GeneralInput
+							dataType='email'
+							hookFormFunc={register}
+							name='email'
+							placeholder='Correo Electrónico'
+						/>
+						{errors.email && <p>El email es requerido</p>}
+						<GeneralInput
+							dataType='password'
+							hookFormFunc={register}
+							name='password'
+							placeholder='Contraseña'
+							className='inputPassword'
+						/>
+						{errors.password && <p>La contraseña es requerida</p>}
 
-            <GeneralButton type="submit" text="Ingresar" />
-          </form>
-          <div>
-            Iniciar sesion con google{" "}
-            <button onClick={googleAuth}>Iniciar Sesion</button>
-          </div>
-          <p>
-            ¿No tienes una cuenta?{" "}
-            <Link to="/register">Crea una cuenta aquí</Link>
-          </p>
-        </div>
-      </div>
-    </div>
-  );
+						<GeneralButton type='submit' text='Ingresar' />
+					</form>
+					<div>
+						Iniciar sesion con google{" "}
+						<button onClick={googleAuth}>Iniciar Sesion</button>
+					</div>
+					<p>
+						¿No tienes una cuenta?{" "}
+						<Link to='/register'>Crea una cuenta aquí</Link>
+					</p>
+				</div>
+			</div>
+		</div>
+	);
 }
 
 export default LoginPage;
