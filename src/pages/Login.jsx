@@ -17,19 +17,35 @@ function LoginPage() {
     formState: { errors },
   } = useForm();
 
-  const { signin, errors: loginErrors, isOnProcessing } = useAuth();
+  const {
+    signin,
+    errors: loginErrors,
+    isOnProcessing,
+    googleAuthFunc,
+    isAuthenticated,
+  } = useAuth();
   const onSubmit = handleSubmit(async (data) => {
     try {
       await signin(data);
       navigate("/main");
     } catch (error) {}
   });
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate("/main");
+    }
+  }, [isAuthenticated]);
 
   useEffect(() => {
     if (isOnProcessing) {
       navigate("/verify");
     }
   }, [isOnProcessing]);
+  const googleAuth = async () => {
+    try {
+      const res = await googleAuthFunc();
+    } catch (error) {}
+  };
 
   return (
     <div className="container">
@@ -64,6 +80,10 @@ function LoginPage() {
 
             <GeneralButton type="submit" text="Ingresar" />
           </form>
+          <div>
+            Iniciar sesion con google{" "}
+            <button onClick={googleAuth}>Iniciar Sesion</button>
+          </div>
           <p>
             ¿No tienes una cuenta?{" "}
             <Link to="/register">Crea una cuenta aquí</Link>

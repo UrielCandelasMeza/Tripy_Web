@@ -10,6 +10,8 @@ import {
   googleAuth,
   verifyIsActive,
   verifyOTP,
+  changeEmail,
+  resendOTP,
 } from "../api/auth";
 
 export const AuthContext = createContext();
@@ -29,12 +31,13 @@ export const AuthProvider = ({ children }) => {
   const [errors, setErrors] = useState([]);
   const [isAdmin, setIsAdmin] = useState(false);
   const [isOnProcessing, setIsOnProcessing] = useState(false);
+  const [provUser, setProvUser] = useState(null);
 
   const signup = async (user) => {
     const confirmPassword = user.confirmPassword;
     const password = user.password;
     if (password != confirmPassword) {
-      setErrors(["No coninciden las 2 contraseñas"]);
+      return setErrors(["No coninciden las 2 contraseñas"]);
     }
     const data = {
       name: user.name,
@@ -46,9 +49,8 @@ export const AuthProvider = ({ children }) => {
     };
     try {
       const res = await registerUser(data);
-      //setIsAuthenticated(true);
-      //setUser(res.data);
       setIsOnProcessing(true);
+      setProvUser(res.data);
     } catch (error) {
       if (Array.isArray(error.response.data)) {
         return setErrors(error.response.data);
@@ -62,7 +64,6 @@ export const AuthProvider = ({ children }) => {
       setIsAuthenticated(true);
       setUser(res.data);
       if (res.data.isAdmin) {
-        console.log(res.data.isAdmin);
         setIsAdmin(true);
       }
     } catch (error) {
@@ -90,22 +91,20 @@ export const AuthProvider = ({ children }) => {
 
   const editAcount = async (user) => {
     try {
-      const password = user.newPassword;
-      const confirmPassword = user.confirmNewPassword;
+      const password = user.password;
+      const confirmPassword = user.confirmPassword;
       if (password != confirmPassword) {
         return setErrors(["No coninciden las 2 contraseñas"]);
       }
       const data = {
         userName: user.userName,
         email: user.email,
-        newEmail: user.newEmail,
-        newPassword: user.newPassword,
-        password: user.password,
+        newPassword: user.password,
+        oldPassword: user.oldPassword,
+        image: user.image,
         id: user.id,
       };
       const res = await editUserAcount(data);
-      setUser(res.data);
-      setIsAuthenticated(true);
       return res.data;
     } catch (error) {
       setErrors([error.response.data]);
@@ -116,9 +115,52 @@ export const AuthProvider = ({ children }) => {
     try {
       const res = await verifyOTP(otp);
       if (res.status == 200) {
-        setIsAuthenticated(true);
+        //setIsAuthenticated(true);
+        setIsOnProcessing(true);
+        //setProvUser(null);
+        //setUser(res.data);
       }
       return res.status;
+    } catch (error) {
+      if (Array.isArray(error.response.data)) {
+        return setErrors(error.response.data);
+      }
+      setErrors([error.response.data.message]);
+    }
+  };
+
+  const resendOTPFunc = async (data) => {
+    try {
+      const email = {
+        email: data,
+      };
+      const res = await resendOTP(email);
+      setIsOnProcessing(true);
+    } catch (error) {
+      if (Array.isArray(error.response.data)) {
+        return setErrors(error.response.data);
+      }
+      setErrors([error.response.data.message]);
+    }
+  };
+
+  const changeEmailFunc = async (data, id) => {
+    try {
+      const res = await changeEmail(data, id);
+      setIsOnProcessing(true);
+    } catch (error) {
+      if (Array.isArray(error.response.data)) {
+        return setErrors(error.response.data);
+      }
+      setErrors([error.response.data.message]);
+    }
+  };
+
+  const googleAuthFunc = async () => {
+    try {
+      const res = await getAuthorizedURL();
+      const data = res.data;
+      window.location.href = data.url;
     } catch (error) {
       if (Array.isArray(error.response.data)) {
         return setErrors(error.response.data);
@@ -180,6 +222,9 @@ export const AuthProvider = ({ children }) => {
         errors,
         isAdmin,
         isOnProcessing,
+        provUser,
+        changeEmailFunc,
+        resendOTPFunc,
         verifyOTPFunc,
         setIsOnProcessing,
         signup,
@@ -187,6 +232,7 @@ export const AuthProvider = ({ children }) => {
         logout,
         editAcount,
         logoutFunc,
+        googleAuthFunc,
       }}
     >
       {children}

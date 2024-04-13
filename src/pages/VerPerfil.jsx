@@ -1,42 +1,43 @@
-import SideBar from '../components/MainComponents/SideBar'
-import TravelUsersCards from '../components/CardsComponents/TravelUsersCards'
-import ReviewCard from '../components/CardsComponents/ReviewCard'
-import { useAuth } from '../context/AuthContext'
-import { useTravels } from '../context/TravelsContext'
-import { useEffect } from 'react'
-import { useParams, Link, useNavigate } from 'react-router-dom'
+import SideBar from "../components/MainComponents/SideBar";
+import TravelUsersCards from "../components/CardsComponents/TravelUsersCards";
+import ReviewCard from "../components/CardsComponents/ReviewCard";
+import { useAuth } from "../context/AuthContext";
+import { useEffect } from "react";
+import { useUser } from "../context/UsersContext";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 
-import '../scss/VerPerfil.scss'
-import { GiCommercialAirplane } from 'react-icons/gi'
-import GeneralButton from '../components/GeneralComponents/GeneralButton'
+import "../scss/VerPerfil.scss";
+import { GiCommercialAirplane } from "react-icons/gi";
+import GeneralButton from "../components/GeneralComponents/GeneralButton";
 
 function VerPerfil() {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { user } = useAuth();
+  const { getTravelsComents, travelsAndComents } = useUser();
 
-  const { id, name } = useParams()
-
-  const { getComentaries, commentaries, user } = useAuth()
-  const { getTravelsInactive, travelsInactive } = useTravels()
+  const state = location.state;
 
   useEffect(() => {
-    getTravelsInactive(id)
-    getComentaries(id)
-  },[])
+    getTravelsComents(state);
+  }, []);
 
-  const users = commentaries.users
-  const comentaries = commentaries.commentaries
+  const reviews = travelsAndComents?.reviews;
+  const users = reviews?.users;
+  const comentaries = reviews?.comentary;
 
-  const travels = travelsInactive.travels
-  const expenses = travelsInactive.expenses
-  const locations = travelsInactive.locations
-  const extras = travelsInactive.extras
+  const travels = travelsAndComents?.myTravels;
+  const sharedTravels = travelsAndComents?.sharedTravels;
 
-  const onClickHandler = (i) => {
-    if (user.id === users[i].id) {
-      navigate('/perfil')
-    } else {
-      navigate(`/verperfil/${users[i].id}/${users[i].name}`)
-    }
+  const otherUser = travelsAndComents?.user;
+  const image = travelsAndComents?.image;
+
+  function getDate(dateparams) {
+    const date = new Date(dateparams);
+    const day = date.getDate();
+    const month = date.getMonth() + 1;
+    const year = date.getFullYear();
+    return `${day}/${month}/${year}`;
   }
 
   return (
@@ -47,9 +48,9 @@ function VerPerfil() {
         </div>
         <div className="divContentTodosViajes">
           <div className="divUserTodosViajes">
-            <h2>{name}</h2>
+            <h2>{otherUser?.name}</h2>
             <div className="divProfilePictureTodosViajes">
-              <img className="profilePictureTodosViajes"></img>
+              <img src={image} className="profilePictureTodosViajes"></img>
             </div>
           </div>
           <div className="divTitleTodosViajes">
@@ -58,28 +59,61 @@ function VerPerfil() {
               <p>Viajes</p>
             </div>
             <div className="divTitleDerecha">
-              <Link to={`/verTodosLosViajes/${id}/${name}`} className="link">
-                <p>Ver todo</p>
-              </Link>
+              {travels?.length > 0 && sharedTravels.length > 0 ? (
+                <Link
+                  to="/mihistorialviajes"
+                  state={{ travels, sharedTravels }}
+                  className="link"
+                >
+                  <p>Ver todo</p>
+                </Link>
+              ) : null}
             </div>
           </div>
           <div className="divTravelCardsTodosViajesOG">
             <div className="divTravelCardsTodosViajes">
-              {travels?.map((travel, i) => {
-                if (i < 5) {
-                  return (
-                    <TravelUsersCards
-                      key={i}
-                      userName={locations[i].location_name}
-                      expenses={expenses[i].quantity}
-                      travelDate={travel.travel_date}
-                      className="travelCardsTodosViajes"
-                      personsCuantity={travel.companions}
-                      sharedExpenses={expenses[i].expense}
-                    />
-                  )
-                }
-              })}
+              {travels?.length > 0 ? (
+                travels?.map((travel, i) => {
+                  if (i < 5) {
+                    return (
+                      <TravelUsersCards
+                        key={i}
+                        userName={travel.location.location_name}
+                        expenses={travel.quantity}
+                        travelDate={travel.travel.travel_date}
+                        className="travelCardsTodosViajes"
+                        personsCuantity={travel.travel.companions}
+                        sharedExpenses={travel.expense}
+                        onClick={() =>
+                          navigate(`/vermiviaje`, { state: { travel } })
+                        }
+                      />
+                    );
+                  }
+                })
+              ) : (
+                <p>No hay viajes</p>
+              )}
+              {sharedTravels?.length > 0
+                ? sharedTravels?.map((travel, i) => {
+                    if (i < 5) {
+                      return (
+                        <TravelUsersCards
+                          key={i}
+                          userName={travel.location.location_name}
+                          expenses={travel.quantity}
+                          travelDate={travel.travel.travel_date}
+                          className="travelCardsTodosViajes"
+                          personsCuantity={travel.travel.companions}
+                          sharedExpenses={travel.expense}
+                          onClick={() =>
+                            navigate(`/vermiviaje`, { state: { travel } })
+                          }
+                        />
+                      );
+                    }
+                  })
+                : null}
             </div>
           </div>
           <div className="headerReviews">
@@ -88,26 +122,36 @@ function VerPerfil() {
               text="Añadir reseña"
               className="buttonReviews"
               onClickHandler={() => {
-                navigate(`/reseñaUsuario/${id}`)
+                navigate(`/reseñaUsuario`, { state: state });
               }}
             />
           </div>
           <div className="divReviews">
-            {comentaries?.map((comentary, i) => (
-              <ReviewCard
-                key={i}
-                onClick={() => onClickHandler(i)}
-                comment={comentary.comentary_text}
-                date={comentary.createdAt}
-                punctuation={comentary.rate}
-                userName={users[i].userName}
-              />
-            ))}
+            {reviews?.length > 0 ? (
+              reviews?.map((comentary, i) => (
+                <ReviewCard
+                  key={i}
+                  onClick={() => {
+                    if (comentary.user.id === user.id) {
+                      return navigate("/perfil");
+                    }
+                    return navigate("/verperfil", { state: comentary.user.id });
+                  }}
+                  comment={comentary.comentary.comentary_text}
+                  date={getDate(comentary.comentary.createdAt)}
+                  punctuation={comentary.comentary.rate}
+                  userName={comentary.user.userName}
+                  usersImg={comentary.imgReviews}
+                />
+              ))
+            ) : (
+              <p>No hay reseñas</p>
+            )}
           </div>
         </div>
       </div>
     </>
-  )
+  );
 }
 
-export default VerPerfil
+export default VerPerfil;

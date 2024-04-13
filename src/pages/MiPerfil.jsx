@@ -14,28 +14,26 @@ function MiPerfil() {
   const navigate = useNavigate();
 
   const { user } = useAuth();
-  const { getComentaries, commentaries } = useUser();
-  const {
-    getTravelsInactive,
-    travelsInactive,
-    getTravelsActive,
-    travelsActive,
-  } = useTravels();
+  const { getTravelsComents, travelsAndComents } = useUser();
 
   useEffect(() => {
-    getTravelsInactive(user.id);
-    getTravelsActive(user.id);
-    getComentaries(user.id);
-    console.log(user);
+    getTravelsComents(user.id);
   }, []);
 
-  const users = commentaries.users;
-  const comentaries = commentaries.commentaries;
+  const reviews = travelsAndComents?.reviews;
+  const users = reviews?.users;
+  const comentaries = reviews?.comentary;
 
-  const travels = travelsInactive.travels;
-  const expenses = travelsInactive.expenses;
-  const locations = travelsInactive.locations;
-  const extras = travelsInactive.extras;
+  const travels = travelsAndComents?.myTravels;
+  const sharedTravels = travelsAndComents?.sharedTravels;
+
+  function getDate(dateparams) {
+    const date = new Date(dateparams);
+    const day = date.getDate();
+    const month = date.getMonth() + 1;
+    const year = date.getFullYear();
+    return `${day}/${month}/${year}`;
+  }
 
   return (
     <>
@@ -62,8 +60,12 @@ function MiPerfil() {
               <p>Mi historial de viajes</p>
             </div>
             <div className="divTitleDerecha">
-              {travels?.length > 0 ? (
-                <Link to="/mihistorialviajes" className="link">
+              {travels?.length > 0 && sharedTravels.length > 0 ? (
+                <Link
+                  to="/mihistorialviajes"
+                  state={{ travels, sharedTravels }}
+                  className="link"
+                >
                   <p>Ver todo</p>
                 </Link>
               ) : null}
@@ -77,12 +79,37 @@ function MiPerfil() {
                     return (
                       <TravelUsersCards
                         key={i}
-                        userName={locations[i].location_name}
-                        expenses={expenses[i].quantity}
-                        travelDate={travel.travel_date}
+                        userName={travel.location.location_name}
+                        expenses={travel.quantity}
+                        travelDate={travel.travel.travel_date}
                         className="travelCardsTodosViajes"
-                        personsCuantity={travel.companions}
-                        sharedExpenses={expenses[i].expense}
+                        personsCuantity={travel.travel.companions}
+                        sharedExpenses={travel.expense}
+                        onClick={() =>
+                          navigate(`/vermiviaje`, { state: { travel } })
+                        }
+                      />
+                    );
+                  }
+                })
+              ) : (
+                <p>No hay viajes</p>
+              )}
+              {sharedTravels?.length > 0 ? (
+                sharedTravels?.map((travel, i) => {
+                  if (i < 5) {
+                    return (
+                      <TravelUsersCards
+                        key={i}
+                        userName={travel.location.location_name}
+                        expenses={travel.quantity}
+                        travelDate={travel.travel.travel_date}
+                        className="travelCardsTodosViajes"
+                        personsCuantity={travel.travel.companions}
+                        sharedExpenses={travel.expense}
+                        onClick={() =>
+                          navigate(`/vermiviaje`, { state: { travel } })
+                        }
                       />
                     );
                   }
@@ -94,17 +121,18 @@ function MiPerfil() {
           </div>
           <p className="p-Reviews">Reseñas</p>
           <div className="divReviews">
-            {comentaries?.length > 0 ? (
-              comentaries?.map((comentary, i) => (
+            {reviews?.length > 0 ? (
+              reviews?.map((comentary, i) => (
                 <ReviewCard
                   key={i}
                   onClick={() =>
-                    navigate(`/verperfil/${users[i].id}/${users[i].name}`)
+                    navigate(`/verperfil`, { state: comentary.user.id })
                   }
-                  comment={comentary.comentary_text}
-                  date={comentary.createdAt}
-                  punctuation={comentary.rate}
-                  userName={users[i].userName}
+                  comment={comentary.comentary.comentary_text}
+                  date={getDate(comentary.comentary.createdAt)}
+                  punctuation={comentary.comentary.rate}
+                  userName={comentary.user.userName}
+                  usersImg={comentary.imgReviews}
                 />
               ))
             ) : (

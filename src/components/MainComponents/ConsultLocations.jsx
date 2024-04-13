@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLocations } from "../../context/LocationsContext";
 import TravelsCards from "../CardsComponents/TravelsCards";
@@ -10,8 +10,9 @@ function ConsultLocations() {
   useEffect(() => {
     getLocations();
   }, []);
-  const loc = locations.locations;
-  const img = locations.images;
+
+  const loc = useMemo(() => locations.locations, [locations]);
+  const img = useMemo(() => locations.images, [locations]);
   return (
     <div className="divConsultTravelCards">
       {loc?.length > 0 ? (

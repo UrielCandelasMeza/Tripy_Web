@@ -1,0 +1,58 @@
+.navbar-container{
+    background-color: #001C30;
+    height: 90px;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    top: 0;
+    z-index: 999;
+}
+.about_us{
+    position: absolute;
+    left: 30px;
+}
+.navbar-container img{
+    position: absolute;
+    top: 1;
+    margin-left: 5px;
+    align-items: center;
+    justify-content: center;
+}
+.support{
+    position: absolute;
+    left: 315px;
+}
+.politicas{
+    position: absolute;
+    left: 481px
+}
+.register{
+    padding-right: 50px;
+    border-right: 2px solid #fff;
+    position: absolute;
+    right: 210px;
+}
+
+.login{
+    position: absolute;
+    right: 30px;
+    text-decoration: none;
+}
+.login p{
+    color: #fff;
+    text-decoration: none;
+}
+
+.register p{
+    color: #fff;
+    text-decoration: none;
+}
+.logo{
+    font-size: 30px;
+    font-weight: bolder;
+    position: absolute;
+    left: 1;
+    color: #fff;
+}

@@ -1,10 +1,4 @@
 
-.landpage{
-    background-color: #176B87;
-background-image: url("../svg/landpage.svg");
-background-attachment: fixed;
-height: 100vh;
-}
 .p-container{
     margin-left: 10%;
     width: 50%;
@@ -13,11 +7,205 @@ height: 100vh;
     font-size: 20px;
     margin-top: 2%;
 }
+.hero-container{
+    columns: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.b-container p{
+    text-align: center;
+    font-size: 30px;
+    color: #000;
+}
 .p-container2{
     margin-left: 10%;
     width: 50%;
     color: hsl(0, 0%, 100%);
     text-align: justify;
     font-size: 20px;
-    margin-top: 1%;
+}
+.img1{
+    height: 625px;
+    width:617px;
+    margin-right: 20vh;
+}
+.img2{
+    height: 460px;
+    width:450px
+}
+.card-container{
+    margin-top: 35px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    columns: 3;
+}
+.second-section{
+    margin-top: 70px;
+    display: flex;
+    columns: 2;
+}
+.second-section img{
+    margin-left: 10rem;
+}
+.second-section .p-container2{
+
+    display: flex;
+    margin-left: 10rem;
+}
+.second-section h3{
+    font-size: 40px;
+    padding-bottom: 20px;
+}
+.second-section p{
+    width: 500px;
+    height: 345px;
+    font-size: 28px;
+}
+.m-container{
+    columns: 1;
+}
+.text_info{
+    background-color: #FFB755;
+    border-top-left-radius: 150px;
+    border-bottom-left-radius: 150px;
+    width: 1104.5px;
+    height: 278px;
+    margin-top: 50px;
+    float: right;
+}
+.text_info_2{
+    background-color: #FFB755;
+    border-top-right-radius: 150px;
+    border-bottom-right-radius: 150px;
+    width: 1104.5px;
+    height: 278px;
+    margin-top: 50px;
+    float: left;
+}
+.text_info p, .text_info_2 p{
+    width: 1035px;
+    padding-top: 70px;
+    font-size: 28px;
+    text-align: right;
+}
+.text_info_2 p{
+    padding-left: 20px;
+    text-align: left;
+}
+.third-section {
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+}
+.third-section .top{
+    margin-bottom: 30px;
+    text-align: center;
+    align-items: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+.photos{
+    display: flex;
+    justify-content: center;
+    overflow-x: scroll;
+    margin:0px 30px 0px 30px;
+    border-radius: 20px;
+}
+.photos img{
+    border-radius: 20px;
+    margin-left: 50px;
+    width: 333px;
+}
+.third-section .text-3{
+    font-size: 22px;
+    margin: 40px 0px 80px 0px;
+    text-align: center;
+    align-items: center;
+}
+.text-3 p{
+    padding: 5px;
+    color: #000;
+}
+.footer {
+    height: 284px;
+    background-color: #176B87;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.general_info, .nav_footer, .about_footer{
+    margin: 0px 20px 0px 20px;
+}
+.footer p{
+    font-size: 22px;
+    color: #fff;
+    padding: 10px 0px 10px 0px;
+}
+.general_info{
+    border-right: 2px solid #fff;
+    height: 90%;
+    padding-right: 50px;
+    border-right: 2px solid #fff;
+    align-content: center;
+}
+.general_info p{
+    font-weight: 600;
+    padding: max;
+    display: flex;
+    align-items: center;
+}
+
+.general_info img{
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+
+}
+.nav_footer{
+    height: 90%;
+    width: 100%;
+    border-right: 2px solid #fff;
+    padding-right: 150px;
+
+}
+.nav_footer h3{
+    color: #fff;
+    padding: 40px 0px 20px 0px;
+    font-size: 26px;
+}
+.nav_footer p{
+    padding: 5px 0px 5px 0px;
+}
+.about_footer{
+    height: 90%;
+}
+.about_footer p{
+    width: 100%;
+}
+.about_footer h3{
+    color: #fff;
+    padding: 45px 0px 10px 0px;
+    font-size: 26px;
+}
+// futuros componentes//
+.card{
+    background-color: #176B87;
+    border-radius: 25px;
+    width: 293px;
+    height: 311px;
+    margin: 0px 30px 0px 30px;
+}
+.card h3{
+    font-size: 28px;
+    text-align: center;
+    padding-top: 40px; 
+    color: #fff;
+}
+.card p{
+    font-size: 22px;
+    text-align: center;
+    padding: 45px 10px 0px 10px;
+    color: #fff;
 }

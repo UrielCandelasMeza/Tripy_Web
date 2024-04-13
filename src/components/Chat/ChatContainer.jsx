@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import "../../scss/Chat.scss";
+import { useUser } from "../../context/UsersContext";
 import { useAuth } from "../../context/AuthContext";
 import {
   IoAddOutline,
@@ -14,45 +15,49 @@ import { LuSendHorizonal } from "react-icons/lu";
 function ChatContainer({ currentChat, socket }) {
   const [message, setMessage] = useState("");
   const [arrivalMessage, setArrivalMessage] = useState(null);
-  const { user, registerNewMessage, getMessages, messages, setMessages } =
-    useAuth();
+
+  const { user } = useAuth();
+  const { registerNewMessage, getMessages, messages, setMessages } = useUser();
   const chatContainerRef = useRef(null);
 
   const scrollToBottom = () => {
     if (chatContainerRef.current) {
       chatContainerRef.current.scrollTop =
         chatContainerRef.current.scrollHeight;
-      console.log("sex");
     }
   };
 
   useEffect(() => {
-    const data = {
-      id_user1: user.id,
-      id_user2: currentChat.id,
-    };
-    getMessages(data);
+    if (user) {
+      const data = {
+        id_user1: user.id,
+        id_user2: currentChat.id,
+      };
+      getMessages(data);
+    }
   }, [currentChat]);
   const handleSendMsg = async (event) => {
     event.preventDefault();
-    const data = {
-      id_user1: user.id,
-      id_user2: currentChat.id,
-      message: message,
-    };
-    registerNewMessage(data);
+    if (user) {
+      const data = {
+        id_user1: user.id,
+        id_user2: currentChat.id,
+        message: message,
+      };
+      registerNewMessage(data);
 
-    socket.current.emit("send-msg", {
-      to: currentChat.id,
-      from: user.id,
-      message,
-    });
+      socket.current.emit("send-msg", {
+        to: currentChat.id,
+        from: user.id,
+        message,
+      });
 
-    const msgs = [...messages];
-    msgs.push({ fromSelf: true, message: message });
-    setMessages(msgs);
-    setMessage("");
-    scrollToBottom();
+      const msgs = [...messages];
+      msgs.push({ fromSelf: true, message: message });
+      setMessages(msgs);
+      setMessage("");
+      scrollToBottom();
+    }
   };
 
   useEffect(() => {
