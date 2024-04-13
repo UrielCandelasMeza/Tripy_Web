@@ -19,9 +19,10 @@ function RegisterPage() {
 
   const {
     signup,
-    isAuthenticated,
     errors: registerErrors,
     isOnProcessing,
+    googleAuthFunc,
+    isAuthenticated,
   } = useAuth();
   const navigate = useNavigate();
 
@@ -36,6 +37,12 @@ function RegisterPage() {
       navigate("/verify");
     }
   }, [isOnProcessing]);
+
+  const googleAuth = async () => {
+    try {
+      const res = await googleAuthFunc();
+    } catch (error) {}
+  };
 
   const onSubmit = handleSubmit(async (values) => {
     signup(values);
@@ -152,6 +159,10 @@ function RegisterPage() {
                 <GeneralButton text="Registrarse" type="submit" />
               </div>
             </form>
+            <div>
+              Iniciar sesion con google{" "}
+              <button onClick={googleAuth}>Iniciar Sesion</button>
+            </div>
             <p className="link">
               ¿Ya tienes una cuenta? <Link to="/login">Inicia sesion aqui</Link>
             </p>
