@@ -35,14 +35,14 @@ function Home() {
               </p>
             </div>
             <div className="card">
-              <h3>Ecológico</h3>
+              <h3>Confiable</h3>
               <p>
                 Disfruta de viajes seguros y bien organizados con nuestra
                 confiabilidad
               </p>
             </div>
             <div className="card">
-              <h3>Confiable</h3>
+              <h3>Ecológico</h3>
               <p>
                 Apoya un turismo responsable y sostenible, cuidando el medio
                 ambiente

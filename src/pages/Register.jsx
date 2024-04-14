@@ -52,6 +52,7 @@ function RegisterPage() {
       <div className="container">
         <div className="divMensaje">
           <h1>¡Bienvenido a Tripy!</h1>
+          <img src="../../public/logo_tripy.svg"/>
         </div>
         <div className="divRegister">
           <div className="divRegister2">
@@ -155,17 +156,23 @@ function RegisterPage() {
                     <p>La confirmacion de la contraseña es requerida</p>
                   )}
                 </div>
-
-                <GeneralButton text="Registrarse" type="submit" />
+                <div className="btn_container">
+                  <GeneralButton
+                    text="Registrarse"
+                    type="submit"
+                    className="singup_btn2"
+                  />
+                </div>
               </div>
             </form>
-            <div>
-              Iniciar sesion con google{" "}
-              <button onClick={googleAuth}>Iniciar Sesion</button>
+            <div className="divGoogle2">
+              <button className="google_btn2" onClick={googleAuth}><img src="../../public/Logo_Google.svg"/>Iniciar sesión con Google</button>
             </div>
-            <p className="link">
-              ¿Ya tienes una cuenta? <Link to="/login">Inicia sesion aqui</Link>
-            </p>
+            <div className="btn_container">
+            <p>
+              ¿Ya tienes una cuenta? </p><Link to="/login"><button className="login_btn2">Iniciar sesión
+              </button></Link>
+            </div>
           </div>
         </div>
       </div>

@@ -51,6 +51,7 @@ function LoginPage() {
     <div className="container">
       <div className="divMensaje">
         <h1>¡Bienvenido a Tripy!</h1>
+        <img src="../../public/logo_tripy.svg"/>
       </div>
       <div className="divLogin">
         <div className="divLogin2">
@@ -78,16 +79,16 @@ function LoginPage() {
             />
             {errors.password && <p>La contraseña es requerida</p>}
 
-            <GeneralButton type="submit" text="Ingresar" />
+            <GeneralButton type="submit" text="Continuar" 
+              className="login_btn"/>
           </form>
-          <div>
-            Iniciar sesion con google{" "}
-            <button onClick={googleAuth}>Iniciar Sesion</button>
+          <div className="divGoogle">
+            <button className="google_btn" onClick={googleAuth}><img src="../../public/Logo_Google.svg"/>Iniciar sesión con Google</button>
           </div>
-          <p>
-            ¿No tienes una cuenta?{" "}
-            <Link to="/register">Crea una cuenta aquí</Link>
-          </p>
+          <p className="no_account">
+            ¿No tienes una cuenta?{" "}</p>
+            <Link to="/register"><button className="signup_btn">Crear una cuenta
+              </button></Link>
         </div>
       </div>
     </div>

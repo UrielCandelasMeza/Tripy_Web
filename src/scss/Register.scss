@@ -112,17 +112,54 @@ body {
   width: 100%;
 }
 
-.divForm button {
-  margin: 3% auto auto auto;
-  width: 50%;
-  height: 40px;
-  background-color: rgb(100, 204, 197);
-  color: white;
-  border: none;
-  border-radius: 5px;
-  margin-bottom: 40px;
+.singup_btn2{
+  font-size: 18px;
+  font-weight:500;
+  width: 100%;
+  height: 55px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
+  -webkit-box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
+  -moz-box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
+  margin:0 0 35px 0;
 }
-
-.divForm .link {
-  margin: auto;
+.divGoogle2{
+  display: flex;
+  justify-content: center;
+}
+.divGoogle2 .google_btn2{
+  width: 600px;
+  font-size: 16px;
+  color: #757575;
+  font-weight: normal;
+  background-color: #fff;
+  border-radius: 10px;
+  height: 55px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
+  -webkit-box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
+  -moz-box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
+}
+.login_btn2{
+  width: 600px;
+  height: 55px;
+  font-size: 18px;
+  color: #fff;
+  font-weight:500;
+  background-color: #176B87;
+  box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
+  -webkit-box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
+  -moz-box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
+}
+.btn_container{
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.btn_container p{
+  margin: 25px 0px 25px 0px;
 }
