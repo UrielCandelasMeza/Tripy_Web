@@ -1,5 +1,5 @@
-import { useForm } from "react-hook-form";
 import { useEffect } from "react";
+import { useForm } from "react-hook-form";
 import { useNavigate, Link } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
@@ -10,7 +10,7 @@ import GeneralButton from "../components/GeneralComponents/GeneralButton";
 import "../scss/Register.scss";
 
 function RegisterPage() {
-  const {
+	const {
     register,
     handleSubmit,
     formState: { errors },

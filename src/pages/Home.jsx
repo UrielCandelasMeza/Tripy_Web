@@ -1,22 +1,20 @@
-import Header from "../components/Header";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import "../scss/Landpage.scss";
-import GeneralButton from "../components/GeneralComponents/GeneralButton";
 import HeaderLanding from "../components/LandingHeader";
 import Navbar from "../components/Navbar";
 function Home() {
-  const { isAuthenticated } = useAuth();
-  const navigate = useNavigate();
+	const { isAuthenticated } = useAuth();
+	const navigate = useNavigate();
 
-  useEffect(() => {
-    if (isAuthenticated) {
-      navigate("/main");
-    }
-  }, [isAuthenticated]);
+	useEffect(() => {
+		if (isAuthenticated) {
+			navigate("/main");
+		}
+	}, [isAuthenticated]);
 
-  return (
+	 return (
     <>
       <main className="landpage">
         <Navbar />

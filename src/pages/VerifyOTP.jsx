@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -6,12 +6,12 @@ import GeneralInput from "../components/GeneralComponents/GeneralInput";
 import GeneralButton from "../components/GeneralComponents/GeneralButton";
 import "../scss/VerifyOTP.scss";
 function VerifyOTP() {
-  const navigate = useNavigate();
-  const { verifyOTPFunc, resendOTPFunc, isAuthenticated, provUser } = useAuth();
+	const navigate = useNavigate();
+	const { verifyOTPFunc, resendOTPFunc, isAuthenticated, provUser } = useAuth();
 
-  const { register, handleSubmit } = useForm();
+	const { register, handleSubmit } = useForm();
 
-  const onSubmit = handleSubmit(async (data) => {
+	 const onSubmit = handleSubmit(async (data) => {
     try {
       const res = await verifyOTPFunc(data);
       navigate("/verifyID");

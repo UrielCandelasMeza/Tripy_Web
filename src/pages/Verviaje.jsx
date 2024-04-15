@@ -1,4 +1,3 @@
-import React from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import SideBar from "../components/MainComponents/SideBar";
 import { useAuth } from "../context/AuthContext";
@@ -7,79 +6,79 @@ import { useTravels } from "../context/TravelsContext";
 import "../scss/Verviaje.scss";
 
 function Verviajepage() {
-  const { user } = useAuth();
-  const location = useLocation();
-  const navigate = useNavigate();
-  const data = location?.state;
+	const { user } = useAuth();
+	const location = useLocation();
+	const navigate = useNavigate();
+	const data = location?.state;
 
-  const card = data?.card;
-  const element = data?.element;
-  const image = data?.image;
-  const expense = card?.expense;
-  const extra = card?.extra;
-  const transport = card?.transport;
-  const travel = card?.travel;
-  const travelUser = card?.user;
+	const card = data?.card;
+	const element = data?.element;
+	const image = data?.image;
+	const expense = card?.expense;
+	const extra = card?.extra;
+	// const transport = card?.transport;
+	const travel = card?.travel;
+	const travelUser = card?.user;
 
-  const { addRequest } = useTravels();
+	const { addRequest } = useTravels();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const data = {
-      id_travel: travel?.id,
-      id_user1: travelUser?.id,
-      id_user2: user?.id,
-    };
-    const res = await addRequest(data);
-    navigate("/main");
-  };
-  return (
-    <>
-      <div className="generalContainerVerviaje">
-        <div className="sideBarVerviaje">
-          <SideBar />
-        </div>
-        <div className="divContentVerviaje">
-          <div className="destino-picture-container">
-            <img src={image} className="destino-pictureVerviaje" />
-          </div>
+	const handleSubmit = async (e) => {
+		e.preventDefault();
+		const data = {
+			id_travel: travel?.id,
+			id_user1: travelUser?.id,
+			id_user2: user?.id,
+		};
+		await addRequest(data);
+		navigate("/main");
+	};
+	return (
+		<>
+			<div className='generalContainerVerviaje'>
+				<div className='sideBarVerviaje'>
+					<SideBar />
+				</div>
+				<div className='divContentVerviaje'>
+					<div className='destino-picture-container'>
+						<img src={image} className='destino-pictureVerviaje' />
+					</div>
 
-          <div className="contentVerviaje">
-            <p className="titleVerviaje">{element?.location_name}</p>
-            <Link to={`/verperfil`} state={travelUser?.id} className="link">
-              <p className="usernameVerviaje">{travelUser?.name}</p>
-            </Link>
+					<div className='contentVerviaje'>
+						<p className='titleVerviaje'>{element?.location_name}</p>
+						<Link to={`/verperfil`} state={travelUser?.id} className='link'>
+							<p className='usernameVerviaje'>{travelUser?.name}</p>
+						</Link>
 
-            <div>
-              <p className="info">
-                Se comparten los gastos de{" "}
-                <a className="text1">{expense?.expense}</a>
-              </p>
-              <p className="info">
-                Máximo de personas en el viaje{" "}
-                <a className="text1"># {travel?.companions}</a>
-              </p>
-              <p className="info">
-                Gasto total aproximado{" "}
-                <a className="text1">$ {expense?.quantity}</a>
-              </p>
-              <p className="info2">Requisitos extra:</p>
+						<div>
+							<p className='info'>
+								Se comparten los gastos de{" "}
+								<a className='text1'>{expense?.expense}</a>
+							</p>
+							<p className='info'>
+								Máximo de personas en el viaje{" "}
+								<a className='text1'># {travel?.companions}</a>
+							</p>
+							<p className='info'>
+								Gasto total aproximado{" "}
+								<a className='text1'>$ {expense?.quantity}</a>
+							</p>
+							<p className='info2'>Requisitos extra:</p>
 
-              <div className="rounded-container">
-                {extra ? extra?.extra_commentary : "No hay requisitos extra"}
-              </div>
-            </div>
+							<div className='rounded-container'>
+								{extra ? extra?.extra_commentary : "No hay requisitos extra"}
+							</div>
+						</div>
 
-            <div className="boton" onClick={handleSubmit}>
-              <button className="rounded-button">
-                Solicitar unirse al viaje
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </>
-  );
+						<div className='boton' onClick={handleSubmit}>
+							<button className='rounded-button'>
+								Solicitar unirse al viaje
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</>
+	);
 }
 
 export default Verviajepage;

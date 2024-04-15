@@ -1,5 +1,5 @@
-import { useAuth } from '../context/AuthContext'
-import { Link } from 'react-router-dom'
+import { useAuth } from "../context/AuthContext"
+import { Link } from "react-router-dom"
 import "../scss/LandingHeader.scss"
 
 function LandingHeader() {
@@ -15,4 +15,4 @@ function LandingHeader() {
     )
 }
 
-export default LandingHeader
+export default LandingHeader;

@@ -1,30 +1,42 @@
-import { Link } from 'react-router-dom'
-import '../scss/Navbar.scss'
+import { Link } from "react-router-dom";
+import "../scss/Navbar.scss";
 
 function Navbar() {
-    return (
-        <div className='navbar-container'>
-            <div className="about_us">
-                <p>Acerca de Nosostros <img src="../../public/arrow-down.svg" alt="" srcset="" /></p>
-            </div>
-            <div className='support'>
-                <p>Soporte<img src="../../public/arrow-down.svg" alt="" srcset="" /></p>
-            </div>
-            <div className="politicas">
-                <p>Politicas<img src="../../public/arrow-down.svg" alt="" srcset="" /></p>
-            </div>
-            <div className='logo'>
-                <p>TRIPY</p>
-            </div>
-            <div className="register">
-                <Link to={'/register'} style={{ textDecoration: 'none' }}><p>Registrarse</p></Link>
-            </div>
-            <div className="login">
-                <Link to={'/login'}style={{ textDecoration: 'none' }}><p>Iniciar Sesión</p></Link>
-            </div>
-        </div>
-
-    )
+	return (
+		<div className='navbar-container'>
+			<div className='about_us'>
+				<p>
+					Acerca de Nosostros{" "}
+					<img src='../../public/arrow-down.svg' alt='' srcSet='' />
+				</p>
+			</div>
+			<div className='support'>
+				<p>
+					Soporte
+					<img src='../../public/arrow-down.svg' alt='' srcSet='' />
+				</p>
+			</div>
+			<div className='politicas'>
+				<p>
+					Politicas
+					<img src='../../public/arrow-down.svg' alt='' srcSet='' />
+				</p>
+			</div>
+			<div className='logo'>
+				<p>TRIPY</p>
+			</div>
+			<div className='register'>
+				<Link to={"/register"} style={{ textDecoration: "none" }}>
+					<p>Registrarse</p>
+				</Link>
+			</div>
+			<div className='login'>
+				<Link to={"/login"} style={{ textDecoration: "none" }}>
+					<p>Iniciar Sesión</p>
+				</Link>
+			</div>
+		</div>
+	);
 }
 
-export default Navbar
+export default Navbar;

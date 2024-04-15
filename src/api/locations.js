@@ -21,7 +21,7 @@ export const getLocation = (id) => axios.get(`/locations/${id}`)
 
 export const deleteLocation = (id) => axios.delete(`/locations/${id}`)
 
-//export const getAllLocations = () => axios.get('/locations')
+// export const getAllLocations = () => axios.get('/locations')
 
-/*export const getLocationByTravel = (data) =>
-  axios.get(`/locations/travel`, data)*/
+/* export const getLocationByTravel = (data) =>
+  axios.get(`/locations/travel`, data) */
