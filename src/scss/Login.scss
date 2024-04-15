@@ -38,10 +38,7 @@ body {
     margin-bottom: 20px;
 }
 
-.divLogin2 p {
-    color: rgb(143,149,158);
-    margin-bottom: 25%;
-}
+
 
 .divLogin2 input {
     width: 75%;
@@ -60,7 +57,7 @@ body {
 .divLogin2 .inputPassword {
     margin-bottom: 100px;
 }
-
+/*
 .divLogin2 button {
     width: 50%;
     height: 40px;
@@ -69,4 +66,66 @@ body {
     border: none;
     border-radius: 5px;
     margin-bottom: 40px;
+}*/
+.login_btn{
+  font-size: 18px;
+  font-weight:600;
+  width: 360px;
+  height: 55px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
+  -webkit-box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
+  -moz-box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
+  margin:0 0 35px 0;
+}
+.divGoogle{
+  display: flex;
+  justify-content: center;
+}
+.divGoogle .google_btn{
+  font-size: 16px;
+  color: #757575;
+  font-weight: normal;
+  background-color: #fff;
+  border-radius: 10px;
+  height: 55px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
+  -webkit-box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
+  -moz-box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
+}
+
+.signup_btn{
+  width: 360px;
+  height: 55px;
+  font-size: 18px;
+  border-radius: 10px;
+  color: #fff;
+  font-weight:500;
+  background-color: #176B87;
+  box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
+  -webkit-box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
+  -moz-box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
+}
+.no_account{
+  color: #000;
+  margin: 25px 0px 25px 0px;
+}
+.divMensaje img{
+  margin-top: 3.5rem;
+  width: 30rem;
+  height: auto;
+}
+
+@media (min-width: 100px){
+  .divMensaje img {
+    width: 65%;
+    height: auto;
+  }
+  
+  .login_btn, .signup_btn, .divGoogle .google_btn {
+    width: 80%;
+  }
 }

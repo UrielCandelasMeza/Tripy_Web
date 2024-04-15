@@ -47,16 +47,17 @@ function LoginPage() {
 		} catch (error) {}
 	};
 
-	return (
-		<div className='container'>
-			<div className='divMensaje'>
-				<h1>¡Bienvenido a Tripy!</h1>
-			</div>
-			<div className='divLogin'>
-				<div className='divLogin2'>
-					{loginErrors.map((error, i) => (
-						<div key={i}>{error}</div>
-					))}
+  return (
+    <div className="container">
+      <div className="divMensaje">
+        <h1>¡Bienvenido a Tripy!</h1>
+        <Link to={'/'} style={{ textDecoration: 'none' }}><img src="../../public/logo_tripy.svg"/></Link>
+      </div>
+      <div className="divLogin">
+        <div className="divLogin2">
+          {loginErrors.map((error, i) => (
+            <div key={i}>{error}</div>
+          ))}
 
 					<h1>Iniciar Sesión</h1>
 					<p>Ingresa tus datos para continuar</p>
@@ -78,20 +79,20 @@ function LoginPage() {
 						/>
 						{errors.password && <p>La contraseña es requerida</p>}
 
-						<GeneralButton type='submit' text='Ingresar' />
-					</form>
-					<div>
-						Iniciar sesion con google{" "}
-						<button onClick={googleAuth}>Iniciar Sesion</button>
-					</div>
-					<p>
-						¿No tienes una cuenta?{" "}
-						<Link to='/register'>Crea una cuenta aquí</Link>
-					</p>
-				</div>
-			</div>
-		</div>
-	);
+            <GeneralButton type="submit" text="Continuar" 
+              className="login_btn"/>
+          </form>
+          <div className="divGoogle">
+            <button className="google_btn" onClick={googleAuth}><img src="../../public/Logo_Google.svg"/>Iniciar sesión con Google</button>
+          </div>
+          <p className="no_account">
+            ¿No tienes una cuenta?{" "}</p>
+            <Link to="/register"><button className="signup_btn">Crear una cuenta
+              </button></Link>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default LoginPage;

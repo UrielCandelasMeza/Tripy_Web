@@ -1,0 +1,54 @@
+.containerOTP{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2%;
+}
+.title{
+    font-size: 32px;
+    font-weight: bold;
+}
+.example{
+    text-align: center;
+    color: #176B87;
+    font-size: 18px;
+}
+.resend{
+    text-align: center;
+    font-size: 18px;
+    color: #8F959E;
+}
+.bottom_img{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}
+.input_container{
+    display: flex;
+    justify-content: center;
+    margin: 35px 0 35px 0;
+}
+.input_OTP{
+    width: 250px;
+    height: 60px;
+    border-radius: 10px;
+    text-align: center;
+    border: solid 1px #E2E2E2;
+    font-size: 20px;
+}
+.changeEmail{
+    text-decoration: none;
+    text-align: center;
+    font-size: 16px;
+    margin: 10px 0 10px 0;
+}
+.btn_verify{
+    margin: 25px 0 10px 0;
+    display: flex;
+    justify-content: center;
+}
+.text_intro{
+    margin: 20px 0 10px 0;
+}

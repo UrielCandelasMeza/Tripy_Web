@@ -1,0 +1,107 @@
+.container_verifyID{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2%;
+}
+.verifyID_img{
+    width: 250px;
+    height: 300px;
+    border-radius: 52px;
+}
+.titleID{
+    margin-bottom: 20px;
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+}
+.text_details{
+    color: #8F959E;
+    font-size: 18px;
+    text-align: center;
+}
+.text_details2{
+    margin: 0px 0 10px 0;
+    color: #8F959E;
+    text-align: center;
+}
+.bottom_img2 {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: -1;
+}
+video{
+    margin: 25px 0 25px 0;
+    width: 333.325px;
+    height: 250px;
+    border-radius: 30px;
+
+}
+.photo{
+    width: 333.325px;
+    height: 250px;
+    border-radius: 30px;  
+    margin: 0 20px 0 20px; 
+    border: 10px solid #64CCC5;
+}
+.btn_container2 button{
+    margin: 0 10px 0 10px;
+}
+.btn_container2{
+    margin-top: 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+.video_container{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+.file_container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    label{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0px 20px 0px 20px;
+    }
+}
+.btn_submit{
+    background-color: #64CCC5;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    margin: 10px 0 40px 0 ;
+    padding: 10px 20px 10px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+/*
+input[type=file] { display: none; }
+label[for=file] {
+	grid-auto-flow: column;
+	grid-gap: .5em;
+	justify-items: center;
+	align-content: center;
+	color: #E91E63;
+	border: .2em solid #E91E63;
+	background: hsl(0 0 0/0);
+	padding: .85em 1.5em;
+	color: #E91E63;
+    font-size: 100rem;
+	border-radius: 2em;
+	transition: 1s;
+	&:hover, &:focus, &:active {
+		background: #E91E63;
+		color: #fff;
+	}
+}*/
