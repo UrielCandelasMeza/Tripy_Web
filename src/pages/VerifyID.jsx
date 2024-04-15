@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useAuth } from "../context/AuthContext";
 import { useUser } from "../context/UsersContext";
+import "../scss/VerifyID.scss";
 
 function VerifyID() {
   const { register, handleSubmit, setValue, getValues } = useForm();
@@ -68,17 +69,26 @@ function VerifyID() {
   });
 
   return (
-    <div>
-      <button onClick={startCamera}>Iniciar Camara</button>
-      <button onClick={takePhoto}>Tomar Fotografia</button>
+    <div className="container_verifyID">
+      <p className="titleID">Verifiquemos tu identidad</p>
+      <p className="text_details">Para verificar tu identidad es necesario que:</p>
+      <img className="verifyID_img" src="../../public/verifyID.svg" alt="" srcset="" />
+      <p className="text_details2">Suba una foto que pruebe su identidad</p>
+      <div className="btn_container2">
+        <button onClick={startCamera}>Iniciar Camara</button>
+        <button onClick={takePhoto}>Tomar Fotografia</button>
+      </div>
+      <div className="video_container">
       <video ref={videoRef} autoPlay />
-      {photoFile && <img src={URL.createObjectURL(photoFile)} alt="Captured" />}
+      {photoFile && <img className="photo" src={URL.createObjectURL(photoFile)} alt="Captured" />}
       <canvas
         ref={canvasRef}
         style={{ display: "none" }}
         height={300}
         width={400}
       />
+      </div>
+      <div className="file_container">
       <form onSubmit={onSubmit}>
         <label>
           <p>Frente de la tarjeta de identidad</p>
@@ -95,9 +105,11 @@ function VerifyID() {
           </label>
         )}
         <label>
-          <input type="submit" value={"Submit"} />
+          <input className="btn_submit" type="submit" value={"Enviar"} />
         </label>
       </form>
+      </div>
+      <img className="bottom_img2" src="../../public/Vector.png" alt="" srcset="" />
     </div>
   );
 }
