@@ -1,23 +1,30 @@
-.gallery {
+h1 {
+  color: #1D1E20;
+  font-size: 32px;
+}
+.requestTitle{
+  text-align: center;
+  margin: 35px 0 0 0;
+}
+.requests-container {
   display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 105px 0 0 0;
 }
 
-.image-container {
-  position: relative;
-  flex: 1;
-  margin: 0 5px; /* Espaciado entre las imágenes */
+.request-cards {
+  flex: 0 0 450px;
+  height: 125px;
+  border-radius: 10px;
+  background-color: #DAFFFB;
+  color: #1D1E20;
+  padding: 25px;
+  margin: 0 0 50px 80px;
 }
-
-.image-container img {
-  max-width: 100%;
-  height: auto;
-}
-
-.image-container.zoomed {
-  z-index: 1;
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) scale(2); /* Cambiar el valor de scale para ajustar el zoom */
-  transition: transform 0.3s;
+.linkCard{
+  text-decoration: none;
+  color: #1D1E20;
 }

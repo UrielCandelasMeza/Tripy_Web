@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useAuth } from "../context/AuthContext";
 import { useUser } from "../context/UsersContext";
+import { IoCamera } from "react-icons/io5";
 import "../scss/VerifyID.scss";
 
 function VerifyID() {
@@ -67,50 +68,53 @@ function VerifyID() {
 		};
 		return sendIdentity(dataToSend);
 	});
-	 return (
-    <div className="container_verifyID">
-      <p className="titleID">Verifiquemos tu identidad</p>
-      <p className="text_details">Para verificar tu identidad es necesario que:</p>
-      <img className="verifyID_img" src="../../public/verifyID.svg" alt="" srcset="" />
-      <p className="text_details2">Suba una foto que pruebe su identidad</p>
-      <div className="btn_container2">
-        <button onClick={startCamera}>Iniciar Camara</button>
-        <button onClick={takePhoto}>Tomar Fotografia</button>
-      </div>
-      <div className="video_container">
-      <video ref={videoRef} autoPlay />
-      {photoFile && <img className="photo" src={URL.createObjectURL(photoFile)} alt="Captured" />}
-      <canvas
-        ref={canvasRef}
-        style={{ display: "none" }}
-        height={300}
-        width={400}
-      />
-      </div>
-      <div className="file_container">
-      <form onSubmit={onSubmit}>
-        <label>
-          <p>Frente de la tarjeta de identidad</p>
-          <input type="file" {...register("image1", { required: true })} />
-        </label>
-        <label>
-          <p>Parte trasera de la tarjeta de identidad</p>
-          <input type="file" {...register("image2", { required: true })} />
-        </label>
-        {visibleSecondInput && (
-          <label>
-            <p>Fotografia del usuario</p>
-            <input type="file" {...register("image3", { required: true })} />
-          </label>
-        )}
-        <label>
-          <input className="btn_submit" type="submit" value={"Enviar"} />
-        </label>
-      </form>
-      </div>
-      <img className="bottom_img2" src="../../public/Vector.png" alt="" srcset="" />
-    </div>
-  );
+	return (
+		<div className="container_verifyID">
+			<p className="titleID">Verifiquemos tu identidad</p>
+			<p className="text_details">Para verificar tu identidad es necesario que:</p>
+			<img className="verifyID_img" src="../../public/verifyID.svg" alt="" srcset="" />
+			<p className="text_details2">Suba una foto que pruebe su identidad</p>
+			<div className="btn_container2">
+				<button onClick={startCamera}>Iniciar Camara</button>
+				<button onClick={takePhoto}>Tomar Fotografia</button>
+			</div>
+			<div className="video_container">
+				<video ref={videoRef} autoPlay />
+				{photoFile && <img className="photo" src={URL.createObjectURL(photoFile)} alt="Captured" />}
+				<canvas
+					ref={canvasRef}
+					style={{ display: "none" }}
+					height={300}
+					width={400}
+				/>
+			</div>
+			<div className="file_container">
+				<form onSubmit={onSubmit}>
+					<p className='text_details3'>Frente de la tarjeta de identidad</p>
+					<label className="labelFile">
+						<input type="file" {...register("image1", { required: true })} className="inputFile" />
+						<span><IoCamera className="camIcon" /></span>
+					</label>
+					<p className='text_details3'>Parte trasera de la tarjeta de identidad</p>
+					<label className="labelFile">
+						<input type="file" {...register("image2", { required: true })} className="inputFile" />
+						<span><IoCamera className="camIcon" /></span>
+					</label>
+					{visibleSecondInput && (
+						<label className="labelFile">
+							<p className="text_details3">Fotografia del usuario</p>
+							<input type="file" {...register("image3", { required: true })} className="inputFile" />
+							<span><IoCamera className="camIcon" /></span>
+						</label>
+					)}
+					<label>
+						<input className="btn_submit" type="submit" value={"Enviar"} />
+					</label>
+				</form>
+			</div>
+			<img className="bottom_img2" src="../../public/Vector.png" alt="" srcset="" />
+		</div>
+	);
 }
 
 export default VerifyID;

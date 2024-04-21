@@ -50,7 +50,7 @@ function Home() {
           <div className="second-section">
             <img
               className="img2"
-              src="../../public/pene.png"
+              src="../../public/girl.png"
               alt=""
               srcset=""
             />

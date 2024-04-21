@@ -2,8 +2,10 @@ import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useUser } from "../context/UsersContext";
 import GeneralZoomedImage from "../components/GeneralComponents/GeneralZoomedImage";
+import SideBar from "../components/MainComponents/SideBar";
 import { useForm } from "react-hook-form";
-import "../scss/GetAccountRequest.scss";
+import "../scss/GetRequest.scss";
+
 
 function GetRequest() {
 	const [show, setShow] = useState(false);
@@ -22,45 +24,62 @@ function GetRequest() {
 	});
 
 	return (
-		<div>
-			<p>{element?.name}</p>
-			<p>{element?.lastName}</p>
-			<p>{element?.secondLastName}</p>
-			<p>{element?.email}</p>
-			<div className='gallery'>
-				<GeneralZoomedImage src={element?.imageUser} alt={"imagenUsuario"} />
-				<GeneralZoomedImage
-					src={element?.IDImageFront}
-					alt={"imagenIDFrente"}
-				/>
-				<GeneralZoomedImage
-					src={element?.IDImageBack}
-					alt={"imagenIDReverso"}
-				/>
+		<div className="generalContainer">
+			<div className='sideBarGastos'>
+                    {/*<SideBar />*/}
 			</div>
-			<label>
-				<button onClick={() => acceptAccountReq(element?.id)}>
-					Aceptar Solicitud
-				</button>
-			</label>
-			<label>
-				<button onClick={() => setShow(!show)}>Rechazar Solicitud</button>
-			</label>
-			{show && (
-				<form onSubmit={onSubmit}>
+			<div className="requestContainer">
+				<h1 className="title-request">Aceptar  Usuarios</h1>
+				<p>{element?.name}</p>
+				<p>{element?.lastName}</p>
+				<p>{element?.secondLastName}</p>
+				<p>{element?.email}</p>
+				<div className='gallery'>
+					<GeneralZoomedImage
+						src={element?.imageUser}
+						alt={"imagenUsuario"}
+						text={"Foto de perfil"}
+					/>
+					<GeneralZoomedImage
+						src={element?.IDImageFront}
+						alt={"imagenIDFrente"}
+						text={"ID de frente"}
+					/>
+					<GeneralZoomedImage
+						src={element?.IDImageBack}
+						alt={"imagenIDReverso"}
+						text={"ID de reverso"}
+					/>
+				</div>
+				<div className="btn-request-container">
 					<label>
-						<textarea
-							cols='30'
-							rows='10'
-							placeholder='Por que no ha sido aceptada esta solicitud??'
-							{...register("reason", { required: true })}
-						></textarea>
+						<button className="btn-accept" onClick={() => acceptAccountReq(element?.id)}>
+							Aceptar Solicitud
+						</button>
 					</label>
 					<label>
-						<input type='submit' value='Enviar' />
+						<button className="btn-cancel" onClick={() => setShow(!show)}>Rechazar Solicitud</button>
 					</label>
-				</form>
-			)}
+				</div>
+				{show && (
+					<div className="reason-container">
+						<form onSubmit={onSubmit}>
+							<label>
+								<textarea
+									className="txtarea-reason"
+									cols='30'
+									rows='10'
+									placeholder='¿Por qué no ha sido aceptada esta solicitud?'
+									{...register("reason", { required: true })}
+								></textarea>
+							</label>
+							<label>
+								<input className="btn-submit" type='submit' value='Enviar' />
+							</label>
+						</form>
+					</div>
+				)}
+			</div>
 		</div>
 	);
 }

@@ -35,6 +35,7 @@ import GetAccountRequests from "./pages/GetAccountRequests";
 import AdminRoute from "./auth/AdminRoutes";
 import GetRequest from "./pages/GetRequest";
 import RedirectRoute from "./auth/RedirectRoute";
+import AddLocations from "./pages/AddLocations";
 
 function App() {
 	return (
@@ -49,7 +50,7 @@ function App() {
 								<Route path='/login' element={<Login />} />
 								<Route path='/verifyID' element={<VerifyID />} />
 								<Route path='/redirectRoute' element={<RedirectRoute />} />
-
+								<Route path='/addlocations' element={<AddLocations />} />
 								<Route element={<OTPRoute />}>
 									<Route path='/verify' element={<VerifyOTP />} />
 									<Route path='/changeEmail' element={<ChangeEmail />} />

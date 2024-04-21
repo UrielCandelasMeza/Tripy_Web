@@ -51,7 +51,7 @@ function RegisterPage() {
     <div>
       <div className="container">
         <div className="divMensaje">
-          <h1>¡Bienvenido a Tripy!</h1>
+          <h1 style={{ color: 'white' }}>¡Bienvenido a Tripy!</h1>
           <Link to={'/'} style={{ textDecoration: 'none' }}><img src="../../public/logo_tripy.svg"/></Link>
         </div>
         <div className="divRegister">
