@@ -43,7 +43,7 @@ function LoginPage() {
 	}, [isOnProcessing]);
 	const googleAuth = async () => {
 		try {
-			const res = await googleAuthFunc();
+			await googleAuthFunc();
 		} catch (error) {}
 	};
 
@@ -79,20 +79,26 @@ function LoginPage() {
 						/>
 						{errors.password && <p>La contraseña es requerida</p>}
 
-            <GeneralButton type="submit" text="Continuar" 
-              className="login_btn"/>
-          </form>
-          <div className="divGoogle">
-            <button className="google_btn" onClick={googleAuth}><img src="../../public/Logo_Google.svg"/>Iniciar sesión con Google</button>
-          </div>
-          <p className="no_account">
-            ¿No tienes una cuenta?{" "}</p>
-            <Link to="/register"><button className="signup_btn">Crear una cuenta
-              </button></Link>
-        </div>
-      </div>
-    </div>
-  );
+						<GeneralButton
+							type='submit'
+							text='Continuar'
+							className='login_btn'
+						/>
+					</form>
+					<div className='divGoogle'>
+						<button className='google_btn' onClick={googleAuth}>
+							<img src='../../public/Logo_Google.svg' />
+							Iniciar sesión con Google
+						</button>
+					</div>
+					<p className='no_account'>¿No tienes una cuenta? </p>
+					<Link to='/register'>
+						<button className='signup_btn'>Crear una cuenta</button>
+					</Link>
+				</div>
+			</div>
+		</div>
+	);
 }
 
 export default LoginPage;

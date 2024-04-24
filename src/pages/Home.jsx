@@ -13,7 +13,6 @@ function Home() {
 			navigate("/main");
 		}
 	}, [isAuthenticated]);
-
 	 return (
     <>
       <main className="landpage">
@@ -156,6 +155,7 @@ function Home() {
       </main>
     </>
   );
+
 }
 
 export default Home;
