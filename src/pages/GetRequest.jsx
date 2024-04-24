@@ -4,6 +4,7 @@ import { useUser } from "../context/UsersContext";
 import GeneralZoomedImage from "../components/GeneralComponents/GeneralZoomedImage";
 import { useForm } from "react-hook-form";
 import "../scss/GetRequest.scss";
+import SideBar from "../components/MainComponents/SideBar";
 
 function GetRequest() {
 	const [show, setShow] = useState(false);
@@ -23,9 +24,9 @@ function GetRequest() {
 
 	return (
 		<div className='generalContainer'>
-			<div className='sideBarGastos'>{/* <SideBar /> */}</div>
+			<div className='sideBarGastos'>{ <SideBar />}</div>
 			<div className='requestContainer'>
-				<h1 className='title-request'>Aceptar Usuarios</h1>
+				<h1 className='title-request'>Usuario a aceptar: </h1>
 				<p>{element?.name}</p>
 				<p>{element?.lastName}</p>
 				<p>{element?.secondLastName}</p>
