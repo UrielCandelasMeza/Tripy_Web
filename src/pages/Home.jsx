@@ -13,7 +13,6 @@ function Home() {
 			navigate("/main");
 		}
 	}, [isAuthenticated]);
-
 	return (
 		<>
 			<main className='landpage'>
@@ -50,7 +49,7 @@ function Home() {
 					<div className='second-section'>
 						<img
 							className='img2'
-							src='../../public/pene.png'
+							src='../../public/girl.png'
 							alt=''
 							srcSet=''
 						/>
