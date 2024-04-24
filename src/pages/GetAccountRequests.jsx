@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { useUser } from "../context/UsersContext";
 import { useNavigate } from "react-router-dom";
 import RequestCard from "../components/CardsComponents/RequestCard.jsx";
-import Xd from "../components/XdBar.jsx";
 import SideBar from "../components/MainComponents/SideBar";
 import "../scss/GetAccountRequest.scss";
 
@@ -18,11 +17,11 @@ function GetAccountRequests() {
 	return (
 		<div className='generalContainer'>
 			<div className='sideBarGastos'>
-				{/*<SideBar />*/}
+				<SideBar />
 			</div>
-			<div className="requestSectionContainer">
-				<h1 className="requestTitle">Solicitudes para obtención de cuenta</h1>
-				<div className="requests-container">
+			<div className='requestSectionContainer'>
+				<h1 className='requestTitle'>Solicitudes para obtención de cuenta</h1>
+				<div className='requests-container'>
 					<RequestCard />
 					<RequestCard />
 					<RequestCard />
@@ -44,7 +43,6 @@ function GetAccountRequests() {
 			) : (
 				<div>No hay solicitudes</div>
 			)}
-
 		</div>
 	);
 }

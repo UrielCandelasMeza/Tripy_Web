@@ -1,7 +1,6 @@
 import { useForm } from "react-hook-form";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
-import GeneralButton from "../components/GeneralComponents/GeneralButton";
 import "../scss/ChangeEmail.scss";
 
 function ChangeEmail() {
@@ -14,25 +13,30 @@ function ChangeEmail() {
 		navigate("/verify");
 	});
 	return (
-		<div className="containerOTP2">
-			<p className="title">Cambiar correo</p>
+		<div className='containerOTP2'>
+			<p className='title'>Cambiar correo</p>
 
-			<img  className="top_img" src="../../public/email.png" alt="" srcset="" />
+			<img className='top_img' src='../../public/email.png' alt='' srcSet='' />
 			<form onSubmit={onSubmit}>
 				<label>
-					<p className="text_intro2">Introduce el nuevo correo:</p>
+					<p className='text_intro2'>Introduce el nuevo correo:</p>
 					<input
 						type='email'
 						{...register("email", { required: true })}
 						placeholder='Email'
-						className="input_OTP2"
+						className='input_OTP2'
 					/>
 				</label>
-				<label className="btn_verify">
-					<input className="btnVerify" type='submit' value={"Continuar"} />
+				<label className='btn_verify'>
+					<input className='btnVerify' type='submit' value={"Continuar"} />
 				</label>
 			</form>
-			<img className="bottom_img" src="../../public/Vector.png" alt="" srcset="" />
+			<img
+				className='bottom_img'
+				src='../../public/Vector.png'
+				alt=''
+				srcSet=''
+			/>
 		</div>
 	);
 }
@@ -72,4 +76,4 @@ export default ChangeEmail;
   </label>
 </form>
 <img className="bottom_img" src="../../public/Vector.png" alt="" srcset="" />
-</div>*/
+</div> */

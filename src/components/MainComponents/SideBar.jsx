@@ -96,7 +96,7 @@ function SideBar({ src, alt }) {
 								</Link>
 							</div>
 							<div className='divOneOptionsSideBar'>
-								<Link to='/getAccountRequests' className='link'>
+								<Link to='/addlocations' className='link'>
 									<p>
 										<CiSquareQuestion className='iconSideBar' />
 										Registrar Locaciones

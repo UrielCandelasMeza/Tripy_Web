@@ -2,10 +2,8 @@ import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useUser } from "../context/UsersContext";
 import GeneralZoomedImage from "../components/GeneralComponents/GeneralZoomedImage";
-import SideBar from "../components/MainComponents/SideBar";
 import { useForm } from "react-hook-form";
 import "../scss/GetRequest.scss";
-
 
 function GetRequest() {
 	const [show, setShow] = useState(false);
@@ -24,12 +22,10 @@ function GetRequest() {
 	});
 
 	return (
-		<div className="generalContainer">
-			<div className='sideBarGastos'>
-                    {/*<SideBar />*/}
-			</div>
-			<div className="requestContainer">
-				<h1 className="title-request">Aceptar  Usuarios</h1>
+		<div className='generalContainer'>
+			<div className='sideBarGastos'>{/* <SideBar /> */}</div>
+			<div className='requestContainer'>
+				<h1 className='title-request'>Aceptar Usuarios</h1>
 				<p>{element?.name}</p>
 				<p>{element?.lastName}</p>
 				<p>{element?.secondLastName}</p>
@@ -51,22 +47,27 @@ function GetRequest() {
 						text={"ID de reverso"}
 					/>
 				</div>
-				<div className="btn-request-container">
+				<div className='btn-request-container'>
 					<label>
-						<button className="btn-accept" onClick={() => acceptAccountReq(element?.id)}>
+						<button
+							className='btn-accept'
+							onClick={() => acceptAccountReq(element?.id)}
+						>
 							Aceptar Solicitud
 						</button>
 					</label>
 					<label>
-						<button className="btn-cancel" onClick={() => setShow(!show)}>Rechazar Solicitud</button>
+						<button className='btn-cancel' onClick={() => setShow(!show)}>
+							Rechazar Solicitud
+						</button>
 					</label>
 				</div>
 				{show && (
-					<div className="reason-container">
+					<div className='reason-container'>
 						<form onSubmit={onSubmit}>
 							<label>
 								<textarea
-									className="txtarea-reason"
+									className='txtarea-reason'
 									cols='30'
 									rows='10'
 									placeholder='¿Por qué no ha sido aceptada esta solicitud?'
@@ -74,7 +75,7 @@ function GetRequest() {
 								></textarea>
 							</label>
 							<label>
-								<input className="btn-submit" type='submit' value='Enviar' />
+								<input className='btn-submit' type='submit' value='Enviar' />
 							</label>
 						</form>
 					</div>
