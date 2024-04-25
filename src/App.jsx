@@ -50,13 +50,13 @@ function App() {
 								<Route path='/login' element={<Login />} />
 								<Route path='/verifyID' element={<VerifyID />} />
 								<Route path='/redirectRoute' element={<RedirectRoute />} />
-								<Route path='/addlocations' element={<AddLocations />} />
 								<Route element={<OTPRoute />}>
 									<Route path='/verify' element={<VerifyOTP />} />
 									<Route path='/changeEmail' element={<ChangeEmail />} />
 								</Route>
 
 								<Route element={<ProtectedRoute />}>
+									<Route path='/addlocations' element={<AddLocations />} />
 									<Route path='/main' element={<Main />} />
 									<Route path='/location' element={<Location />} />
 									<Route path='/location/edit/:id' element={<EditLocation />} />
