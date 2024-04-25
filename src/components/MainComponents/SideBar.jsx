@@ -91,7 +91,7 @@ function SideBar({ src, alt }) {
 								<Link to='/getAccountRequests' className='link'>
 									<p>
 										<CiSquareQuestion className='iconSideBar' />
-										Ver solicitudes de creacion de cuenta
+										Solicitudes de cuenta
 									</p>
 								</Link>
 							</div>
