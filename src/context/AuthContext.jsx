@@ -10,6 +10,7 @@ import {
 	verifyOTP,
 	changeEmail,
 	resendOTP,
+	verifyIsActive,
 } from "../api/auth";
 
 export const AuthContext = createContext();
@@ -210,6 +211,39 @@ export const AuthProvider = ({ children }) => {
 			}
 		}
 		checklogin();
+	}, []);
+
+	useEffect(() => {
+		async function checkVerified() {
+			const token = Cookies.get("verify");
+			if (!token) {
+				setIsOnProcessing(false);
+				provUser(null);
+				setLoading(false);
+				setIsAdmin(false);
+				return;
+			}
+
+			try {
+				const res = await verifyIsActive(token);
+				if (!res.data) {
+					setProvUser(null);
+					setIsAuthenticated(false);
+					setLoading(false);
+					setIsAdmin(false);
+					return;
+				}
+				setProvUser(res.data);
+				setIsOnProcessing(true);
+				setLoading(false);
+			} catch (error) {
+				setIsOnProcessing(false);
+				setUser(null);
+				setLoading(false);
+				setIsAdmin(false);
+			}
+		}
+		checkVerified();
 	}, []);
 	return (
 		<AuthContext.Provider
