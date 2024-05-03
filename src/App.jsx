@@ -36,6 +36,7 @@ import AdminRoute from "./auth/AdminRoutes";
 import GetRequest from "./pages/GetRequest";
 import RedirectRoute from "./auth/RedirectRoute";
 import AddLocations from "./pages/AddLocations";
+import LoadingPage from "./pages/LoadingPage";
 
 function App() {
 	return (
@@ -55,6 +56,7 @@ function App() {
 									<Route path='/verify' element={<VerifyOTP />} />
 									<Route path='/changeEmail' element={<ChangeEmail />} />
 								</Route>
+								<Route path='/loadingpage' element={<LoadingPage />}/>
 
 								<Route element={<ProtectedRoute />}>
 									<Route path='/main' element={<Main />} />
