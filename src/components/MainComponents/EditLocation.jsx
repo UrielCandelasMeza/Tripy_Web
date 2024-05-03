@@ -4,6 +4,9 @@ import GeneralButton from "../GeneralComponents/GeneralButton";
 import { useForm } from "react-hook-form";
 import { useLocations } from "../../context/LocationsContext";
 import { useNavigate, useParams } from "react-router-dom";
+import { RiArrowGoBackFill } from "react-icons/ri";
+import { MdErrorOutline } from "react-icons/md";
+import "../../scss/EditLocation.scss";
 
 function EditLocation() {
 	const {
@@ -45,55 +48,69 @@ function EditLocation() {
 			{locationAdminErrors.map((error, i) => (
 				<div key={i}>{error}</div>
 			))}
-			<GeneralButton text={"Volver"} onClickHandler={() => navigate(-1)} />
-			<h1>Editar la locacion: {id}</h1>
+			<div className="titleAddcontainer">
+				<div className="titleAddsubcontainer">
+				<h1 className="titleAdd">Editar la locacion:</h1>
+				<p>{id}</p>
+				</div>
+				<GeneralButton
+				text={<RiArrowGoBackFill />}
+				className="backButton"
+				onClickHandler={() => navigate(-1)} />
+			</div>
 			<form onSubmit={onSubmit}>
+				<p className="pAdd">Nombre de la locación</p>
 				<GeneralInput
 					placeholder='Nombre de la locacion'
 					dataType='text'
 					hookFormFunc={register}
 					name='location_name'
+					className='inputNameLocation'
 				/>
 
-				{errors.location_name && <p>El nombre de la locacion es requerido</p>}
-
+				{errors.location_name && <p className="pError"><MdErrorOutline className="error" />El nombre de la locacion es requerido</p>}
+				<p className="pAdd">Dirección</p>
 				<GeneralInput
 					placeholder='Locacion'
 					dataType='text'
 					hookFormFunc={register}
 					name='location'
+					className='inputLocation'
 				/>
 
-				{errors.location && <p>La ubicacion es requerida es requerido</p>}
-
+				{errors.location && <p className="pError"><MdErrorOutline className="error" />La ubicacion es requerida es requerido</p>}
+				<p className="pAdd">Descripción</p>
 				<GeneralInput
 					dataType='text'
 					hookFormFunc={register}
 					name='description'
 					placeholder='Descripcion'
+					className='inputDescription'
 				/>
 
-				{errors.description && <p>La descripcion es requerida</p>}
-
+				{errors.description && <p className="pError"><MdErrorOutline className="error" />La descripcion es requerida</p>}
+				<p className="pAdd">Costo</p>
 				<GeneralInput
 					dataType='text'
 					hookFormFunc={register}
 					name='cost'
 					placeholder='Costo'
+					className="inputCosts"
 				/>
 
-				{errors.cost && <p>El costo es requerido</p>}
-
+				{errors.cost && <p className="pError"><MdErrorOutline className="error" />El costo es requerido</p>}
+				<p className="pAdd">Horario</p>
 				<GeneralInput
 					dataType='text'
 					hookFormFunc={register}
 					name='schedule'
 					placeholder='Horarios'
+					className="inputSchedule"
 				/>
 
-				{errors.schedule && <p>El horario es requerido</p>}
+				{errors.schedule && <p className="pError"><MdErrorOutline className="error" />El horario es requerido</p>}
 
-				<GeneralButton text='Editar Datos' type='submit' />
+				<GeneralButton text='Editar Datos' type='submit' className="btnAdd2" />
 			</form>
 		</>
 	);

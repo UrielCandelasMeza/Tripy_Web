@@ -42,7 +42,6 @@ function Editarperfil() {
 				<form onSubmit={onSubmit}>
 					<div className='contentEditarperfil'>
 						<div className='userPorfileImg'>
-							<img className='imgperfil' src={user?.profileImg}></img>
 						</div>
 						<div>
 							<input type='file' {...register("image", { required: true })} />
