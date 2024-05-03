@@ -22,12 +22,15 @@ function VerTodosMisViajes() {
 	const myTravels = travelsActive.travels;
 	const myLocations = travelsActive.locations_user1;
 	const myExpenses = travelsActive.expenses_user1;
-	console.log();
-	//
 
 	const sharedTravels = travelsActive.sharedTravels;
 	const sharedLocations = travelsActive.locations_user2;
 	const sharedExpenses = travelsActive.expenses_user2;
+
+	const travelsInactive = travelsActive.travelsInactive;
+	const expensesInactive = travelsActive.expenses_inactive;
+	const locationsInactive = travelsActive.locations_inactive;
+	console.log(expensesInactive);
 
 	return (
 		<>
@@ -97,25 +100,69 @@ function VerTodosMisViajes() {
 										}
 										expenses={
 											sharedExpenses ? (
-												sharedExpenses[i].quantity
+												sharedExpenses[0].quantity
 											) : (
 												<p>Cargando</p>
 											)
 										}
-										travelDate={sharedTravels.travel_date}
+										travelDate={travel.travel_date}
 										className='travelUsersCardMisViajes'
 										personsCuantity={travel.companions}
 										sharedExpenses={
 											sharedExpenses ? (
-												sharedExpenses[i].expense
+												sharedExpenses[0].expense
 											) : (
 												<p>Cargando</p>
 											)
+										}
+										onClick={() =>
+											navigate(`/gastos`, {
+												state: { expenses: myExpenses[i]?.expenses },
+											})
 										}
 									/>
 								))
 							) : (
 								<p>No tiene viajes compartidos pendientes</p>
+							)}
+						</div>
+						<div className='divTravelCardsMisViajesCompartidos'>
+							<h3>Viajes sin compartir</h3>
+							{travelsInactive?.length > 0 ? (
+								travelsInactive?.map((travel, i) => (
+									<TravelUsersCards
+										key={i}
+										userName={
+											locationsInactive ? (
+												locationsInactive[i].location_name
+											) : (
+												<p>Cargando</p>
+											)
+										}
+										expenses={
+											expensesInactive ? (
+												expensesInactive[i].expenses[0].quantity
+											) : (
+												<p>Cargando</p>
+											)
+										}
+										travelDate={travel.travel_date}
+										className='travelUsersCardMisViajes'
+										personsCuantity={travel.companions}
+										sharedExpenses={
+											expensesInactive ? (
+												expensesInactive[i].expenses[0].expense
+											) : (
+												<p>Cargando</p>
+											)
+										}
+										myTravel={true}
+										inactiveTravel={true}
+										id_travel={travel.id}
+									/>
+								))
+							) : (
+								<p>No tiene viajes sin compartir creados</p>
 							)}
 						</div>
 					</div>

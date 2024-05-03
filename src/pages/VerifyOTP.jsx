@@ -31,7 +31,7 @@ function VerifyOTP() {
 					<p className='text_intro'>
 						Introduce el código de verificación que te ha sido enviado a:
 					</p>
-					<p className='example'>ejemplo@gmail.com</p>
+					<p className='example'>{provUser?.email}</p>
 					<p className='changeEmail'>
 						<Link
 							to={"/changeEmail"}
