@@ -128,7 +128,6 @@
   display: flex;
   flex-direction: column;
   border-radius: 15px;
-  background-color: #FF5757;
 
 }
 .coments2{
@@ -151,4 +150,22 @@
   border-radius: 50%;
   margin-right: 10px;
   object-fit: cover;
+}
+.divTravelCardsGG{
+  flex-direction: column;
+}
+.divComentsCards{
+  background-color: white;
+  padding: 20px 20px 20px 20px;
+  justify-content: center;
+  align-items: center;
+  margin-left: 80px;
+}
+.divComentsCardsUsers{
+  background-color: #F5F6FA;
+  border-radius: 10px;
+  height: max-content;
+  min-width: 40rem;
+  margin: 0 0 15px 0;
+  padding: 10px 0 10px 20px;
 }

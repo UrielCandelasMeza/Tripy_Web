@@ -25,7 +25,7 @@ function VerifyOTP() {
 	return (
 		<div className='containerOTP'>
 			<p className='title'>Verificar</p>
-			<img src='../../public/OTP_img.svg' alt='' srcSet='' />
+			<img src='../../images/OTP_img.svg' alt='' srcSet='' />
 			<form onSubmit={onSubmit}>
 				<label>
 					<p className='text_intro'>
@@ -65,7 +65,7 @@ function VerifyOTP() {
 			</form>
 			<img
 				className='bottom_img'
-				src='../../public/Vector.png'
+				src='../..images/Vector.png'
 				alt=''
 				srcSet=''
 			/>

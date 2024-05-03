@@ -19,7 +19,7 @@ function Home() {
 				<Navbar />
 				<div className='hero-container'>
 					<HeaderLanding />
-					<img className='img1' src='../../public/img1.png' alt='' />
+					<img className='img1' src='../../images/img1.png' alt='' />
 				</div>
 				<div className='b-container'>
 					<p>Conoce nuestros beneficios</p>
@@ -49,7 +49,7 @@ function Home() {
 					<div className='second-section'>
 						<img
 							className='img2'
-							src='../../public/girl.png'
+							src='../../images/girl.png'
 							alt=''
 							srcSet=''
 						/>
@@ -98,11 +98,11 @@ function Home() {
 				<div className='third-section'>
 					<p className='top'>Elige tu próximo destino</p>
 					<div className='photos'>
-						<img src='../../public/destino_5.svg' alt='' srcSet='' />
-						<img src='../../public/destino_4.svg' alt='' srcSet='' />
-						<img src='../../public/destino_3.svg' alt='' srcSet='' />
-						<img src='../../public/destino_2.svg' alt='' srcSet='' />
-						<img src='../../public/destino_1.svg' alt='' srcSet='' />
+						<img src='../../images/destino_5.svg' alt='' srcSet='' />
+						<img src='../../images/destino_4.svg' alt='' srcSet='' />
+						<img src='../../images/destino_3.svg' alt='' srcSet='' />
+						<img src='../../images/destino_2.svg' alt='' srcSet='' />
+						<img src='../../images/destino_1.svg' alt='' srcSet='' />
 						<img src='' alt='' srcSet='' />
 					</div>
 					<div className='text-3'>
@@ -116,15 +116,15 @@ function Home() {
 				<div className='footer'>
 					<div className='general_info'>
 						<p>
-							<img src='../../public/location_icon.svg' alt='' srcSet='' />
+							<img src='../../images/location_icon.svg' alt='' srcSet='' />
 							Mar Mediterráneo 227, CDMX, México
 						</p>
 						<p>
-							<img src='../../public/phone_icon.svg' alt='' srcSet=''></img>+52
+							<img src='../../images/phone_icon.svg' alt='' srcSet=''></img>+52
 							7353451772
 						</p>
 						<p>
-							<img src='../../public/email_icon.svg'></img>
+							<img src='../../images/email_icon.svg'></img>
 							roostertech_inc@hotmail.com
 						</p>
 					</div>
@@ -132,15 +132,15 @@ function Home() {
 						<h3>Navegar</h3>
 						<p>
 							<a href='http://'></a>About Us{" "}
-							<img src='../../public/arrow-right.svg' />
+							<img src='../../images/arrow-right.svg' />
 						</p>
 						<p>
 							<a href='http://'></a>Soporte
-							<img src='../../public/arrow-right.svg' />
+							<img src='../../images/arrow-right.svg' />
 						</p>
 						<p>
 							<a href='http://'></a>Términos y condiciones
-							<img src='../../public/arrow-right.svg' />
+							<img src='../../images/arrow-right.svg' />
 						</p>
 					</div>
 					<div className='about_footer'>
