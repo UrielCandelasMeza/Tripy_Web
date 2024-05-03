@@ -52,7 +52,7 @@ function RegisterPage() {
 				<div className='divMensaje'>
 					<h1 style={{ color: "white" }}>¡Bienvenido a Tripy!</h1>
 					<Link to={"/"} style={{ textDecoration: "none" }}>
-						<img src='../../public/logo_tripy.svg' />
+						<img src='../../images/logo_tripy.svg' />
 					</Link>
 				</div>
 				<div className='divRegister'>
@@ -168,7 +168,7 @@ function RegisterPage() {
 						</form>
 						<div className='divGoogle2'>
 							<button className='google_btn2' onClick={googleAuth}>
-								<img src='../../public/Logo_Google.svg' />
+								<img src='../../images/Logo_Google.svg' />
 								Iniciar sesión con Google
 							</button>
 						</div>

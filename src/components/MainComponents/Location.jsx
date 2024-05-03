@@ -85,73 +85,87 @@ function Location() {
 								/>
 							) : null}
 						</div>
-						<div className='divTravelCardsLocationOG'>
-							<div className='divTravelCardsLocation'>
-								{travelCards?.length > 0 ? (
-									travelCards?.map((card, i) => {
-										if (
-											user.id != card?.user?.id &&
-											card?.travel?.isActive == true &&
-											card != null
-										) {
-											return (
-												<TravelUsersCards
-													key={i}
-													sharedExpenses={card?.expense?.expense}
-													userName={card?.user?.name}
-													personsCuantity={card?.travel?.companions}
-													expenses={card?.expense?.quantity}
-													travelDate={card?.travel?.travel_date}
-													className='travelCardsTodosViajes'
-													onClick={() =>
-														navigate("/verviaje", {
-															state: { element, card, image },
-														})
-													}
-												/>
-											);
-										} else if (i < 1) {
-											return (
-												<p key={i}>No hay viajes creados para esta locacion</p>
-											);
-										}
-										return null;
-									})
-								) : (
-									<p>No hay viajes creados para esta locacion</p>
-								)}
-							</div>
-						</div>
-						<section>
-							<form onSubmit={submit}>
-								<div className="coments">
-									<div className="coments2">
-										<img className='imgperfilComents' src={user?.profileImg}></img>
-										<div className="coments3">
-										<label htmlFor='comentario'>
-											<textarea
-												placeholder='Ingresa comentario...'
-												cols='50'
-												rows='10'
-												{...register("uComent", { required: true })}
-												className="inputComents"
-											></textarea>
-										</label>
-										<div className="btnComentsContainer">
-										<label htmlFor="">
-											<input className="buttonCancelComents" type="button" value="Cancelar" onClick={() => setValue("uComent", "")} />
-										</label>
-										<label htmlFor='boton'>
-											<input className="buttonSubmitComents" type='submit' value='Comentar' />
-										</label>
-									</div>
-									</div>
-									</div>
-									
-
+						<div className='divTravelCardsGG'>
+							<div className='divTravelCardsLocationOG'>
+								<div className='divTravelCardsLocation'>
+									{travelCards?.length > 0 ? (
+										travelCards?.map((card, i) => {
+											if (
+												user.id != card?.user?.id &&
+												card?.travel?.isActive == true &&
+												card != null
+											) {
+												return (
+													<TravelUsersCards
+														key={i}
+														sharedExpenses={card?.expense?.expense}
+														userName={card?.user?.name}
+														personsCuantity={card?.travel?.companions}
+														expenses={card?.expense?.quantity}
+														travelDate={card?.travel?.travel_date}
+														className='travelCardsTodosViajes'
+														onClick={() =>
+															navigate("/verviaje", {
+																state: { element, card, image },
+															})
+														}
+													/>
+												);
+											} else if (i < 1) {
+												return (
+													<p key={i}>
+														No hay viajes creados para esta locacion
+													</p>
+												);
+											}
+											return null;
+										})
+									) : (
+										<p>No hay viajes creados para esta locacion</p>
+									)}
 								</div>
-							</form>
-						</section>
+							</div>
+							<section>
+								<form onSubmit={submit}>
+									<div className='coments'>
+										<div className='coments2'>
+											<img
+												className='imgperfilComents'
+												src={user?.profileImg}
+											></img>
+											<div className='coments3'>
+												<label htmlFor='comentario'>
+													<textarea
+														placeholder='Ingresa comentario...'
+														cols='50'
+														rows='10'
+														{...register("uComent", { required: true })}
+														className='inputComents'
+													></textarea>
+												</label>
+												<div className='btnComentsContainer'>
+													<label htmlFor=''>
+														<input
+															className='buttonCancelComents'
+															type='button'
+															value='Cancelar'
+															onClick={() => setValue("uComent", "")}
+														/>
+													</label>
+													<label htmlFor='boton'>
+														<input
+															className='buttonSubmitComents'
+															type='submit'
+															value='Comentar'
+														/>
+													</label>
+												</div>
+											</div>
+										</div>
+									</div>
+								</form>
+							</section>
+						</div>
 						<section className='divComentsCards'>
 							{comentsComp?.length > 0 ? (
 								comentsComp?.map((card, i) => (

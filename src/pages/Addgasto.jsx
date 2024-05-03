@@ -59,7 +59,7 @@ function Addgasto() {
 							¿A qué viaje deseas añadir el gasto?
 						</p>
 
-						<form onSubmit={onSubmit}>
+						<form className='formcontainer' onSubmit={onSubmit}>
 							<select
 								id='lang'
 								required
@@ -96,9 +96,11 @@ function Addgasto() {
 									placeholder={"Cargar gasolina..."}
 								/>
 							</div>
-							<button className='rounded-buttonAddGasto' type='submit'>
-								Añadir gasto
-							</button>
+							<div className='btnContainer'>
+								<button className='rounded-buttonAddGasto' type='submit'>
+									Añadir gasto
+								</button>
+							</div>
 						</form>
 					</div>
 				</div>

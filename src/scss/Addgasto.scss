@@ -35,14 +35,7 @@
     padding-left: 10vh;
     padding-top: 5vh;
 }
-
-.formAddGasto p {
-    font-size: 18px;
-    font-weight: 500;
-}
-
 .rounded-buttonAddGasto {
-    padding: 1.5vh 2vh;
     border-radius: 10px;
     background-color: #64CCC5;
     color: #fff;
@@ -51,6 +44,7 @@
     cursor: pointer;
     position: fixed;
     top: 85%;
+    margin-left: 10vh;
 }
 
 form select {
@@ -67,7 +61,11 @@ form select {
 form{
     padding-top: 20px;
 }
-
+form button{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 .numusuAddGasto input {
     border: 1px solid #E2E2E2;
     width: 20vh;
