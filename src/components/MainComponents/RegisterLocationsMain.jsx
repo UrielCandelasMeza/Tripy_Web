@@ -1,3 +1,4 @@
+import { useState } from "react";
 import GeneralInput from "../GeneralComponents/GeneralInput";
 import GeneralButton from "../GeneralComponents/GeneralButton";
 import { useForm } from "react-hook-form";
@@ -7,6 +8,19 @@ import { IoCamera } from "react-icons/io5";
 import { MdErrorOutline } from "react-icons/md";
 
 function RegisteLocationsMain() {
+	const [imagePreview, setImagePreview] = useState(null);
+
+	const handleImageChange = (e) => {
+		const file = e.target.files[0];
+
+		if (file) {
+			const reader = new FileReader();
+			reader.onloadend = () => {
+				setImagePreview(reader.result);
+			};
+			reader.readAsDataURL(file);
+		}
+	};
 	const {
 		register,
 		handleSubmit,
@@ -103,7 +117,7 @@ function RegisteLocationsMain() {
 									placeholder='Primera Imagen'
 									className='inputFile'
 								/>
-								<span><IoCamera className="camIcon"/></span>
+								<span><IoCamera className="camIcon" /></span>
 							</label>
 							{errors.schedule && <p className="pError"><MdErrorOutline className="error" />La primera imagen es requerida</p>}
 							<p className="pAdd">Imagen que se visualizará en el encabezado de la locación</p>
@@ -114,9 +128,17 @@ function RegisteLocationsMain() {
 									name='image2'
 									placeholder='Segunda Imagen'
 									className='inputFile'
+									onChangeHandler={handleImageChange}
 								/>
-								<span><IoCamera className="camIcon"/></span>
+								<span><IoCamera className="camIcon" /></span>
 							</label>
+							{imagePreview && (
+								<img
+									src={imagePreview}
+									alt="Imagen preview"
+									style={{ width: "200px" }}
+								/>
+							)}
 							{errors.schedule && <p className="pError"><MdErrorOutline className="error" />La segunda imagen es requerida</p>}
 
 							<GeneralButton text='Añadir' type='submit' className='btnAdd' />

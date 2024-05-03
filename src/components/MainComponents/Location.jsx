@@ -15,7 +15,7 @@ function Location() {
 	const navigate = useNavigate();
 	const locationHook = useLocation();
 	const { registerComent } = useTravels();
-	const { register, handleSubmit } = useForm();
+	const { register, handleSubmit, setValue } = useForm();
 
 	const element = locationHook?.state;
 
@@ -124,18 +124,32 @@ function Location() {
 						</div>
 						<section>
 							<form onSubmit={submit}>
-								<label htmlFor='comentario'>
-									<textarea
-										placeholder='Ingresa comentario...'
-										cols='50'
-										rows='10'
-										{...register("uComent", { required: true })}
-									></textarea>
-								</label>
+								<div className="coments">
+									<div className="coments2">
+										<img className='imgperfilComents' src={user?.profileImg}></img>
+										<div className="coments3">
+										<label htmlFor='comentario'>
+											<textarea
+												placeholder='Ingresa comentario...'
+												cols='50'
+												rows='10'
+												{...register("uComent", { required: true })}
+												className="inputComents"
+											></textarea>
+										</label>
+										<div className="btnComentsContainer">
+										<label htmlFor="">
+											<input className="buttonCancelComents" type="button" value="Cancelar" onClick={() => setValue("uComent", "")} />
+										</label>
+										<label htmlFor='boton'>
+											<input className="buttonSubmitComents" type='submit' value='Comentar' />
+										</label>
+									</div>
+									</div>
+									</div>
+									
 
-								<label htmlFor='boton'>
-									<input type='submit' value='Subir comentario' />
-								</label>
+								</div>
 							</form>
 						</section>
 						<section className='divComentsCards'>

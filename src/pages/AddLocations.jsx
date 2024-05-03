@@ -6,7 +6,7 @@ function AddLocations() {
 		<>
 			<div className='generalContainer'>
 				<div className='sideBarGastos'>
-					<SideBar />
+					{/*<SideBar />*/}
 				</div>
 				<div className='adminContainer'>
 					<AdminMain />

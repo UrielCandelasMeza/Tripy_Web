@@ -51,6 +51,7 @@ function App() {
 								<Route path='/verifyID' element={<VerifyID />} />
 								<Route path='/redirectRoute' element={<RedirectRoute />} />
 								<Route path='/addlocations' element={<AddLocations />} />
+									<Route path='/changeEmail' element={<ChangeEmail />} />
 								<Route element={<OTPRoute />}>
 									<Route path='/verify' element={<VerifyOTP />} />
 									<Route path='/changeEmail' element={<ChangeEmail />} />
