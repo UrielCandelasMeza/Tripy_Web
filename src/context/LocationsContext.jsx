@@ -26,6 +26,7 @@ const LocationProvider = ({ children }) => {
 	const [locations, setLocations] = useState([]);
 	const [location, setLocation] = useState({});
 	const [travels, setTravels] = useState([]);
+	const [locationName, setLocationName] = useState("");
 	// const [locationsAndTransports, setLocationsAndTransports] = useState([]);
 	const registerNewLocation = async (location) => {
 		try {
@@ -130,6 +131,10 @@ const LocationProvider = ({ children }) => {
 		}
 	};
 
+	const getLocationsPerName = async (name) => {
+		setLocationName(name);
+	}
+
 	useEffect(() => {
 		if (errors.length > 0) {
 			const timmer = setTimeout(() => {
@@ -154,6 +159,8 @@ const LocationProvider = ({ children }) => {
 				errors,
 				location,
 				locations,
+				getLocationsPerName,
+				locationName,
 			}}
 		>
 			{children}

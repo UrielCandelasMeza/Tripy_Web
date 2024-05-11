@@ -8,6 +8,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 
 import "../scss/VerPerfil.scss";
 import { GiCommercialAirplane } from "react-icons/gi";
+import { MdOutlineRateReview } from "react-icons/md";
 import GeneralButton from "../components/GeneralComponents/GeneralButton";
 
 function VerPerfil() {
@@ -147,7 +148,11 @@ function VerPerfil() {
 								/>
 							))
 						) : (
-							<p>No hay reseñas</p>
+							<div className="divNoReviews">
+								<h3>No hay reseñas todavía</h3>
+								<p>Sé el primero en dejar una</p>
+								<MdOutlineRateReview className="iconNoReviews"/>
+							</div>
 						)}
 					</div>
 				</div>
