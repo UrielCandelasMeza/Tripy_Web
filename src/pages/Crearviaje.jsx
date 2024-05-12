@@ -109,7 +109,7 @@ function Crearviajepage() {
 				<div className='divContentCrearviaje'>
 					<div className='content'>
 						<p className='title'>
-							<IoAirplaneOutline className='iconCrearviaje' /> Crear viaje
+							<IoAirplaneOutline className='iconCrearviaje'/> Crear viaje
 						</p>
 
 						<form onSubmit={handleSubmit}>

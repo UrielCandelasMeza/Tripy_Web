@@ -56,7 +56,7 @@ function Chat() {
 								<input
 									type='text'
 									className='search-contact-input'
-									placeholder='Search or start a new chat'
+									placeholder='Buscar'
 								/>
 							</div>
 							<IoFilter className='filter-Icon' />
