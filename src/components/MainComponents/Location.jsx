@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocations } from "../../context/LocationsContext";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -7,9 +7,10 @@ import TravelUsersCards from "../CardsComponents/TravelUsersCards";
 import SideBar from "./SideBar";
 import "../../scss/Location.scss";
 import { CiLocationOn } from "react-icons/ci";
-import ComentsUsersCards from "../CardsComponents/Card";
+import LocationCommentsCards from "../CardsComponents/LocationCommentsCard";
 import { useTravels } from "../../context/TravelsContext";
 import { useForm } from "react-hook-form";
+import { GiCommercialAirplane } from "react-icons/gi";
 
 function Location() {
 	const navigate = useNavigate();
@@ -21,6 +22,12 @@ function Location() {
 
 	const { isAdmin, user } = useAuth();
 	const { getTravelsImg2, travels: arrTrav } = useLocations();
+	const [inputValue, setInputValue] = useState();
+
+	const handleChange = (event) => {
+		setInputValue(event.target.value);
+	};
+
 	useEffect(() => {
 		getTravelsImg2(element?.id);
 	}, []);
@@ -44,8 +51,11 @@ function Location() {
 					<SideBar />
 				</div>
 				<div className='divContentLocation'>
-					<div className='divImgLocation'>
-						<img className='imgLocation' src={image} alt='imagen' />
+					<div
+						className='divImgLocation'
+						style={{ backgroundImage: `url(${image})` }}
+					>
+						<div>¿ </div>
 						<div className='divLocationName'>
 							<CiLocationOn className='locationIconLocation' />
 							<h1>{element?.location_name}</h1>
@@ -58,14 +68,6 @@ function Location() {
 								<div className='divDescriptionLocation'>
 									<h3>Descripción</h3>
 									<p>{element?.description}</p>
-								</div>
-								<div className='divRateLocation'>
-									<h3>Calificación</h3>
-									{element?.rate != null ? (
-										<p>{element?.rate}</p>
-									) : (
-										<p>No se ha calificado esta locación</p>
-									)}
 								</div>
 								<div className='divCostLocation'>
 									<h3>Costo</h3>
@@ -85,45 +87,13 @@ function Location() {
 								/>
 							) : null}
 						</div>
-						<div className='divTravelCardsGG'>
-							<div className='divTravelCardsLocationOG'>
-								<div className='divTravelCardsLocation'>
-									{travelCards?.length > 0 ? (
-										travelCards?.map((card, i) => {
-											if (
-												user.id != card?.user?.id &&
-												card?.travel?.isActive == true &&
-												card != null
-											) {
-												return (
-													<TravelUsersCards
-														key={i}
-														sharedExpenses={card?.expense?.expense}
-														userName={card?.user?.name}
-														personsCuantity={card?.travel?.companions}
-														expenses={card?.expense?.quantity}
-														travelDate={card?.travel?.travel_date}
-														className='travelCardsTodosViajes'
-														onClick={() =>
-															navigate("/verviaje", {
-																state: { element, card, image },
-															})
-														}
-													/>
-												);
-											} else if (i < 1) {
-												return (
-													<p key={i}>
-														No hay viajes creados para esta locacion
-													</p>
-												);
-											}
-											return null;
-										})
-									) : (
-										<p>No hay viajes creados para esta locacion</p>
-									)}
-								</div>
+						<div className='divTravelCardsTitle'>
+							<div className='divTravelCardsTitleLeft'>
+								<GiCommercialAirplane className='iconTravelCards' />
+								<h3>Viajes</h3>
+							</div>
+							<div className='divTravelCardsTitleRight'>
+								<a href=''>Ver todos</a>
 							</div>
 							<section>
 								<form onSubmit={submit}>
@@ -166,28 +136,88 @@ function Location() {
 								</form>
 							</section>
 						</div>
-						<section className='divComentsCards'>
-							{comentsComp?.length > 0 ? (
-								comentsComp?.map((card, i) => (
-									<ComentsUsersCards
-										key={i}
-										userName={card?.name}
-										comentario={card?.comentario}
-										className='divComentsCardsUsers'
-										onClick={() => {
-											if (card?.id == user?.id) {
-												return navigate("/perfil");
-											}
-											navigate("/verperfil", {
-												state: card.id,
-											});
-										}}
-									/>
-								))
+						<div className='divTravelCardsLocationOG'>
+							{travelCards?.length > 0 ? (
+								travelCards?.map((card, i) => {
+									if (
+										i <= 3 &&
+										user.id != card?.user?.id &&
+										card?.travel?.isActive == true &&
+										card != null
+									) {
+										return (
+											<TravelUsersCards
+												key={i}
+												sharedExpenses={card?.expense?.expense}
+												userName={card?.user?.name}
+												personsCuantity={card?.travel?.companions}
+												expenses={card?.expense?.quantity}
+												travelDate={card?.travel?.travel_date}
+												className='travelCardsTodosViajes'
+												onClick={() =>
+													navigate("/verviaje", {
+														state: { element, card, image },
+													})
+												}
+											/>
+										);
+									}
+									return null;
+								})
 							) : (
-								<p>no hay comentarios</p>
+								<p>No hay viajes creados para esta locación</p>
 							)}
-						</section>
+						</div>
+						<div className='divCommentaries'>
+							<h3>Comentarios</h3>
+							<section>
+								<form onSubmit={submit}>
+									<div className='coments'>
+										<textarea
+											placeholder='Describe tu experiencia en el lugar...'
+											cols='50'
+											rows='10'
+											{...register("uComent", { required: true })}
+											className='inputComents'
+											onChange={handleChange}
+											value={inputValue}
+										></textarea>
+										<div className='btnComentsContainer'>
+											<button className='buttonSubmitComents' type='submit'>
+												Enviar
+											</button>
+										</div>
+									</div>
+								</form>
+							</section>
+							<section className='divComentsCards'>
+								{comentsComp?.length > 0 ? (
+									comentsComp?.map((card, i) => (
+										<LocationCommentsCards
+											key={i}
+											userName={card?.name}
+											email={card?.email}
+											comentario={card?.comentario}
+											className='divComentsCardsUsers'
+											onClick={() => {
+												if (card?.id == user?.id) {
+													return navigate("/perfil");
+												}
+												navigate("/verperfil", {
+													state: card.id,
+												});
+											}}
+										/>
+									))
+								) : (
+									<div className="divNoComentsCards">
+										<h3>No hay comentarios</h3>
+										<p className="pNoComentsTripy">Tripy</p>
+										<p className="pNoComents">Comenta sobre esta locación</p>
+									</div>
+								)}
+							</section>
+						</div>
 					</div>
 				</div>
 			</div>

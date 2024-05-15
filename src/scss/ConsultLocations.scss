@@ -16,12 +16,13 @@
 
 @media (max-width: 1800px) {
     .divConsultTravelCards {
-      column-count: 3;
+      column-count: 2;
     }
   }
 
-  @media (max-width: 800px) {
+  @media (max-width: 1200px) {
     .divConsultTravelCards {
       column-count: 2;
+      column-gap: 1000px;
     }
   }
