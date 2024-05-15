@@ -47,17 +47,19 @@ function LoginPage() {
 		} catch (error) {}
 	};
 
-  return (
-    <div className="container">
-      <div className="divMensaje">
-        <h1 style={{ color: 'white' }}>¡Bienvenido a Tripy!</h1>
-        <Link to={'/'} style={{ textDecoration: 'none' }}><img src="../../public/logo_tripy.svg"/></Link>
-      </div>
-      <div className="divLogin">
-        <div className="divLogin2">
-          {loginErrors.map((error, i) => (
-            <div key={i}>{error}</div>
-          ))}
+	return (
+		<div className='container'>
+			<div className='divMensaje'>
+				<h1 style={{ color: "white" }}>¡Bienvenido a Tripy!</h1>
+				<Link to={"/"} style={{ textDecoration: "none" }}>
+					<img src='../../images/logo_tripy.svg' />
+				</Link>
+			</div>
+			<div className='divLogin'>
+				<div className='divLogin2'>
+					{loginErrors.map((error, i) => (
+						<div key={i}>{error}</div>
+					))}
 
 					<h1>Iniciar Sesión</h1>
 					<p>Ingresa tus datos para continuar</p>
@@ -87,7 +89,7 @@ function LoginPage() {
 					</form>
 					<div className='divGoogle'>
 						<button className='google_btn' onClick={googleAuth}>
-							<img src='../../public/Logo_Google.svg' />
+							<img src='../../images/Logo_Google.svg' />
 							Iniciar sesión con Google
 						</button>
 					</div>

@@ -209,3 +209,16 @@
     padding: 45px 10px 0px 10px;
     color: #fff;
 }
+@keyframes scale-up-ver-center {
+    0% {
+        transform: scaleY(.4);
+    }
+    100% {
+        transform: scaleY(1);
+    }
+}
+
+.card.hovered {
+    -webkit-animation: scale-up-ver-center 0.5s cubic-bezier(0.390, 0.575, 0.565, 1.000) 1 both;
+    animation: scale-up-ver-center 0.5s cubic-bezier(0.390, 0.575, 0.565, 1.000) 1 both;
+}

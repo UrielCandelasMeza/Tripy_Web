@@ -7,19 +7,19 @@ function Navbar() {
 			<div className='about_us'>
 				<p>
 					Acerca de Nosostros{" "}
-					<img src='../../public/arrow-down.svg' alt='' srcSet='' />
+					<img src='../../images/arrow-down.svg' alt='' srcSet='' />
 				</p>
 			</div>
 			<div className='support'>
 				<p>
 					Soporte
-					<img src='../../public/arrow-down.svg' alt='' srcSet='' />
+					<img src='../../images/arrow-down.svg' alt='' srcSet='' />
 				</p>
 			</div>
 			<div className='politicas'>
 				<p>
 					Politicas
-					<img src='../../public/arrow-down.svg' alt='' srcSet='' />
+					<img src='../../images/arrow-down.svg' alt='' srcSet='' />
 				</p>
 			</div>
 			<div className='logo'>
