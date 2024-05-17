@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -6,10 +7,11 @@ import { useAuth } from "../context/AuthContext";
 import GeneralButton from "../components/GeneralComponents/GeneralButton";
 import GeneralInput from "../components/GeneralComponents/GeneralInput";
 import "../scss/Login.scss";
-import { useEffect } from "react";
 
 function LoginPage() {
 	const navigate = useNavigate();
+
+	const [loading, setLoading] = useState(false);
 
 	const {
 		register,
@@ -26,9 +28,13 @@ function LoginPage() {
 	} = useAuth();
 	const onSubmit = handleSubmit(async (data) => {
 		try {
+			setLoading(true);
 			await signin(data);
 			navigate("/main");
-		} catch (error) {}
+			setLoading(false);
+		} catch (error) {
+			setLoading(false);
+		}
 	});
 	useEffect(() => {
 		if (isAuthenticated) {
@@ -43,8 +49,12 @@ function LoginPage() {
 	}, [isOnProcessing]);
 	const googleAuth = async () => {
 		try {
+			setLoading(true);
 			await googleAuthFunc();
-		} catch (error) {}
+			setLoading(false);
+		} catch (error) {
+			setLoading(false);
+		}
 	};
 
 	return (
@@ -85,6 +95,7 @@ function LoginPage() {
 							type='submit'
 							text='Continuar'
 							className='login_btn'
+							disabled={loading}
 						/>
 					</form>
 					<div className='divGoogle'>

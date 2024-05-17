@@ -109,9 +109,9 @@ const UserProvider = ({ children }) => {
 		}
 	};
 
-	const getTravelsComents = async (id) => {
+	const getTravelsComents = async (data) => {
 		try {
-			const res = await getComentsAndTravelsInactive(id);
+			const res = await getComentsAndTravelsInactive(data);
 			setTravelsAndComents(res.data);
 			return res.data;
 		} catch (error) {

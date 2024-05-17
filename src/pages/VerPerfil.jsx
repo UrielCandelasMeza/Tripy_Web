@@ -20,7 +20,11 @@ function VerPerfil() {
 	const state = location.state;
 
 	useEffect(() => {
-		getTravelsComents(state);
+		const data = {
+			id_owner: state.id_owner,
+			id_me: state.id_me,
+		};
+		getTravelsComents(data);
 	}, []);
 
 	const reviews = travelsAndComents?.reviews;
@@ -32,6 +36,8 @@ function VerPerfil() {
 
 	const otherUser = travelsAndComents?.user;
 	const image = travelsAndComents?.image;
+
+	const isSharedTravel = travelsAndComents?.isSharedTravel;
 
 	function getDate(dateparams) {
 		const date = new Date(dateparams);
@@ -121,13 +127,15 @@ function VerPerfil() {
 					</div>
 					<div className='headerReviews'>
 						<p className='p-Reviews'>Reseñas</p>
-						<GeneralButton
-							text='Añadir reseña'
-							className='buttonReviews'
-							onClickHandler={() => {
-								navigate(`/reseñaUsuario`, { state });
-							}}
-						/>
+						{isSharedTravel && (
+							<GeneralButton
+								text='Añadir reseña'
+								className='buttonReviews'
+								onClickHandler={() => {
+									navigate(`/reseñaUsuario`, { state });
+								}}
+							/>
+						)}
 					</div>
 					<div className='divReviews'>
 						{reviews?.length > 0 ? (
@@ -148,10 +156,10 @@ function VerPerfil() {
 								/>
 							))
 						) : (
-							<div className="divNoReviews">
+							<div className='divNoReviews'>
 								<h3>No hay reseñas todavía</h3>
 								<p>Sé el primero en dejar una</p>
-								<MdOutlineRateReview className="iconNoReviews"/>
+								<MdOutlineRateReview className='iconNoReviews' />
 							</div>
 						)}
 					</div>

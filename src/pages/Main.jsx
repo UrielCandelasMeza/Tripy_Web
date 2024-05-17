@@ -13,20 +13,12 @@ function Main() {
 		setSearch(event.target.value);
 	};
 
-	const handleSubmit = async (e) => {
-		await getLocationsPerName(search);
-	};
-
-	const handleKeyPress = (event) => {
-		if (event.key === "Enter") {
-			handleSubmit(search);
-		}
+	const handleSubmit = (e) => {
+		getLocationsPerName(search);
 	};
 
 	useEffect(() => {
-		if (search === "") {
-			handleSubmit(search);
-		}
+		handleSubmit(search);
 	}, [search]);
 
 	return (
@@ -43,7 +35,6 @@ function Main() {
 							<input
 								className='searchInputMain'
 								placeholder='Buscar'
-								onKeyDown={handleKeyPress}
 								onChange={handleInputChange}
 							/>
 						</div>
