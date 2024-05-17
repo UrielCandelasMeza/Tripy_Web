@@ -53,7 +53,10 @@ function Location() {
 				<div className='divContentLocation'>
 					<div
 						className='divImgLocation'
-						style={{ backgroundImage: `url(${image})` }}
+						style={{
+							backgroundImage: `url(${image})`,
+							backgroundSize: "cover",
+						}}
 					>
 						<div>¿ </div>
 						<div className='divLocationName'>
@@ -95,6 +98,41 @@ function Location() {
 							<div className='divTravelCardsTitleRight'>
 								<a href=''>Ver todos</a>
 							</div>
+						</div>
+						<div className='divTravelCardsLocationOG'>
+							{travelCards?.length > 0 ? (
+								travelCards?.map((card, i) => {
+									if (
+										i <= 3 &&
+										user.id != card?.user?.id &&
+										card?.travel?.isActive == true &&
+										card != null
+									) {
+										return (
+											<TravelUsersCards
+												key={i}
+												sharedExpenses={card?.expense?.expense}
+												userName={card?.user?.name}
+												personsCuantity={card?.travel?.companions}
+												expenses={card?.expense?.quantity}
+												travelDate={card?.travel?.travel_date}
+												className='travelCardsTodosViajes'
+												onClick={() =>
+													navigate("/verviaje", {
+														state: { element, card, image },
+													})
+												}
+											/>
+										);
+									}
+									return null;
+								})
+							) : (
+								<p>No hay viajes creados para esta locación</p>
+							)}
+						</div>
+						<div className='divCommentaries'>
+							<h3>Comentarios</h3>
 							<section>
 								<form onSubmit={submit}>
 									<div className='coments'>
@@ -135,61 +173,6 @@ function Location() {
 									</div>
 								</form>
 							</section>
-						</div>
-						<div className='divTravelCardsLocationOG'>
-							{travelCards?.length > 0 ? (
-								travelCards?.map((card, i) => {
-									if (
-										i <= 3 &&
-										user.id != card?.user?.id &&
-										card?.travel?.isActive == true &&
-										card != null
-									) {
-										return (
-											<TravelUsersCards
-												key={i}
-												sharedExpenses={card?.expense?.expense}
-												userName={card?.user?.name}
-												personsCuantity={card?.travel?.companions}
-												expenses={card?.expense?.quantity}
-												travelDate={card?.travel?.travel_date}
-												className='travelCardsTodosViajes'
-												onClick={() =>
-													navigate("/verviaje", {
-														state: { element, card, image },
-													})
-												}
-											/>
-										);
-									}
-									return null;
-								})
-							) : (
-								<p>No hay viajes creados para esta locación</p>
-							)}
-						</div>
-						<div className='divCommentaries'>
-							<h3>Comentarios</h3>
-							<section>
-								<form onSubmit={submit}>
-									<div className='coments'>
-										<textarea
-											placeholder='Describe tu experiencia en el lugar...'
-											cols='50'
-											rows='10'
-											{...register("uComent", { required: true })}
-											className='inputComents'
-											onChange={handleChange}
-											value={inputValue}
-										></textarea>
-										<div className='btnComentsContainer'>
-											<button className='buttonSubmitComents' type='submit'>
-												Enviar
-											</button>
-										</div>
-									</div>
-								</form>
-							</section>
 							<section className='divComentsCards'>
 								{comentsComp?.length > 0 ? (
 									comentsComp?.map((card, i) => (
@@ -204,16 +187,16 @@ function Location() {
 													return navigate("/perfil");
 												}
 												navigate("/verperfil", {
-													state: card.id,
+													state: { id_owner: card?.id, id_me: user.id },
 												});
 											}}
 										/>
 									))
 								) : (
-									<div className="divNoComentsCards">
+									<div className='divNoComentsCards'>
 										<h3>No hay comentarios</h3>
-										<p className="pNoComentsTripy">Tripy</p>
-										<p className="pNoComents">Comenta sobre esta locación</p>
+										<p className='pNoComentsTripy'>Tripy</p>
+										<p className='pNoComents'>Comenta sobre esta locación</p>
 									</div>
 								)}
 							</section>

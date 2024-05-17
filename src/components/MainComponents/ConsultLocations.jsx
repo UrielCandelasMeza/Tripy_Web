@@ -20,11 +20,17 @@ function ConsultLocations() {
 	useEffect(() => {
 		if (locationName != null && locationName != "") {
 			for (let i = 0; i < loc.length; i++) {
-				if (loc[i].location_name.toLowerCase() == locationName.toLowerCase()) {
+				if (
+					loc[i]?.location_name
+						.toLowerCase()
+						?.includes(locationName.toLowerCase())
+				) {
 					setLocation(loc[i]);
 					setImage(img[i].image);
+					return;
 				}
 			}
+			setLocation("NOOBJECT");
 		} else if (locationName == "") {
 			setLocation(null);
 		}
@@ -33,14 +39,18 @@ function ConsultLocations() {
 	return (
 		<div className='divConsultTravelCards'>
 			{location ? (
-				<div className='divConsultTravelCard'>
-					<TravelsCards
-						className='travelCard'
-						src={image}
-						nombDestino={location.location_name}
-						onClick={() => navigate("/location", { state: location })}
-					/>
-				</div>
+				location != "NOOBJECT" ? (
+					<div className='divConsultTravelCard'>
+						<TravelsCards
+							className='travelCard'
+							src={image}
+							nombDestino={location.location_name}
+							onClick={() => navigate("/location", { state: location })}
+						/>
+					</div>
+				) : (
+					<h3>No hay locaciones con ese nombre</h3>
+				)
 			) : loc?.length > 0 ? (
 				loc?.map((element, i) => (
 					<div className='divConsultTravelCard' key={i}>

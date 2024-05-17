@@ -56,7 +56,6 @@ function App() {
 								</Route>
 
 								<Route element={<ProtectedRoute />}>
-									<Route path='/addlocations' element={<AddLocations />} />
 									<Route path='/main' element={<Main />} />
 									<Route path='/location' element={<Location />} />
 									<Route path='/location/edit/:id' element={<EditLocation />} />
@@ -92,6 +91,7 @@ function App() {
 										element={<VerTodosMisViajes />}
 									/>
 									<Route element={<AdminRoute />}>
+										<Route path='/addlocations' element={<AddLocations />} />
 										<Route
 											path='/getAccountRequests'
 											element={<GetAccountRequests />}

@@ -50,11 +50,11 @@ function RegisteLocationsMain() {
 			{locationAdminErrors.map((error, i) => (
 				<div key={i}>{error}</div>
 			))}
-			<div className="mainContainer">
+			<div className='mainContainer'>
 				<h1>Añadir locación</h1>
 				<form onSubmit={handleSubmit(onSubmit)}>
-					<div className="column">
-						<p className="pAdd">Nombre de la locación</p>
+					<div className='column'>
+						<p className='pAdd'>Nombre de la locación</p>
 						<GeneralInput
 							placeholder='Nombre de la locacion'
 							dataType='text'
@@ -63,8 +63,13 @@ function RegisteLocationsMain() {
 							className='inputNameLocation'
 						/>
 
-						{errors.location_name && <p className="pError"><MdErrorOutline className="error" />El nombre de la locacion es requerido</p>}
-						<p className="pAdd">Dirección</p>
+						{errors.location_name && (
+							<p className='pError'>
+								<MdErrorOutline className='error' />
+								El nombre de la locacion es requerido
+							</p>
+						)}
+						<p className='pAdd'>Dirección</p>
 						<GeneralInput
 							placeholder='Locacion'
 							dataType='text'
@@ -73,8 +78,13 @@ function RegisteLocationsMain() {
 							className='inputLocation'
 						/>
 
-						{errors.location && <p className="pError"><MdErrorOutline className="error" />La ubicacion es requerida es requerido</p>}
-						<p className="pAdd">Descripción</p>
+						{errors.location && (
+							<p className='pError'>
+								<MdErrorOutline className='error' />
+								La ubicacion es requerida es requerido
+							</p>
+						)}
+						<p className='pAdd'>Descripción</p>
 						<textarea
 							cols='30'
 							rows='10'
@@ -83,45 +93,74 @@ function RegisteLocationsMain() {
 							className='inputDescription'
 						></textarea>
 
-						{errors.description && <p className="pError"><MdErrorOutline className="error" />La descripcion es requerida</p>}
-						<p className="pAdd">Costo</p>
+						{errors.description && (
+							<p className='pError'>
+								<MdErrorOutline className='error' />
+								La descripcion es requerida
+							</p>
+						)}
+						<p className='pAdd'>Costo</p>
 						<GeneralInput
 							dataType='number'
 							hookFormFunc={register}
 							name='cost'
 							placeholder='Costo'
-							className="inputCosts"
+							className='inputCosts'
 						/>
 
-						{errors.cost && <p className="pError"><MdErrorOutline className="error" />El costo es requerido</p>}
-						<p className="pAdd">Horario</p>
+						{errors.cost && (
+							<p className='pError'>
+								<MdErrorOutline className='error' />
+								El costo es requerido
+							</p>
+						)}
+						<p className='pAdd'>Horario</p>
 						<GeneralInput
 							dataType='text'
 							hookFormFunc={register}
 							name='schedule'
 							placeholder='Horarios'
-							className="inputSchedule"
+							className='inputSchedule'
 						/>
 
-						{errors.schedule && <p className="pError"><MdErrorOutline className="error" />El horario es requerido</p>}
+						{errors.schedule && (
+							<p className='pError'>
+								<MdErrorOutline className='error' />
+								El horario es requerido
+							</p>
+						)}
 					</div>
-					<div className="column2">
-						<div className="inputFileContainer">
-
-							<p className="pAdd">Imagen que se visualizará en el inicio</p>
-							<label className="labelFile">
-								<GeneralInput
-									dataType='file'
-									hookFormFunc={register}
-									name='image1'
-									placeholder='Primera Imagen'
+					<div className='column2'>
+						<div className='inputFileContainer'>
+							<p className='pAdd'>Imagen que se visualizará en el inicio</p>
+							<label className='labelFile'>
+								<input
+									type='file'
 									className='inputFile'
+									{...register("image1", { required: true })}
+									onChange={handleImageChange}
 								/>
-								<span><IoCamera className="camIcon" /></span>
+								{imagePreview && (
+									<img
+										src={imagePreview}
+										alt='Imagen preview'
+										className='imageFile'
+									/>
+								)}
+								<span>
+									<IoCamera className='camIcon' />
+								</span>
 							</label>
-							{errors.schedule && <p className="pError"><MdErrorOutline className="error" />La primera imagen es requerida</p>}
-							<p className="pAdd">Imagen que se visualizará en el encabezado de la locación</p>
-							<label className="labelFile">
+							{errors.schedule && (
+								<p className='pError'>
+									<MdErrorOutline className='error' />
+									La primera imagen es requerida
+								</p>
+							)}
+							<p className='pAdd'>
+								Imagen que se visualizará en el encabezado de la locación
+							</p>
+							<label className='labelFile'>
 								<GeneralInput
 									dataType='file'
 									hookFormFunc={register}
@@ -130,17 +169,17 @@ function RegisteLocationsMain() {
 									className='inputFile'
 									onChangeHandler={handleImageChange}
 								/>
-								<span><IoCamera className="camIcon" /></span>
+								<span>
+									<IoCamera className='camIcon' />
+								</span>
 							</label>
-							{imagePreview && (
-								<img
-									src={imagePreview}
-									alt="Imagen preview"
-									style={{ width: "200px" }}
-								/>
-							)}
-							{errors.schedule && <p className="pError"><MdErrorOutline className="error" />La segunda imagen es requerida</p>}
 
+							{errors.schedule && (
+								<p className='pError'>
+									<MdErrorOutline className='error' />
+									La segunda imagen es requerida
+								</p>
+							)}
 							<GeneralButton text='Añadir' type='submit' className='btnAdd' />
 						</div>
 					</div>

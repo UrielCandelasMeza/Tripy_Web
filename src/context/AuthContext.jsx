@@ -218,7 +218,7 @@ export const AuthProvider = ({ children }) => {
 			const token = Cookies.get("verify");
 			if (!token) {
 				setIsOnProcessing(false);
-				provUser(null);
+				setProvUser(null);
 				setLoading(false);
 				setIsAdmin(false);
 				return;

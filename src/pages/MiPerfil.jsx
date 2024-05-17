@@ -16,7 +16,11 @@ function MiPerfil() {
 	const { getTravelsComents, travelsAndComents } = useUser();
 
 	useEffect(() => {
-		getTravelsComents(user.id);
+		const data = {
+			id_owner: user.id,
+			id_me: user.id,
+		};
+		getTravelsComents(data);
 	}, []);
 
 	const reviews = travelsAndComents?.reviews;
@@ -127,7 +131,9 @@ function MiPerfil() {
 								<ReviewCard
 									key={i}
 									onClick={() =>
-										navigate(`/verperfil`, { state: comentary.user.id })
+										navigate(`/verperfil`, {
+											state: { id_owner: comentary.user.id, id_me: user.id },
+										})
 									}
 									comment={comentary.comentary.comentary_text}
 									date={getDate(comentary.comentary.createdAt)}
