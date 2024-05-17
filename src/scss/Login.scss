@@ -132,3 +132,8 @@ body {
     width: 80%;
   }
 }
+
+button[disabled] {
+  opacity: 0.5; /* Cambia la opacidad para indicar que está deshabilitado */
+  cursor: not-allowed; /* Cambia el cursor para indicar que no se puede hacer clic */
+}

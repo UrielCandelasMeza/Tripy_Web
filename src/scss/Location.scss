@@ -128,7 +128,6 @@
   display: flex;
   flex-direction: column;
   border-radius: 15px;
-  background-color: #FF5757;
 
 }
 .coments2{
@@ -144,6 +143,9 @@
 .buttonCancelComents{
   margin-right: 10px;
   
+}
+.buttonCancelComentsTrue{
+  background-color: #FF5757;
 }
 .imgperfilComents{
   width: 65px;

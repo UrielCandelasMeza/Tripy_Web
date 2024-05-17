@@ -16,6 +16,7 @@ function Location() {
 	const locationHook = useLocation();
 	const { registerComent } = useTravels();
 	const { register, handleSubmit, setValue } = useForm();
+	const [inputValue, setInputValue] = useState();
 
 	const element = locationHook?.state;
 
@@ -24,7 +25,12 @@ function Location() {
 	useEffect(() => {
 		getTravelsImg2(element?.id);
 	}, []);
-
+	const handleChange = (event) => {
+		setInputValue(event.target.value);
+	}
+	const inputClassName =()=>{
+		inputValue.length > 0 ? 'buttonCancelComentsTrue' : 'buttonCancelComents'
+	}
 	const image = useMemo(() => arrTrav.image?.image, [arrTrav]);
 	const travelCards = useMemo(() => arrTrav?.travelCards, [arrTrav]);
 	const comentsComp = useMemo(() => arrTrav?.comentarios, [arrTrav]);
@@ -135,11 +141,13 @@ function Location() {
 												rows='10'
 												{...register("uComent", { required: true })}
 												className="inputComents"
+												onChange={handleChange}
+												value={inputValue}
 											></textarea>
 										</label>
 										<div className="btnComentsContainer">
 										<label htmlFor="">
-											<input className="buttonCancelComents" type="button" value="Cancelar" onClick={() => setValue("uComent", "")} />
+											<input className={inputClassName} type="button" value="Cancelar" onClick={() => setValue("uComent", "")} />
 										</label>
 										<label htmlFor='boton'>
 											<input className="buttonSubmitComents" type='submit' value='Comentar' />

@@ -6,10 +6,11 @@ import { useAuth } from "../context/AuthContext";
 import GeneralButton from "../components/GeneralComponents/GeneralButton";
 import GeneralInput from "../components/GeneralComponents/GeneralInput";
 import "../scss/Login.scss";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 function LoginPage() {
 	const navigate = useNavigate();
+	const [sendedData, setSendedData] = useState(false);
 
 	const {
 		register,
@@ -26,9 +27,12 @@ function LoginPage() {
 	} = useAuth();
 	const onSubmit = handleSubmit(async (data) => {
 		try {
+			setSendedData(true);
 			await signin(data);
 			navigate("/main");
-		} catch (error) {}
+		} catch (error) {
+			setSendedData(false);
+		}
 	});
 	useEffect(() => {
 		if (isAuthenticated) {
@@ -83,6 +87,7 @@ function LoginPage() {
 							type='submit'
 							text='Continuar'
 							className='login_btn'
+							disabled={sendedData}
 						/>
 					</form>
 					<div className='divGoogle'>
