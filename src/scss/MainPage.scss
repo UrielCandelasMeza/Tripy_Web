@@ -1,7 +1,11 @@
 .mainPage_container{
     box-sizing: border-box;
-    background-color: rgb(100, 204, 197);
+    //background-color: rgb(100, 204, 197);
+    background-image: url('../../public/backgroundchat.svg');
     width: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 100vh;
 }
 .mainPage_section{
     display: flex;
@@ -15,6 +19,18 @@
     font-size: 50px;
 }
 .paragraph_container2{
+    color: white;
     font-size: 20px;
 }
 
+.paragraph_container1 img{
+    width: 400px;
+    height: 400px;
+}
+
+.paragraph_container3 {
+    color: white;
+    font-size: 40px;
+    padding-bottom: 20px;
+    font-weight: bold;
+}
