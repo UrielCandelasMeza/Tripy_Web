@@ -27,6 +27,7 @@ const LocationProvider = ({ children }) => {
 	const [location, setLocation] = useState({});
 	const [travels, setTravels] = useState([]);
 	const [locationName, setLocationName] = useState("");
+	const [loading, setLoading] = useState(false);
 	// const [locationsAndTransports, setLocationsAndTransports] = useState([]);
 	const registerNewLocation = async (location) => {
 		try {
@@ -82,15 +83,18 @@ const LocationProvider = ({ children }) => {
 	};
 
 	const getTravelsImg2 = async (id) => {
+		setLoading(true);
 		try {
 			const res = await travelsImg2(id);
 			setTravels(res.data);
+			setLoading(false);
 			return res.data;
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
+			setLoading(false);
 		}
 	};
 
@@ -107,14 +111,17 @@ const LocationProvider = ({ children }) => {
 	};
 
 	const getLocations = async () => {
+		setLoading(true);
 		try {
 			const res = await getAllLocations();
 			setLocations(res.data);
+			setLoading(false);
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
+			setLoading(false);
 		}
 	};
 
@@ -133,7 +140,7 @@ const LocationProvider = ({ children }) => {
 
 	const getLocationsPerName = async (name) => {
 		setLocationName(name);
-	}
+	};
 
 	useEffect(() => {
 		if (errors.length > 0) {
@@ -154,13 +161,14 @@ const LocationProvider = ({ children }) => {
 				getLocations,
 				getTravelsImg2,
 				getLocations_Transports,
+				getLocationsPerName,
 				locAndTransp,
 				travels,
 				errors,
 				location,
 				locations,
-				getLocationsPerName,
 				locationName,
+				loading,
 			}}
 		>
 			{children}

@@ -6,16 +6,12 @@ import "../../scss/ConsultLocations.scss";
 
 function ConsultLocations() {
 	const navigate = useNavigate();
-	const { locations, getLocations, locationName } = useLocations();
+	const { locations, locationName } = useLocations();
 	const [location, setLocation] = useState(null);
 	const [image, setImage] = useState(null);
 
 	const loc = useMemo(() => locations.locations, [locations]);
 	const img = useMemo(() => locations.images, [locations]);
-
-	useEffect(() => {
-		getLocations();
-	}, []);
 
 	useEffect(() => {
 		if (locationName != null && locationName != "") {
