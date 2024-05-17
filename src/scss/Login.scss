@@ -1,7 +1,6 @@
 body {
   font-family: Helvetica;
   height: 100%;
-  margin: 0;
 }
 
 .container {
@@ -38,8 +37,6 @@ body {
     margin-bottom: 20px;
 }
 
-
-
 .divLogin2 input {
     width: 75%;
     height: 40px;
@@ -57,17 +54,8 @@ body {
 .divLogin2 .inputPassword {
     margin-bottom: 100px;
 }
-/*
-.divLogin2 button {
-    width: 50%;
-    height: 40px;
-    background-color: rgb(100, 204, 197);
-    color: white;
-    border: none;
-    border-radius: 5px;
-    margin-bottom: 40px;
-}*/
-.login_btn{
+
+.btnLogin{
   font-size: 18px;
   font-weight:600;
   width: 360px;
@@ -76,13 +64,16 @@ body {
   box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
   -webkit-box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
   -moz-box-shadow: 0px 4px 4px 2px rgba(0,0,0,0.25);
-  margin:0 0 35px 0;
+  margin: 0 auto;
+  margin-bottom: 35px;
   cursor: pointer;
 }
+
 .divGoogle{
   display: flex;
   justify-content: center;
 }
+
 .divGoogle .google_btn{
   font-size: 16px;
   color: #757575;
@@ -128,7 +119,7 @@ body {
     height: auto;
   }
   
-  .login_btn, .signup_btn, .divGoogle .google_btn {
+  .btnLogin, .signup_btn, .divGoogle .google_btn {
     width: 80%;
   }
 }
