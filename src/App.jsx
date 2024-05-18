@@ -37,6 +37,7 @@ import GetRequest from "./pages/GetRequest";
 import RedirectRoute from "./auth/RedirectRoute";
 import AddLocations from "./pages/AddLocations";
 import SuccessPage from "./pages/SuccessPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
 function App() {
 	return (
@@ -46,6 +47,8 @@ function App() {
 					<UserProvider>
 						<BrowserRouter>
 							<Routes>
+								<Route path='*' element={<NotFoundPage />} />
+
 								<Route path='/' element={<Home />} />
 								<Route path='/register' element={<Register />} />
 								<Route path='/login' element={<Login />} />

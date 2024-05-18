@@ -60,7 +60,6 @@ function RegisteLocationsMain() {
 			image2: formData.get("image2"),
 		};
 		await registerNewLocation(data);
-		// navigate("/main");
 	};
 	return (
 		<>
