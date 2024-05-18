@@ -59,7 +59,9 @@ function Solicitudes() {
 					<SideBar />
 				</div>
 				{loading ? (
-					<LoadingPage />
+					<div className='divLoadingPage'>
+						<LoadingPage />
+					</div>
 				) : (
 					<div className='divContentRequests'>
 						<div className='divTitleRequests'>

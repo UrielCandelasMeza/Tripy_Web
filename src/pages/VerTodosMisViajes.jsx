@@ -38,7 +38,9 @@ function VerTodosMisViajes() {
 					<SideBar />
 				</div>
 				{loading ? (
-					<LoadingPage />
+					<div className='divLoadingPage'>
+						<LoadingPage />
+					</div>
 				) : (
 					<div className='divContentMisViajes'>
 						<div className='divTitleMisViajes'>

@@ -47,7 +47,9 @@ function Location() {
 					<SideBar />
 				</div>
 				{loading ? (
-					<LoadingPage />
+					<div className='divLoadingPage'>
+						<LoadingPage />
+					</div>
 				) : (
 					<div className='divContentLocation'>
 						<div

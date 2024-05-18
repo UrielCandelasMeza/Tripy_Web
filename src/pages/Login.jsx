@@ -94,7 +94,7 @@ function LoginPage() {
 						<GeneralButton
 							type='submit'
 							text='Continuar'
-							className='login_btn'
+							className='btnLogin'
 							disabled={loading}
 						/>
 					</form>

@@ -33,7 +33,9 @@ function Main() {
 					<SideBar />
 				</div>
 				{loading ? (
-					<LoadingPage />
+					<div className='divLoadingPage'>
+						<LoadingPage />
+					</div>
 				) : (
 					<div className='divContentMain'>
 						<div className='searchBarMain'>

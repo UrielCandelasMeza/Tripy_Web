@@ -44,7 +44,7 @@ function Addgasto() {
 		<>
 			<div className='generalContainerAddGasto'>
 				<div className='sideBarAddGasto'>
-					<SideBar userName='Janik' />
+					<SideBar />
 				</div>
 				<div className='divContentAddGasto'>
 					<div className='titleAddGastosContent'>
