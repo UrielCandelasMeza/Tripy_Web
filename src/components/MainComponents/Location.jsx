@@ -1,17 +1,16 @@
-import { useEffect, useMemo } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { CiLocationOn } from "react-icons/ci";
+import { useEffect, useMemo, useState } from "react";
 import { useLocations } from "../../context/LocationsContext";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import GeneralButton from "../GeneralComponents/GeneralButton";
 import TravelUsersCards from "../CardsComponents/TravelUsersCards";
 import SideBar from "./SideBar";
-import LoadingPage from "../Loading/LoadingPage";
+import "../../scss/Location.scss";
+import { CiLocationOn } from "react-icons/ci";
 import LocationCommentsCards from "../CardsComponents/LocationCommentsCard";
 import { useTravels } from "../../context/TravelsContext";
 import { useForm } from "react-hook-form";
 import { GiCommercialAirplane } from "react-icons/gi";
-import "../../scss/Location.scss";
 
 function Location() {
 	const navigate = useNavigate();
@@ -22,7 +21,12 @@ function Location() {
 	const element = locationHook?.state;
 
 	const { isAdmin, user } = useAuth();
-	const { getTravelsImg2, travels: arrTrav, loading } = useLocations();
+	const { getTravelsImg2, travels: arrTrav } = useLocations();
+	const [inputValue, setInputValue] = useState();
+
+	const handleChange = (event) => {
+		setInputValue(event.target.value);
+	};
 
 	useEffect(() => {
 		getTravelsImg2(element?.id);
@@ -104,7 +108,6 @@ function Location() {
 								{travelCards?.length > 0 ? (
 									travelCards?.map((card, i) => {
 										if (
-											i <= 3 &&
 											user.id != card?.user?.id &&
 											card?.travel?.isActive == true &&
 											card != null
@@ -125,86 +128,58 @@ function Location() {
 													}
 												/>
 											);
+										} else if (i < 1) {
+											return (
+												<p key={i}>No hay viajes creados para esta locacion</p>
+											);
 										}
 										return null;
 									})
 								) : (
-									<p>No hay viajes creados para esta locación</p>
+									<p>No hay viajes creados para esta locacion</p>
 								)}
 							</div>
-							<div className='divCommentaries'>
-								<h3>Comentarios</h3>
-								<section>
-									<form onSubmit={submit}>
-										<div className='coments'>
-											<div className='coments2'>
-												<img
-													className='imgperfilComents'
-													src={user?.profileImg}
-												></img>
-												<div className='coments3'>
-													<label htmlFor='comentario'>
-														<textarea
-															placeholder='Ingresa comentario...'
-															cols='50'
-															rows='10'
-															{...register("uComent", { required: true })}
-															className='inputComents'
-														></textarea>
-													</label>
-													<div className='btnComentsContainer'>
-														<label htmlFor=''>
-															<input
-																className='buttonCancelComents'
-																type='button'
-																value='Cancelar'
-																onClick={() => setValue("uComent", "")}
-															/>
-														</label>
-														<label htmlFor='boton'>
-															<input
-																className='buttonSubmitComents'
-																type='submit'
-																value='Comentar'
-															/>
-														</label>
-													</div>
-												</div>
-											</div>
-										</div>
-									</form>
-								</section>
-								<section className='divComentsCards'>
-									{comentsComp?.length > 0 ? (
-										comentsComp?.map((card, i) => (
-											<LocationCommentsCards
-												key={i}
-												userName={card?.name}
-												email={card?.email}
-												comentario={card?.comentario}
-												className='divComentsCardsUsers'
-												onClick={() => {
-													if (card?.id == user?.id) {
-														return navigate("/perfil");
-													}
-													navigate("/verperfil", {
-														state: { id_owner: card?.id, id_me: user.id },
-													});
-												}}
-											/>
-										))
-									) : (
-										<div className='divNoComentsCards'>
-											<h3>No hay comentarios</h3>
-											<p className='pNoComentsTripy'>Tripy</p>
-											<p className='pNoComents'>Comenta sobre esta locación</p>
-										</div>
-									)}
-								</section>
-							</div>
 						</div>
+						<section>
+							<form onSubmit={submit}>
+								<label htmlFor='comentario'>
+									<textarea
+										placeholder='Ingresa comentario...'
+										cols='50'
+										rows='10'
+										{...register("uComent", { required: true })}
+									></textarea>
+								</label>
+
+								<label htmlFor='boton'>
+									<input type='submit' value='Subir comentario' />
+								</label>
+							</form>
+						</section>
+						<section className='divComentsCards'>
+							{comentsComp?.length > 0 ? (
+								comentsComp?.map((card, i) => (
+									<ComentsUsersCards
+										key={i}
+										userName={card?.name}
+										comentario={card?.comentario}
+										className='divComentsCardsUsers'
+										onClick={() => {
+											if (card?.id == user?.id) {
+												return navigate("/perfil");
+											}
+											navigate("/verperfil", {
+												state: card.id,
+											});
+										}}
+									/>
+								))
+							) : (
+								<p>no hay comentarios</p>
+							)}
+						</section>
 					</div>
-				)}
+				</div>
 			</div>
 		</>
 	);
