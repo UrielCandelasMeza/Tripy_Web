@@ -91,9 +91,12 @@ function LoginPage() {
 						/>
 						{errors.password && <p>La contraseña es requerida</p>}
 
-						<button type='submit' className='btnLogin' disabled={loading}>
-							Continuar
-						</button>
+						<GeneralButton
+							type='submit'
+							text='Continuar'
+							className='btnLogin'
+							disabled={loading}
+						/>
 					</form>
 					<div className='divGoogle'>
 						<button className='google_btn' onClick={googleAuth}>

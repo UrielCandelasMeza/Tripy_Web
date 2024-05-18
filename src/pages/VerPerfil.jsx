@@ -55,7 +55,9 @@ function VerPerfil() {
 					<SideBar />
 				</div>
 				{loading ? (
-					<LoadingPage />
+					<div className='divLoadingPage'>
+						<LoadingPage />
+					</div>
 				) : (
 					<div className='divContentTodosViajes'>
 						<div className='divUserTodosViajes'>

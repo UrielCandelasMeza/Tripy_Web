@@ -32,6 +32,7 @@ const UserProvider = ({ children }) => {
 	const [travelsAndComents, setTravelsAndComents] = useState([]);
 	const [accountRequests, setAccountRequests] = useState([]);
 	const [loading, setLoading] = useState(false);
+	const [loading2, setLoading2] = useState(false);
 
 	const getUserRequest = async (id) => {
 		try {
@@ -130,14 +131,17 @@ const UserProvider = ({ children }) => {
 	};
 
 	const sendIdentity = async (data) => {
+		setLoading2(true);
 		try {
 			const res = await identitySender(data);
+			setLoading2(false);
 			return res.data;
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
+			setLoading2(false);
 		}
 	};
 
@@ -197,6 +201,7 @@ const UserProvider = ({ children }) => {
 				travelsAndComents,
 				accountRequests,
 				loading,
+				loading2,
 				setMessages,
 				getMessages,
 				getUserRequest,
