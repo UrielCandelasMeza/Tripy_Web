@@ -81,7 +81,7 @@ function LoginPage() {
 							name='email'
 							placeholder='Correo Electrónico'
 						/>
-						{errors.email && <p>El email es requerido</p>}
+						{errors.email && <p className="pErrors">El email es requerido</p>}
 						<GeneralInput
 							dataType='password'
 							hookFormFunc={register}
@@ -89,12 +89,12 @@ function LoginPage() {
 							placeholder='Contraseña'
 							className='inputPassword'
 						/>
-						{errors.password && <p>La contraseña es requerida</p>}
-
+						{errors.password && <p className="pErrors">La contraseña es requerida</p>}
+						
 						<GeneralButton
 							type='submit'
 							text='Continuar'
-							className='btnLogin'
+							className={ errors.password ? "btnLoginError" : "btnLogin"}
 							disabled={loading}
 						/>
 					</form>
