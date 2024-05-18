@@ -30,6 +30,7 @@ const LocationProvider = ({ children }) => {
 	const [loading, setLoading] = useState(false);
 	// const [locationsAndTransports, setLocationsAndTransports] = useState([]);
 	const registerNewLocation = async (location) => {
+		setLoading(true);
 		try {
 			const costint = parseFloat(location.cost);
 			const newLocation = {
@@ -42,11 +43,13 @@ const LocationProvider = ({ children }) => {
 				image2: location.image2,
 			};
 			await registerLocation(newLocation);
+			setLoading(false);
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
+			setLoading(false);
 		}
 	};
 
