@@ -63,7 +63,7 @@ function RegisterPage() {
 						<h1>Crea tu cuenta</h1>
 						<form onSubmit={onSubmit}>
 							<div className='divForm'>
-								<div className='input-group'>
+								<div className="input-group">
 									<div className='half-width2Nom'>
 										<p>Nombres(s)</p>
 									</div>
@@ -98,7 +98,7 @@ function RegisterPage() {
 									</div>
 								</div>
 
-								<div className='input-group'>
+								<div className={errors.name ? "input-group2" : "input-group"}>
 									<div className='half-width2Nom'>
 										<p>Nombre de usuario</p>
 									</div>
@@ -110,7 +110,7 @@ function RegisterPage() {
 											className='inputUsuario'
 										/>
 
-										{errors.name && <p>El nombre de usuario es requerido</p>}
+										{errors.name && <p className="pErrors">El nombre de usuario es requerido</p>}
 									</div>
 
 									<div className='half-width2Nom'>
@@ -124,7 +124,7 @@ function RegisterPage() {
 											className='inputEmail'
 										/>
 
-										{errors.email && <p>El email es requerido</p>}
+										{errors.email && <p className="pErrors">El email es requerido</p>}
 									</div>
 
 									<div className='half-width2Nom'>
@@ -138,7 +138,7 @@ function RegisterPage() {
 											className='inputPassword'
 										/>
 
-										{errors.password && <p>La contraseña es requerida</p>}
+										{errors.password && <p className="pErrors">La contraseña es requerida</p>}
 									</div>
 
 									<div className='half-width2Nom'>
@@ -154,7 +154,7 @@ function RegisterPage() {
 									</div>
 
 									{errors.confirmPassword && (
-										<p>La confirmacion de la contraseña es requerida</p>
+										<p className="pErrors">La confirmacion de la contraseña es requerida</p>
 									)}
 								</div>
 								<div className='btn_container'>
