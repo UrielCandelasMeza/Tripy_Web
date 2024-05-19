@@ -16,7 +16,7 @@ function ChangeEmail() {
 		<div className='containerOTP2'>
 			<p className='title'>Cambiar correo</p>
 
-			<img className='top_img' src='../../public/email.png' alt='' srcSet='' />
+			<img className='top_img' src='../../images/email.png' alt='' srcSet='' />
 			<form onSubmit={onSubmit}>
 				<label>
 					<p className='text_intro2'>Introduce el nuevo correo:</p>

@@ -32,7 +32,8 @@ const UserProvider = ({ children }) => {
 	const [travelsAndComents, setTravelsAndComents] = useState([]);
 	const [accountRequests, setAccountRequests] = useState([]);
 	const [loading, setLoading] = useState(false);
-	const [loading2, setLoading2] = useState(false);
+	// const [message, setMessage] = useState("");
+	const [redirect, setRedirect] = useState(false);
 
 	const getUserRequest = async (id) => {
 		try {
@@ -131,30 +132,34 @@ const UserProvider = ({ children }) => {
 	};
 
 	const sendIdentity = async (data) => {
-		setLoading2(true);
+		setLoading(true);
 		try {
 			const res = await identitySender(data);
-			setLoading2(false);
+			setLoading(false);
+			setRedirect(true);
 			return res.data;
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
-			setLoading2(false);
+			setLoading(false);
 		}
 	};
 
 	const getAllRequests = async () => {
+		setLoading(true);
 		try {
 			const res = await getAccountRequest();
 			setAccountRequests(res.data);
+			setLoading(false);
 			return res.data;
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
+			setLoading(false);
 		}
 	};
 
@@ -201,7 +206,7 @@ const UserProvider = ({ children }) => {
 				travelsAndComents,
 				accountRequests,
 				loading,
-				loading2,
+				redirect,
 				setMessages,
 				getMessages,
 				getUserRequest,

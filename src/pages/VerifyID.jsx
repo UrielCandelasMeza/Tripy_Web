@@ -1,21 +1,25 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { IoCamera } from "react-icons/io5";
+import { useNavigate } from "react-router-dom";
+import Cookies from "js-cookie";
 import { useAuth } from "../context/AuthContext";
 import { useUser } from "../context/UsersContext";
-import { IoCamera } from "react-icons/io5";
 import LoadingPage from "../components/Loading/LoadingPage";
 import "../scss/VerifyID.scss";
 
 function VerifyID() {
 	const { register, handleSubmit, setValue, getValues } = useForm();
+	const navigate = useNavigate();
 	const { provUser } = useAuth();
-	const { sendIdentity, loading2 } = useUser();
-
-	console.log(provUser);
+	const { sendIdentity, loading, redirect } = useUser();
 	const videoRef = useRef(null);
 	const canvasRef = useRef(null);
 	const [photoFile, setPhotoFile] = useState(null);
 	const [visibleSecondInput, setVisibleSecondInput] = useState(false);
+	const [imagePreview1, setImagePreview1] = useState(null);
+	const [imagePreview2, setImagePreview2] = useState(null);
+	const [imagePreview3, setImagePreview3] = useState(null);
 
 	const startCamera = async () => {
 		try {
@@ -53,7 +57,7 @@ function VerifyID() {
 				image1: formData.get("image1"),
 				image2: formData.get("image2"),
 				image3: formData.get("image3"),
-				id: provUser?.id,
+				id: Cookies.get("ID"),
 			};
 			return sendIdentity(dataToSend);
 		}
@@ -65,13 +69,60 @@ function VerifyID() {
 			image1: formData.get("image1"),
 			image2: formData.get("image2"),
 			image3: formData.get("image3"),
-			id: provUser?.id,
+			id: Cookies.get("ID"),
 		};
 		return sendIdentity(dataToSend);
 	});
+	const handleImage1Change = (e) => {
+		const file = e.target.files[0];
+
+		if (file) {
+			const reader = new FileReader();
+			reader.onloadend = () => {
+				setImagePreview1(reader.result);
+			};
+			reader.readAsDataURL(file);
+		}
+	};
+	const handleImage2Change = (e) => {
+		const file = e.target.files[0];
+
+		if (file) {
+			const reader = new FileReader();
+			reader.onloadend = () => {
+				setImagePreview2(reader.result);
+			};
+			reader.readAsDataURL(file);
+		}
+	};
+
+	const handleImage3Change = (e) => {
+		const file = e.target.files[0];
+
+		if (file) {
+			const reader = new FileReader();
+			reader.onloadend = () => {
+				setImagePreview3(reader.result);
+			};
+			reader.readAsDataURL(file);
+		}
+	};
+
+	useEffect(() => {
+		if (redirect) {
+			navigate("/success");
+		}
+	}, [redirect]);
+
+	useEffect(() => {
+		if (provUser) {
+			Cookies.set("ID", provUser?.id);
+		}
+	}, []);
+
 	return (
 		<>
-			{loading2 ? (
+			{loading ? (
 				<div className='divLoadingPage'>
 					<LoadingPage />
 				</div>
@@ -116,7 +167,15 @@ function VerifyID() {
 									type='file'
 									{...register("image1", { required: true })}
 									className='inputFile'
+									onChange={handleImage1Change}
 								/>
+								{imagePreview1 && (
+									<img
+										src={imagePreview1}
+										alt='Imagen preview'
+										className='imageFile'
+									/>
+								)}
 								<span>
 									<IoCamera className='camIcon' />
 								</span>
@@ -129,7 +188,15 @@ function VerifyID() {
 									type='file'
 									{...register("image2", { required: true })}
 									className='inputFile'
+									onChange={handleImage2Change}
 								/>
+								{imagePreview2 && (
+									<img
+										src={imagePreview2}
+										alt='Imagen preview'
+										className='imageFile'
+									/>
+								)}
 								<span>
 									<IoCamera className='camIcon' />
 								</span>
@@ -141,7 +208,15 @@ function VerifyID() {
 										type='file'
 										{...register("image3", { required: true })}
 										className='inputFile'
+										onChange={handleImage3Change}
 									/>
+									{imagePreview3 && (
+										<img
+											src={imagePreview3}
+											alt='Imagen preview'
+											className='imageFile'
+										/>
+									)}
 									<span>
 										<IoCamera className='camIcon' />
 									</span>
