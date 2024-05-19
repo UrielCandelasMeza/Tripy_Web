@@ -1,18 +1,19 @@
 import { useEffect } from "react";
 import { useUser } from "../context/UsersContext";
 import { useNavigate } from "react-router-dom";
-import RequestCard from "../components/CardsComponents/RequestCard.jsx";
+import RequestCard from "../components/CardsComponents/RequestCard";
 import SideBar from "../components/MainComponents/SideBar";
+import LoadingPage from "../components/Loading/LoadingPage";
 import "../scss/GetAccountRequest.scss";
 
 function GetAccountRequests() {
 	const navigate = useNavigate();
-	const { getAllRequests, accountRequests } = useUser();
+	const { getAllRequests, accountRequests, loading } = useUser();
 	useEffect(() => {
 		getAllRequests();
 	}, []);
 	const navigateToRequest = (position) => {
-		console.log(accountRequests[position])
+		console.log(accountRequests[position]);
 		navigate("/seeRequest", { state: accountRequests[position] });
 	};
 	return (
@@ -20,24 +21,35 @@ function GetAccountRequests() {
 			<div className='sideBarGastos'>
 				<SideBar />
 			</div>
-			<div className='requestSectionContainer'>
-				<h1 className='requestTitle'>Solicitudes para obtención de cuenta</h1>
-				<div className='requests-container'>
-					{accountRequests.length > 0 ? (accountRequests?.map((request, i) => (
-						<RequestCard 
-						key={i} 
-						nomb={request.name} 
-						app = {request.lastName} 
-						app2 = {request.secondLastName} 
-						email={request.email} 
-						onClick = {() => navigateToRequest(i)}/>
-					))) : (
-						<div>No hay solicitudes</div>
-					)
-					}
-					
-				</div>
-			</div>
+			<>
+				{loading ? (
+					<div className='divLoadingPage'>
+						<LoadingPage />
+					</div>
+				) : (
+					<div className='requestSectionContainer'>
+						<h1 className='requestTitle'>
+							Solicitudes para obtención de cuenta
+						</h1>
+						<div className='requests-container'>
+							{accountRequests.length > 0 ? (
+								accountRequests?.map((request, i) => (
+									<RequestCard
+										key={i}
+										nomb={request.name}
+										app={request.lastName}
+										app2={request.secondLastName}
+										email={request.email}
+										onClick={() => navigateToRequest(i)}
+									/>
+								))
+							) : (
+								<div>No hay solicitudes</div>
+							)}
+						</div>
+					</div>
+				)}
+			</>
 		</div>
 	);
 }

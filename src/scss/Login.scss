@@ -71,7 +71,7 @@ body {
   margin-top: 100px;
 }
 
-.btnLoginError {
+.btnLoginLoading {
   font-size: 18px;
   font-weight:600;
   width: 360px;
@@ -84,6 +84,8 @@ body {
   margin-bottom: 35px;
   cursor: pointer;
   margin-top: 67px;
+  background-color:  rgb(200, 204, 197);
+  cursor: progress;
 }
 
 .divGoogle{
@@ -136,7 +138,7 @@ body {
     height: auto;
   }
   
-  .btnLogin, .signup_btn, .divGoogle .google_btn, .btnLoginError {
+  .btnLogin, .signup_btn, .divGoogle .google_btn, .btnLoginLoading {
     width: 80%;
   }
 }
