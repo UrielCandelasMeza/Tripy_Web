@@ -70,14 +70,14 @@ function Editarperfil() {
 								<p>Anterior contraseña</p>
 								<input
 									type='password'
-									{...register("oldPassword", { required: true })}
+									{...register("oldPassword")}
 								/>
 							</div>
 							<div className='newpasswordEditarperfil'>
 								<p>Nueva contraseña</p>
 								<input
 									type='password'
-									{...register("password", { required: true })}
+									{...register("password")}
 								/>
 							</div>
 
@@ -85,7 +85,7 @@ function Editarperfil() {
 								<p>Confirmar nueva contraseña</p>
 								<input
 									type='password'
-									{...register("confirmPassword", { required: true })}
+									{...register("confirmPassword")}
 								/>
 							</div>
 						</div>

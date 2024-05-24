@@ -13,6 +13,7 @@ function TravelUsersCards({
 	onClick,
 	myTravel = false,
 	id_travel = null,
+	inactiveTravel = false,
 }) {
 	const { deleteSomeTravel } = useTravels();
 
@@ -50,7 +51,7 @@ function TravelUsersCards({
 							className='btnTravelUserCard'
 							onClick={() => killSomeTravel(id_travel)}
 						>
-							Terminar viaje
+							{inactiveTravel ? "Cancelar Viaje" : "Terminar viaje"}
 						</button>
 					</div>
 				)}

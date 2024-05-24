@@ -12,6 +12,7 @@ function GetAccountRequests() {
 		getAllRequests();
 	}, []);
 	const navigateToRequest = (position) => {
+		console.log(accountRequests[position])
 		navigate("/seeRequest", { state: accountRequests[position] });
 	};
 	return (
@@ -22,27 +23,21 @@ function GetAccountRequests() {
 			<div className='requestSectionContainer'>
 				<h1 className='requestTitle'>Solicitudes para obtención de cuenta</h1>
 				<div className='requests-container'>
-					<RequestCard />
-					<RequestCard />
-					<RequestCard />
-					<RequestCard />
-					<RequestCard />
-					<RequestCard />
+					{accountRequests.length > 0 ? (accountRequests?.map((request, i) => (
+						<RequestCard 
+						key={i} 
+						nomb={request.name} 
+						app = {request.lastName} 
+						app2 = {request.secondLastName} 
+						email={request.email} 
+						onClick = {() => navigateToRequest(i)}/>
+					))) : (
+						<div>No hay solicitudes</div>
+					)
+					}
+					
 				</div>
 			</div>
-			{accountRequests.length > 0 ? (
-				accountRequests?.map((element, i) => (
-					<div key={i} onClick={() => navigateToRequest(i)}>
-						<p>Nombre del Usuario: {element.name}</p>
-						<p>Apellido del usuario: {element.lastName}</p>
-						<p>Segundo apellido del usuario: {element.secondLastName}</p>
-						<p>Email del usuario: {element.email}</p>
-						<br />
-					</div>
-				))
-			) : (
-				<div>No hay solicitudes</div>
-			)}
 		</div>
 	);
 }
