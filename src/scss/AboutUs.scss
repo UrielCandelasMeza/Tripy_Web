@@ -1,0 +1,173 @@
+.generalContainerAboutUs {
+	width: 100%;
+	height: 100%;
+}
+
+.divHeaderAboutUs {
+	margin: 50px auto 50px auto;
+	width: 72%;
+	height: 450px;
+	background-color: rgb(235, 246, 245);
+	border-radius: 30px;
+	text-align: center;
+}
+
+.divHeaderAboutUs h1 {
+	padding-top: 120px;
+	font-size: 70px;
+	margin-bottom: 20px;
+}
+
+.divHeaderAboutUs p {
+	font-size: 23px;
+}
+
+.divContentAboutUs {
+	display: flex;
+	margin: 0 auto 50px auto;
+	width: 72%;
+}
+
+.divImgAboutUs {
+	width: 48%;
+	height: 650px;
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	border-radius: 30px;
+    margin-right: 2%;
+}
+
+.divContentTextAboutUs {
+	width: 48%;
+	margin-left: 2%;
+	background-color: rgb(0, 96, 122);
+	border-radius: 30px;
+}
+
+.divTextAboutUs {
+    margin: 40% 40px auto 40px;
+}
+
+.divTextAboutUs h1 {
+	font-size: 60px;
+	color: white;
+	margin-bottom: 20px;
+}
+
+.divTextAboutUs p {
+	font-size: 23px;
+	color: white;
+}
+
+.divOtherContentAboutUs {
+    margin: 0 auto 50px auto;
+    width: 72%;
+    display: flex;
+	background-color: rgb(235, 246, 245);
+    border-radius: 30px;
+    height: 450px;
+}
+
+.divOtherContentAboutUs hr {
+    height: 70%;
+    margin: auto 0 auto 0;
+    color: rgb(0, 96, 122);
+}
+
+.divOtherContentAboutUsLeft {
+    margin-right: 2%;
+    text-align: center;
+}
+
+.divOtherContentAboutUsLeft h1 {
+    padding-top: 100px;
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.divOtherContentAboutUsLeft p {
+    font-size: 18px;
+}
+
+.divOtherContentAboutUsRight {
+    text-align: center;
+    margin-left: 2%;
+}
+
+.divOtherContentAboutUsRight h1 {
+    padding-top: 100px;
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.divOtherContentAboutUsRight p {
+    font-size: 18px;
+}
+
+.divOtherContentAboutUsFiller {
+    width: 70%;
+    margin: auto;
+}
+
+.divAboutUsRoosterTech {
+	display: flex;
+	margin: 0 auto 100px auto;
+	width: 72%;
+}
+
+.divAboutUsRoosterTechImg {
+	width: 48%;
+	height: 650px;
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	border-radius: 30px;
+    margin-left: 2%;
+}
+
+.divAboutUsRoosterTechContentText {
+	width: 48%;
+	margin-right: 2%;
+	background-color: rgb(0, 96, 122);
+	border-radius: 30px;
+}
+
+.divAboutUsRoosterTechText {
+    margin: 20% 40px auto 40px;
+}
+
+.divAboutUsRoosterTechText h1 {
+	font-size: 60px;
+	color: white;
+	margin-bottom: 20px;
+}
+
+.divAboutUsRoosterTechText p {
+	font-size: 23px;
+	color: white;
+}
+
+.divAboutUsFooter {
+    width: 100%;
+    background-color: rgb(235, 246, 245);
+    height: 320px;
+}
+
+.divAboutUsFooter h1 {
+    padding-top: 60px;
+    font-size: 60px;
+    color: rgb(0, 96, 122);
+    text-align: center;
+}
+
+.divAboutUsFooterBtn {
+    margin: 30px auto 30px auto;
+    width: 150px;
+}
+
+.divAboutUsFooter p {
+    font-size: 23px;
+    color: rgb(0, 96, 122);
+    text-align: center;
+}

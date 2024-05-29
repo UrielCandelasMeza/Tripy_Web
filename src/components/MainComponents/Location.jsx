@@ -97,7 +97,7 @@ function Location() {
 									<h3>Viajes</h3>
 								</div>
 								<div className='divTravelCardsTitleRight'>
-									<a href=''>Ver todos</a>
+									<a onClick={() => navigate('/verTodosLosViajesLoc', { state: element })}>Ver todos</a>
 								</div>
 							</div>
 							<div className='divTravelCardsLocationOG'>

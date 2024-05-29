@@ -1,0 +1,43 @@
+.generalContainerTodosViajesLoc {
+	display: flex;
+	width: 100%;
+	height: 100vh;
+	overflow: hidden;
+}
+
+.divContentTodosViajesLoc,
+.sideBarTodosViajesLoc {
+	box-sizing: border-box;
+	display: inline-block;
+	vertical-align: top;
+	flex-shrink: 0;
+}
+
+.divContentTodosViajesLoc {
+	margin-top: 50px;
+    margin-left: 50px;
+    width: 75%;
+}
+
+.divTitleTodosViajesLoc h2{
+	margin-bottom: 20px;
+}
+
+.divTitleTodosViajesLoc2 {
+	display: flex;
+	align-items: center;
+}
+
+
+.divTitleTodosViajesLoc2 p {
+	margin-left: 10px;
+}
+
+.divTitleTodosViajesLoc2 .iconTodosViajesLoc {
+    font-size: 30px;
+  }
+
+.divLoadingPage {
+	width: 100%;
+	height: 100%;
+}

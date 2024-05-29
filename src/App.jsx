@@ -38,6 +38,8 @@ import RedirectRoute from "./auth/RedirectRoute";
 import AddLocations from "./pages/AddLocations";
 import SuccessPage from "./pages/SuccessPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import VerTodosLosViajesLoc from "./pages/VerTodosLosViajesLoc";
+import AboutUs from "./pages/AboutUs";
 
 function App() {
 	return (
@@ -58,6 +60,7 @@ function App() {
 									<Route path='/verify' element={<VerifyOTP />} />
 									<Route path='/changeEmail' element={<ChangeEmail />} />
 								</Route>
+								<Route path='/aboutUs' element={<AboutUs />} />
 								<Route element={<ProtectedRoute />}>
 									<Route path='/main' element={<Main />} />
 									<Route path='/location' element={<Location />} />
@@ -72,6 +75,7 @@ function App() {
 									<Route path='/gastos' element={<Gastos />} />
 									<Route path='/reseñaUsuario' element={<ReseñaUsuario />} />
 									<Route path='/solicitudes' element={<Solicitudes />} />
+									<Route path='/verTodosLosViajesLoc' element={<VerTodosLosViajesLoc />} />
 									<Route
 										path='/viajescompartidos'
 										element={<Viajescompartidos />}
