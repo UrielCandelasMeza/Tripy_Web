@@ -75,7 +75,10 @@ function Solicitudes() {
 								/>
 							))
 						) : (
-							<p>No hay solicitudes pendientes</p>
+							<div className='emptyTripRequest'>
+								<img src="../../public/emptyTripRequest.svg" alt="" srcset="" />
+								<p>¡No tienes solicitudes para crear cuentas!</p>
+							</div>
 						)}
 					</div>
 				</div>

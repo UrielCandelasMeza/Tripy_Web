@@ -45,6 +45,9 @@ function App() {
 					<UserProvider>
 						<BrowserRouter>
 							<Routes>
+								<Route path='/getAccountRequests' element={<GetAccountRequests />}/>
+								<Route path='/seeRequest' element={<GetRequest />} />
+								<Route path='/solicitudes' element={<Solicitudes />} />
 								<Route path='/' element={<Home />} />
 								<Route path='/register' element={<Register />} />
 								<Route path='/login' element={<Login />} />
