@@ -62,33 +62,30 @@ function Solicitudes() {
 					<div className='divLoadingPage'>
 						<LoadingPage />
 					</div>
-				) : (
-					<div className='divContentRequests'>
-						<div className='divTitleRequests'>
-							<MdOutlineMarkEmailUnread className='titleIconRequests' />
-							<h1>Solicitudes</h1>
-						</div>
-						<div className='divCardsRequests'>
-							{request?.length > 0 ? (
-								request?.map((request, i) => (
-									<RequestCards
-										key={i}
-										location={locations[i].location_name}
-										date={travels[i].travel_date}
-										userName={users[i].name}
-										usersImg={images[i].image}
-										className='requestCardsRequests'
-										Accept={() =>
-											handlerAccept(users[i].id, travels[i].id, request.id)
-										}
-										Decline={() => handlerDecline(request.id)}
-										navigateUser={() => handleNavigateUser(users[i].id)}
-									/>
-								))
-							) : (
-								<p>No hay solicitudes pendientes</p>
-							)}
-						</div>
+					<div className='divCardsRequests'>
+						{request?.length > 0 ? (
+							request?.map((request, i) => (
+								<RequestCards
+									key={i}
+									location={locations[i].location_name}
+									date={travels[i].travel_date}
+									userName={users[i].name}
+									usersImg={images[i].image}
+									className='requestCardsRequests'
+									Accept={() =>
+										handlerAccept(users[i].id, travels[i].id, request.id)
+									}
+									Decline={() => handlerDecline(request.id)}
+									navigateUser={() => handleNavigateUser(users[i].id)}
+								/>
+							))
+						) : (
+							<div className='emptyTripRequest'>
+								<img src="../../public/emptyTripRequest.svg" alt="" srcset="" />
+								<p>¡No tienes solicitudes para crear cuentas!</p>
+							</div>
+						)}
+
 					</div>
 				)}
 			</div>

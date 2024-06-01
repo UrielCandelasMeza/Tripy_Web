@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useUser } from "../context/UsersContext";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { MdOutlineMarkEmailUnread } from "react-icons/md";
 import RequestCard from "../components/CardsComponents/RequestCard";
 import SideBar from "../components/MainComponents/SideBar";
 import LoadingPage from "../components/Loading/LoadingPage";
@@ -16,11 +17,17 @@ function GetAccountRequests() {
 		console.log(accountRequests[position]);
 		navigate("/seeRequest", { state: accountRequests[position] });
 	};
+	const [reload, setReload] = useState(false);
+
+	const reloadComponent = () => {
+		setReload(!reload);
+	};
 	return (
 		<div className='generalContainer'>
 			<div className='sideBarGastos'>
 				<SideBar />
 			</div>
+
 			<>
 				{loading ? (
 					<div className='divLoadingPage'>
@@ -43,9 +50,14 @@ function GetAccountRequests() {
 										onClick={() => navigateToRequest(i)}
 									/>
 								))
-							) : (
-								<div>No hay solicitudes</div>
-							)}
+							) :  (
+							<div>
+								<div className='emptyRequest'>
+									<img src="../../public/emptyRequest.svg" alt="" srcset="" />
+									<p>¡No tienes solicitudes para crear cuentas!</p>
+								</div>
+							</div>
+						)}
 						</div>
 					</div>
 				)}

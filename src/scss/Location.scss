@@ -103,6 +103,91 @@
 }
 
 .divTravelCardsLocationOG {
+  margin-left: 10vh;
+  margin-top: 5vh;
+  width: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  max-height: 55vh;
+}
+
+.divTravelCardsLocation {
+  column-gap: 110px;
+}
+
+.divTravelCardsLocation {
+  box-sizing: border-box;
+  display: inline-block;
+  box-sizing: border-box;
+}
+
+@media (max-width: 800px) {
+  .divTravelCardsLocation {
+    column-count: 1;
+  }
+}
+.inputComents{
+  background-color: #F5F6FA;
+  color: #000;
+  width: 505px;
+  height: 80px;
+  border: none;
+  padding: 10px;
+  border-radius: 15px;
+  resize: vertical;
+}
+.inputComents:focus{
+  outline: none;
+}
+
+.buttonCancelComents{
+  background-color: transparent;
+  border-radius: 30px;
+  padding: 10px;
+  border: none;
+}
+.buttonCancelComents:hover{
+  background-color: #FF5757;
+  color: #FFF;
+
+}
+.buttonSubmitComents{
+  background-color: #DAFFFB;
+  border-radius: 30px;
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+}
+.coments{
+  display: flex;
+  flex-direction: column;
+  border-radius: 15px;
+
+}
+.coments2{
+  display: flex;
+  flex-direction:row;
+  background-color: #FFF;
+}
+.btnComentsContainer{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.buttonCancelComents{
+  margin-right: 10px;
+  
+}
+.buttonCancelComentsTrue{
+  background-color: #FF5757;
+}
+.imgperfilComents{
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  margin-right: 10px;
+  object-fit: cover;
+=======
 	margin-top: 3vh;
 	width: 100%;
 	display: flex;
@@ -265,4 +350,4 @@
 .divLoadingPage {
 	width: 100%;
 	height: 100%;
-}
+

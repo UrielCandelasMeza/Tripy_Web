@@ -10,6 +10,7 @@ import "../scss/Login.scss";
 
 function LoginPage() {
 	const navigate = useNavigate();
+	const [sendedData, setSendedData] = useState(false);
 
 	const [loading, setLoading] = useState(false);
 
