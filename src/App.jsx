@@ -40,6 +40,7 @@ import SuccessPage from "./pages/SuccessPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import VerTodosLosViajesLoc from "./pages/VerTodosLosViajesLoc";
 import AboutUs from "./pages/AboutUs";
+import Support from "./pages/Support";
 
 function App() {
 	return (
@@ -61,6 +62,7 @@ function App() {
 									<Route path='/changeEmail' element={<ChangeEmail />} />
 								</Route>
 								<Route path='/aboutUs' element={<AboutUs />} />
+								<Route path='/support' element={<Support />} />
 								<Route element={<ProtectedRoute />}>
 									<Route path='/main' element={<Main />} />
 									<Route path='/location' element={<Location />} />

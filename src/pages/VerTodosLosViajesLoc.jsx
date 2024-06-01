@@ -10,7 +10,6 @@ import { IoSearchOutline } from "react-icons/io5";
 import "../scss/VerTodosLosViajesLoc.scss";
 
 function VerTodosLosViajesLoc() {
-
 	const locationHook = useLocation();
 	const navigate = useNavigate();
 
@@ -18,13 +17,31 @@ function VerTodosLosViajesLoc() {
 	const { getTravelsImg2, travels: arrTrav, loading } = useLocations();
 	const element = locationHook?.state;
 
-
 	const image = useMemo(() => arrTrav.image?.image, [arrTrav]);
 	const travelCards = useMemo(() => arrTrav?.travelCards, [arrTrav]);
+
+	const [search, setSearch] = useState("");
+	const [searchData, setSearchData] = useState(null);
 
 	useEffect(() => {
 		getTravelsImg2(element?.id);
 	}, []);
+
+	const handleChange = (e) => {
+		setSearch(e.target.value);
+	};
+
+	useEffect(() => {
+		for (let i = 0; i < travelCards?.length; i++) {
+			if (
+				travelCards[i]?.user.name.toLowerCase()?.includes(search.toLowerCase())
+			) {
+				setSearchData(travelCards[i]);
+				return;
+			}
+		}
+		console.log(searchData);
+	}, [search]);
 
 	return (
 		<>
@@ -49,15 +66,29 @@ function VerTodosLosViajesLoc() {
 							<IoSearchOutline className='iconSearchMain' />
 							<input
 								className='searchInputMain'
-								placeholder='Buscar'
+								placeholder='Buscar por nombre de usuario o fecha de viaje (AAAA/MM/DD)'
+								onChange={handleChange}
 							/>
 						</div>
 						<div className='divTravelCardsTodosViajesOG'>
 							<div className='divTravelCardsTodosViajesLoc'>
-							{travelCards?.length > 0 ? (
+								{search ? (
+									<TravelUsersCards
+									sharedExpenses={searchData?.expense?.expense}
+									userName={searchData?.user?.name}
+									personsCuantity={searchData?.travel?.companions}
+									expenses={searchData?.expense?.quantity}
+									travelDate={searchData?.travel?.travel_date}
+									className='travelCardsTodosViajes'
+									onClick={() =>
+										navigate("/verviaje", {
+											state: { element, searchData, image },
+										})
+									}
+								/>
+								) : travelCards?.length > 0 ? (
 									travelCards?.map((card, i) => {
 										if (
-											i <= 3 &&
 											user.id != card?.user?.id &&
 											card?.travel?.isActive == true &&
 											card != null

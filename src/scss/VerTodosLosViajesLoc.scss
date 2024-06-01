@@ -15,11 +15,12 @@
 
 .divContentTodosViajesLoc {
 	margin-top: 50px;
-    margin-left: 50px;
-    width: 75%;
+	margin-left: 50px;
+	width: 75%;
+	height: 100%;
 }
 
-.divTitleTodosViajesLoc h2{
+.divTitleTodosViajesLoc h2 {
 	margin-bottom: 20px;
 }
 
@@ -28,14 +29,26 @@
 	align-items: center;
 }
 
-
 .divTitleTodosViajesLoc2 p {
 	margin-left: 10px;
 }
 
 .divTitleTodosViajesLoc2 .iconTodosViajesLoc {
-    font-size: 30px;
-  }
+	font-size: 30px;
+}
+
+
+.divTravelCardsTodosViajesOG {
+	width: 100%;
+	height: 100%;
+}
+
+.divTravelCardsTodosViajesLoc {
+	display: flex;
+	width: 100%;
+	height: 100%;
+	column-gap: 7%;
+}
 
 .divLoadingPage {
 	width: 100%;

@@ -14,7 +14,7 @@ function Navbar() {
 				</p>
 			</div>
 			<div className='support'>
-				<p>
+				<p onClick={() => navigate("/support")} style = {{cursor: 'pointer'}}>
 					Soporte
 					<img src='../../images/arrow-down.svg' alt='' srcSet='' />
 				</p>
