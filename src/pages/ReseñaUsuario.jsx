@@ -2,14 +2,12 @@ import { useState } from "react";
 import SideBar from "../components/MainComponents/SideBar";
 import "../scss/ReseñaUsuario.scss";
 import { MdOutlineRateReview } from "react-icons/md";
-import { useAuth } from "../context/AuthContext";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useUser } from "../context/UsersContext";
 
 function ReseñaUsuario() {
 	const navigate = useNavigate();
 
-	const { user } = useAuth();
 	const { registerNewCommentary } = useUser();
 	const location = useLocation();
 	const id = location.state;
@@ -23,11 +21,12 @@ function ReseñaUsuario() {
 	const handleSubmit = async (e) => {
 		e.preventDefault();
 		try {
+			console.log(comentary);
 			const data = {
 				commentary_text: comentary,
 				rate: parseInt(rating),
-				id_userComent: user.id,
-				id_userComented: id,
+				id_userComent: id.id_me,
+				id_userComented: id.id_owner,
 			};
 			await registerNewCommentary(data);
 			navigate(-1);

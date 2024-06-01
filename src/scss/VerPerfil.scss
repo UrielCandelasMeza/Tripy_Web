@@ -104,3 +104,23 @@
   .buttonReviews {
     cursor: pointer;
   }
+
+  .divNoReviews {
+    text-align: center;
+  }
+
+  .divNoReviews p {
+    color: gray;
+    font-size: 20px;
+    margin-top: 20px;
+  }
+
+  .iconNoReviews {
+    margin-top: 20px;
+    font-size: 100px;
+  }
+
+  .divLoadingPage {
+    width: 100%;
+    height: 100%;
+  }

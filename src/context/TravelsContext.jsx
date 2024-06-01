@@ -33,8 +33,7 @@ const TravelProvider = ({ children }) => {
 	const [travelsInactive, setTravelsInactive] = useState([]);
 	const [travelsActive, setTravelsActive] = useState([]);
 	const [requests, setRequests] = useState([]);
-
-	// const socket = io("http://localhost:3000");
+	const [loading, setLoading] = useState(false);
 
 	const getSomeTravel = async (id) => {
 		try {
@@ -63,15 +62,18 @@ const TravelProvider = ({ children }) => {
 	};
 
 	const getTravelsActive = async (id) => {
+		setLoading(true);
 		try {
 			const res = await getTravelsA(id);
 			setTravelsActive(res.data);
+			setLoading(false);
 			return res.data;
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
+			setLoading(false);
 		}
 	};
 
@@ -123,15 +125,18 @@ const TravelProvider = ({ children }) => {
 	};
 
 	const getUserRequest = async (id) => {
+		setLoading(true);
 		try {
 			const res = await getRequest(id);
 			setRequests(res.data);
+			setLoading(false);
 			return res.data;
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
+			setLoading(false);
 		}
 	};
 	const deleteSomeTravel = async (id) => {
@@ -188,20 +193,10 @@ const TravelProvider = ({ children }) => {
 		}
 	}, [errors]);
 
-	/* useEffect(() => {
-    socket.on('send_request', (data) => {
-      setDatosDesdeBD(data)
-    })
-    return () => {
-      socket.disconnect()
-    }
-  }, [socket]) */
-
 	return (
 		<TravelContext.Provider
 			value={{
 				registerNewTravelFunc,
-				// editSomeTravel,
 				getSomeTravel,
 				deleteSomeTravel,
 				getTravelsInactive,
@@ -213,13 +208,14 @@ const TravelProvider = ({ children }) => {
 				setRequests,
 				registerExpense,
 				getExpensesFunc,
+				registerComent,
 				requests,
 				travelsActive,
 				travelsInactive,
 				expenses,
 				errors,
 				travel,
-				registerComent,
+				loading,
 			}}
 		>
 			{children}

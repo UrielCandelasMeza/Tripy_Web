@@ -27,7 +27,7 @@
 }
 
 .divTitleMisViajes .iconMisViajes {
-  font-size: 90px;
+  font-size: 40px;
 }
 
 .divTravelCardsMisViajesOG {
@@ -64,4 +64,9 @@
   .divTravelCardsMisViajes {
     column-count: 1;
   }
+}
+
+.divLoadingPage {
+  width: 100%;
+  height: 100%;
 }

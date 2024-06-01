@@ -36,7 +36,8 @@
   }
 
   .divTitleRequests .titleIconRequests {
-    font-size: 90px;
+    font-size: 40px;
+    margin-right: 15px;
   }
 
   .requestCardsRequests {
@@ -68,4 +69,8 @@
   height: 55px;
   font-size: 20px;
   margin-top: 1rem;
+}
+.divLoadingPage {
+  width: 100%;
+  height: 100%;
 }

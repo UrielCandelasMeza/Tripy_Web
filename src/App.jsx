@@ -36,6 +36,8 @@ import AdminRoute from "./auth/AdminRoutes";
 import GetRequest from "./pages/GetRequest";
 import RedirectRoute from "./auth/RedirectRoute";
 import AddLocations from "./pages/AddLocations";
+import SuccessPage from "./pages/SuccessPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
 function App() {
 	return (
@@ -45,21 +47,18 @@ function App() {
 					<UserProvider>
 						<BrowserRouter>
 							<Routes>
-								<Route path='/getAccountRequests' element={<GetAccountRequests />}/>
-								<Route path='/seeRequest' element={<GetRequest />} />
-								<Route path='/solicitudes' element={<Solicitudes />} />
+								<Route path='*' element={<NotFoundPage />} />
 								<Route path='/' element={<Home />} />
 								<Route path='/register' element={<Register />} />
 								<Route path='/login' element={<Login />} />
 								<Route path='/verifyID' element={<VerifyID />} />
+								<Route path='/success' element={<SuccessPage />} />
 								<Route path='/redirectRoute' element={<RedirectRoute />} />
 								<Route element={<OTPRoute />}>
 									<Route path='/verify' element={<VerifyOTP />} />
 									<Route path='/changeEmail' element={<ChangeEmail />} />
 								</Route>
-
 								<Route element={<ProtectedRoute />}>
-									<Route path='/addlocations' element={<AddLocations />} />
 									<Route path='/main' element={<Main />} />
 									<Route path='/location' element={<Location />} />
 									<Route path='/location/edit/:id' element={<EditLocation />} />
@@ -95,6 +94,7 @@ function App() {
 										element={<VerTodosMisViajes />}
 									/>
 									<Route element={<AdminRoute />}>
+										<Route path='/addlocations' element={<AddLocations />} />
 										<Route
 											path='/getAccountRequests'
 											element={<GetAccountRequests />}

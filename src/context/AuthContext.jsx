@@ -31,8 +31,11 @@ export const AuthProvider = ({ children }) => {
 	const [isAdmin, setIsAdmin] = useState(false);
 	const [isOnProcessing, setIsOnProcessing] = useState(false);
 	const [provUser, setProvUser] = useState(null);
+	const [loading2, setLoading2] = useState(false);
+	const [allowRedirect, setAllowRedirect] = useState(false);
 
 	const signup = async (user) => {
+		setLoading2(true);
 		const confirmPassword = user.confirmPassword;
 		const password = user.password;
 		if (password != confirmPassword) {
@@ -50,11 +53,13 @@ export const AuthProvider = ({ children }) => {
 			const res = await registerUser(data);
 			setIsOnProcessing(true);
 			setProvUser(res.data);
+			setLoading2(false);
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
+			setLoading2(false);
 		}
 	};
 	const signin = async (user) => {
@@ -111,20 +116,25 @@ export const AuthProvider = ({ children }) => {
 	};
 
 	const verifyOTPFunc = async (otp) => {
+		setLoading2(true);
 		try {
 			const res = await verifyOTP(otp);
 			if (res.status == 200) {
 				// setIsAuthenticated(true);
 				setIsOnProcessing(true);
+				setAllowRedirect(true);
 				// setProvUser(null);
 				// setUser(res.data);
 			}
+			setLoading2(false);
 			return res.status;
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
+			setLoading2(false);
+			setAllowRedirect(false);
 		}
 	};
 
@@ -145,7 +155,8 @@ export const AuthProvider = ({ children }) => {
 
 	const changeEmailFunc = async (data, id) => {
 		try {
-			await changeEmail(data, id);
+			const res = await changeEmail(data, id);
+			setProvUser(res.data);
 			setIsOnProcessing(true);
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
@@ -218,7 +229,7 @@ export const AuthProvider = ({ children }) => {
 			const token = Cookies.get("verify");
 			if (!token) {
 				setIsOnProcessing(false);
-				provUser(null);
+				setProvUser(null);
 				setLoading(false);
 				setIsAdmin(false);
 				return;
@@ -255,6 +266,8 @@ export const AuthProvider = ({ children }) => {
 				isAdmin,
 				isOnProcessing,
 				provUser,
+				loading2,
+				allowRedirect,
 				changeEmailFunc,
 				resendOTPFunc,
 				verifyOTPFunc,
@@ -265,6 +278,7 @@ export const AuthProvider = ({ children }) => {
 				editAcount,
 				logoutFunc,
 				googleAuthFunc,
+				setLoading2,
 			}}
 		>
 			{children}
