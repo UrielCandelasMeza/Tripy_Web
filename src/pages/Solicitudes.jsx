@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { MdOutlineMarkEmailUnread } from "react-icons/md";
 import { useAuth } from "../context/AuthContext";
 import { useTravels } from "../context/TravelsContext";
 import RequestCards from "../components/CardsComponents/RequestCards";
@@ -62,6 +61,7 @@ function Solicitudes() {
 					<div className='divLoadingPage'>
 						<LoadingPage />
 					</div>
+				) : (
 					<div className='divCardsRequests'>
 						{request?.length > 0 ? (
 							request?.map((request, i) => (
@@ -81,11 +81,10 @@ function Solicitudes() {
 							))
 						) : (
 							<div className='emptyTripRequest'>
-								<img src="../../public/emptyTripRequest.svg" alt="" srcset="" />
-								<p>¡No tienes solicitudes para crear cuentas!</p>
+								<img src='../../images/emptyTripRequest.svg' alt='' srcSet='' />
+								<p>¡No tienes solicitudes para aceptar!</p>
 							</div>
 						)}
-
 					</div>
 				)}
 			</div>
