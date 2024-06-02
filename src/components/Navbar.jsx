@@ -17,13 +17,17 @@ function Navbar() {
 				</p>
 			</div>
 			<div className='politicas'>
+				<Link to={"/terms"} style={{ textDecoration: "none", color: "white" }}>
 				<p>
 					Politicas
 					<img src='../../public/arrow-down.svg' alt='' srcSet='' />
 				</p>
+				</Link>
 			</div>
 			<div className='logo'>
+				<Link to={"/"} style={{ textDecoration: "none", color: "white" }}>
 				<p>TRIPY</p>
+				</Link>
 			</div>
 			<div className='register'>
 				<Link to={"/register"} style={{ textDecoration: "none" }}>
