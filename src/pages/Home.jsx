@@ -4,6 +4,18 @@ import { useEffect } from "react";
 import "../scss/Landpage.scss";
 import HeaderLanding from "../components/LandingHeader";
 import Navbar from "../components/Navbar";
+import img1 from "../assets/img1.png";
+import girlImage from "../assets/girl.png";
+import destino_1 from "../assets/destino_1.svg";
+import destino_2 from "../assets/destino_2.svg";
+import destino_3 from "../assets/destino_3.svg";
+import destino_4 from "../assets/destino_4.svg";
+import destino_5 from "../assets/destino_5.svg";
+import locationIcon from "../assets/location_icon.svg";
+import phoneIcon from "../assets/phone_icon.svg";
+import emailIcon from "../assets/email_icon.svg";
+import arrowRight from "../assets/arrow-right.svg";
+
 function Home() {
 	const { isAuthenticated } = useAuth();
 	const navigate = useNavigate();
@@ -19,7 +31,7 @@ function Home() {
 				<Navbar />
 				<div className='hero-container'>
 					<HeaderLanding />
-					<img className='img1' src='../../images/img1.png' alt='' />
+					<img className='img1' src={img1} alt='' />
 				</div>
 				<div className='b-container'>
 					<p>Conoce nuestros beneficios</p>
@@ -47,20 +59,16 @@ function Home() {
 						</div>
 					</div>
 					<div className='second-section'>
-						<img
-							className='img2'
-							src='../../images/girl.png'
-							alt=''
-							srcSet=''
-						/>
+						<img className='img2' src={girlImage} alt='' />
 						<div className='p-container2'>
 							<p>
-								<h3>¿Por qué elegir Tripy?</h3>Tripy es más que una aplicación;
-								es una iniciativa 100% mexicana comprometida con el cuidado del
-								patrimonio natural y cultural de nuestro país. Conscientes de
-								los impactos negativos del turismo, especialmente en nuestras
-								zonas hoteleras y arqueológicas, en Tripy nos esforzamos por
-								ofrecer una alternativa ecológica y responsable.
+								<h3>¿Por qué elegir Tripy?</h3>
+								Tripy es más que una aplicación; es una iniciativa 100% mexicana
+								comprometida con el cuidado del patrimonio natural y cultural de
+								nuestro país. Conscientes de los impactos negativos del turismo,
+								especialmente en nuestras zonas hoteleras y arqueológicas, en
+								Tripy nos esforzamos por ofrecer una alternativa ecológica y
+								responsable.
 							</p>
 						</div>
 					</div>
@@ -98,12 +106,12 @@ function Home() {
 				<div className='third-section'>
 					<p className='top'>Elige tu próximo destino</p>
 					<div className='photos'>
-						<img src='../../images/destino_5.svg' alt='' srcSet='' />
-						<img src='../../images/destino_4.svg' alt='' srcSet='' />
-						<img src='../../images/destino_3.svg' alt='' srcSet='' />
-						<img src='../../images/destino_2.svg' alt='' srcSet='' />
-						<img src='../../images/destino_1.svg' alt='' srcSet='' />
-						<img src='' alt='' srcSet='' />
+						<img src={destino_5} alt='' />
+						<img src={destino_4} alt='' />
+						<img src={destino_3} alt='' />
+						<img src={destino_2} alt='' />
+						<img src={destino_1} alt='' />
+						<img src='' alt='' />
 					</div>
 					<div className='text-3'>
 						<p>¡Viaja con propósito!</p>
@@ -116,31 +124,30 @@ function Home() {
 				<div className='footer'>
 					<div className='general_info'>
 						<p>
-							<img src='../../images/location_icon.svg' alt='' srcSet='' />
+							<img src={locationIcon} alt='' />
 							Mar Mediterráneo 227, CDMX, México
 						</p>
 						<p>
-							<img src='../../images/phone_icon.svg' alt='' srcSet=''></img>+52
-							7353451772
+							<img src={phoneIcon} alt=''></img>+52 7353451772
 						</p>
 						<p>
-							<img src='../../images/email_icon.svg'></img>
+							<img src={emailIcon}></img>
 							roostertech_inc@hotmail.com
 						</p>
 					</div>
 					<div className='nav_footer'>
 						<h3>Navegar</h3>
 						<p>
-							<a href='http://'></a>About Us{" "}
-							<img src='../../images/arrow-right.svg' />
+							<a href='http://'></a>About Us
+							<img src={arrowRight} alt='' />
 						</p>
 						<p>
 							<a href='http://'></a>Soporte
-							<img src='../../images/arrow-right.svg' />
+							<img src={arrowRight} alt='' />
 						</p>
 						<p>
 							<a href='http://'></a>Términos y condiciones
-							<img src='../../images/arrow-right.svg' />
+							<img src={arrowRight} alt='' />
 						</p>
 					</div>
 					<div className='about_footer'>
