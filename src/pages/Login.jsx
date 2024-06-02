@@ -8,9 +8,11 @@ import GeneralButton from "../components/GeneralComponents/GeneralButton";
 import GeneralInput from "../components/GeneralComponents/GeneralInput";
 import "../scss/Login.scss";
 
+import Logo from "../assets/logo_tripy.svg";
+import LogoGoogle from "../assets/Logo_Google.svg";
+
 function LoginPage() {
 	const navigate = useNavigate();
-	const [sendedData, setSendedData] = useState(false);
 
 	const [loading, setLoading] = useState(false);
 
@@ -63,7 +65,7 @@ function LoginPage() {
 			<div className='divMensaje'>
 				<h1 style={{ color: "white" }}>¡Bienvenido a Tripy!</h1>
 				<Link to={"/"} style={{ textDecoration: "none" }}>
-					<img src='../../images/logo_tripy.svg' />
+					<img src={Logo} />
 				</Link>
 			</div>
 			<div className='divLogin'>
@@ -103,7 +105,7 @@ function LoginPage() {
 					</form>
 					<div className='divGoogle'>
 						<button className='google_btn' onClick={googleAuth}>
-							<img src='../../images/Logo_Google.svg' />
+							<img src={LogoGoogle} alt='Google Logo' />
 							Iniciar sesión con Google
 						</button>
 					</div>

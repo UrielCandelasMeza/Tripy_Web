@@ -6,6 +6,9 @@ import Cookies from "js-cookie";
 import { useAuth } from "../context/AuthContext";
 import { useUser } from "../context/UsersContext";
 import LoadingPage from "../components/Loading/LoadingPage";
+
+import Vector from "../assets/Vector.png";
+import verifyID from "../assets/verifyID.svg";
 import "../scss/VerifyID.scss";
 
 function VerifyID() {
@@ -132,12 +135,7 @@ function VerifyID() {
 					<p className='text_details'>
 						Para verificar tu identidad es necesario que:
 					</p>
-					<img
-						className='verifyID_img'
-						src='../../images/verifyID.svg'
-						alt=''
-						srcSet=''
-					/>
+					<img className='verifyID_img' src={verifyID} alt='' srcSet='' />
 					<p className='text_details2'>Suba una foto que pruebe su identidad</p>
 					<div className='btn_container2'>
 						<button onClick={startCamera}>Iniciar Camara</button>
@@ -227,12 +225,7 @@ function VerifyID() {
 							</label>
 						</form>
 					</div>
-					<img
-						className='bottom_img2'
-						src='../../images/Vector.png'
-						alt=''
-						srcSet=''
-					/>
+					<img className='bottom_img2' src={Vector} alt='' srcSet='' />
 				</div>
 			)}
 		</>
