@@ -1,4 +1,3 @@
-// TODO: Agregar Loading
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
@@ -7,6 +6,10 @@ import GeneralInput from "../components/GeneralComponents/GeneralInput";
 import GeneralButton from "../components/GeneralComponents/GeneralButton";
 import LoadingPage from "../components/Loading/LoadingPage";
 import "../scss/VerifyOTP.scss";
+
+import OTPImage from "../assets/OTP_img.svg";
+import VectorImage from "../assets/Vector.png";
+
 function VerifyOTP() {
 	const navigate = useNavigate();
 	const {
@@ -27,16 +30,19 @@ function VerifyOTP() {
 			setLoading2(false);
 		} catch (error) {}
 	});
+
 	useEffect(() => {
 		if (isAuthenticated) {
 			navigate("/main");
 		}
 	}, [isAuthenticated]);
+
 	useEffect(() => {
 		if (allowRedirect) {
 			navigate("/verifyID");
 		}
 	}, [allowRedirect]);
+
 	return (
 		<div className='containerOTP'>
 			{loading2 ? (
@@ -46,7 +52,7 @@ function VerifyOTP() {
 			) : (
 				<>
 					<p className='title'>Verificar</p>
-					<img src='../../images/OTP_img.svg' alt='' srcSet='' />
+					<img src={OTPImage} alt='' />
 					<form onSubmit={onSubmit}>
 						<label>
 							<p className='text_intro'>
@@ -84,12 +90,7 @@ function VerifyOTP() {
 							<GeneralButton text={"Verificar"} type={"submit"} />
 						</label>
 					</form>
-					<img
-						className='bottom_img'
-						src='../..images/Vector.png'
-						alt=''
-						srcSet=''
-					/>
+					<img className='bottom_img' src={VectorImage} alt='' />
 				</>
 			)}
 		</div>

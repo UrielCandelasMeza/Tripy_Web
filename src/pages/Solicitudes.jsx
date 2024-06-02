@@ -8,6 +8,8 @@ import LoadingPage from "../components/Loading/LoadingPage";
 import MensajeModal from "../components/Mensaje";
 import "../scss/Solicitudes.scss";
 
+import EmptyTripRequestImage from "../assets/emptyTripRequest.svg";
+
 function Solicitudes() {
 	const navigate = useNavigate();
 	const { user } = useAuth();
@@ -107,7 +109,7 @@ function Solicitudes() {
 								))
 							) : (
 								<div className='emptyTripRequest'>
-									<img src='../../images/emptyTripRequest.svg' alt='' />
+									<img src={EmptyTripRequestImage} alt='' />
 									<p>¡No tienes solicitudes para aceptar!</p>
 								</div>
 							)}

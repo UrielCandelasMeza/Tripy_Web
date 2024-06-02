@@ -9,6 +9,8 @@ import GeneralButton from "../components/GeneralComponents/GeneralButton";
 
 import LoadingPage from "../components/Loading/LoadingPage";
 
+import Logo from "../assets/logo_tripy.svg";
+import GoogleLogo from "../assets/Logo_Google.svg";
 import "../scss/Register.scss";
 
 function RegisterPage() {
@@ -55,7 +57,7 @@ function RegisterPage() {
 				<div className='divMensaje'>
 					<h1 style={{ color: "white" }}>¡Bienvenido a Tripy!</h1>
 					<Link to={"/"} style={{ textDecoration: "none" }}>
-						<img src='../../images/logo_tripy.svg' />
+						<img src={Logo} />
 					</Link>
 				</div>
 				<>
@@ -189,7 +191,7 @@ function RegisterPage() {
 								</form>
 								<div className='divGoogle2'>
 									<button className='google_btn2' onClick={googleAuth}>
-										<img src='../../images/Logo_Google.svg' />
+										<img src={GoogleLogo} />
 										Iniciar sesión con Google
 									</button>
 								</div>
