@@ -13,7 +13,11 @@ function RedirectRoute() {
 	useEffect(() => {
 		const setCookie = () => {
 			try {
-				Cookies.set("token", tokenParam, { sameSite: "None", secure: true });
+				Cookies.set("token", tokenParam, {
+					secure: true,
+					sameSite: "Strict",
+					path: "/",
+				});
 			} catch (error) {
 				console.error("Error al setear la cookie:", error);
 			}
