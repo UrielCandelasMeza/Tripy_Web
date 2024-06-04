@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import Home from "./pages/Home";
+import TermsConditions from "./pages/TermsConditions";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Main from "./pages/Main";
@@ -49,6 +50,7 @@ function App() {
 							<Routes>
 								<Route path='*' element={<NotFoundPage />} />
 								<Route path='/' element={<Home />} />
+								<Route path='/terms' element={<TermsConditions />} />
 								<Route path='/register' element={<Register />} />
 								<Route path='/login' element={<Login />} />
 								<Route path='/verifyID' element={<VerifyID />} />
