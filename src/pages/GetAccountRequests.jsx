@@ -1,27 +1,26 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useUser } from "../context/UsersContext";
-import { Link, useNavigate } from "react-router-dom";
-import { MdOutlineMarkEmailUnread } from "react-icons/md";
+import { useNavigate } from "react-router-dom";
 import RequestCard from "../components/CardsComponents/RequestCard";
 import SideBar from "../components/MainComponents/SideBar";
 import LoadingPage from "../components/Loading/LoadingPage";
 import "../scss/GetAccountRequest.scss";
 
+import EmptyRequestImage from "../assets/emptyRequest.svg";
+
 function GetAccountRequests() {
 	const navigate = useNavigate();
 	const { getAllRequests, accountRequests, loading } = useUser();
+
 	useEffect(() => {
 		getAllRequests();
 	}, []);
+
 	const navigateToRequest = (position) => {
 		console.log(accountRequests[position]);
 		navigate("/seeRequest", { state: accountRequests[position] });
 	};
-	const [reload, setReload] = useState(false);
 
-	const reloadComponent = () => {
-		setReload(!reload);
-	};
 	return (
 		<div className='generalContainer'>
 			<div className='sideBarGastos'>
@@ -50,14 +49,14 @@ function GetAccountRequests() {
 										onClick={() => navigateToRequest(i)}
 									/>
 								))
-							) :  (
-							<div>
-								<div className='emptyRequest'>
-									<img src="../../public/emptyRequest.svg" alt="" srcset="" />
-									<p>¡No tienes solicitudes para crear cuentas!</p>
+							) : (
+								<div>
+									<div className='emptyRequest'>
+										<img src={EmptyRequestImage} alt='' />
+										<p>¡No tienes solicitudes para crear cuentas!</p>
+									</div>
 								</div>
-							</div>
-						)}
+							)}
 						</div>
 					</div>
 				)}

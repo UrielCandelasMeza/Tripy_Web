@@ -13,7 +13,7 @@ export const editUserAcount = (data) =>
 		},
 	});
 
-export const verifyToken = (data) => axios.get("/auth/verify", data);
+export const verifyToken = (data) => axios.post("/auth/verify", data);
 
 export const googleAuth = () => axios.get("/oauth");
 

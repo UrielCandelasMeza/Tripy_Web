@@ -1,26 +1,27 @@
 import { Link } from "react-router-dom";
 import "../scss/Navbar.scss";
 
+import arrowDown from "../assets/arrow-down.svg";
+
 function Navbar() {
 	return (
 		<div className='navbar-container'>
 			<div className='about_us'>
 				<p>
-					Acerca de Nosostros{" "}
-					<img src='../../images/arrow-down.svg' alt='' srcSet='' />
+					Acerca de Nosostros <img src={arrowDown} alt='' />
 				</p>
 			</div>
 			<div className='support'>
 				<p>
 					Soporte
-					<img src='../../images/arrow-down.svg' alt='' srcSet='' />
+					<img src={arrowDown} alt='' />
 				</p>
 			</div>
 			<div className='politicas'>
 				<Link to={"/terms"} style={{ textDecoration: "none", color: "white" }}>
 				<p>
 					Politicas
-					<img src='../../images/arrow-down.svg' alt='' srcSet='' />
+					<img src={arrowDown} alt='' />
 				</p>
 				</Link>
 			</div>

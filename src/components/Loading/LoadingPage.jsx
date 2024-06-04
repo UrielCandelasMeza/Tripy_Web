@@ -1,12 +1,12 @@
-import "../../scss/Loadingpage.scss";
 import MoonLoader from "react-spinners/MoonLoader";
-
+import Logo1 from "../../assets/Logo1.svg";
+import "../../scss/Loadingpage.scss";
 function LoadingPage() {
 	return (
 		<div className='loadingpage'>
 			<div className='rectangle'>
 				<div className='Tripy'>
-					<img src='../../images/Logo1.svg' />
+					<img src={Logo1} />
 					<p>
 						Preparando tu experiencia única.
 						<br />

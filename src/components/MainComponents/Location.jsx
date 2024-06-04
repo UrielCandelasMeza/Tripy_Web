@@ -17,8 +17,8 @@ function Location() {
 	const navigate = useNavigate();
 	const locationHook = useLocation();
 	const { registerComent } = useTravels();
-  
-	const [inputValue, setInputValue] = useState();
+
+	const { register, handleSubmit, setValue } = useForm();
 
 	const element = locationHook?.state;
 
@@ -28,12 +28,7 @@ function Location() {
 	useEffect(() => {
 		getTravelsImg2(element?.id);
 	}, []);
-	const handleChange = (event) => {
-		setInputValue(event.target.value);
-	}
-	const inputClassName =()=>{
-		inputValue.length > 0 ? 'buttonCancelComentsTrue' : 'buttonCancelComents'
-	}
+
 	const image = useMemo(() => arrTrav.image?.image, [arrTrav]);
 	const travelCards = useMemo(() => arrTrav?.travelCards, [arrTrav]);
 	const comentsComp = useMemo(() => arrTrav?.comentarios, [arrTrav]);

@@ -1,12 +1,14 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { MdOutlineMarkEmailUnread } from "react-icons/md";
 import { useAuth } from "../context/AuthContext";
 import { useTravels } from "../context/TravelsContext";
 import RequestCards from "../components/CardsComponents/RequestCards";
 import SideBar from "../components/MainComponents/SideBar";
 import LoadingPage from "../components/Loading/LoadingPage";
+import MensajeModal from "../components/Mensaje";
 import "../scss/Solicitudes.scss";
+
+import EmptyTripRequestImage from "../assets/emptyTripRequest.svg";
 
 function Solicitudes() {
 	const navigate = useNavigate();
@@ -17,6 +19,9 @@ function Solicitudes() {
 		addTravelSecondUser,
 		deleteRequest,
 		loading,
+		message,
+		setMessage,
+		errors,
 	} = useTravels();
 
 	useEffect(() => {
@@ -36,22 +41,25 @@ function Solicitudes() {
 			id_user2,
 			id_request,
 			id_travel,
+			id_user: user.id,
 		};
 		addTravelSecondUser(data);
-		navigate("/main");
 	};
 
 	const handlerDecline = (id) => {
 		const data = {
 			id_request: id,
+			id_user: user.id,
 		};
 		deleteRequest(data);
-		navigate("/main");
 	};
 	const handleNavigateUser = (id) => {
 		navigate("/verperfil", { state: id });
 	};
 
+	const handleCloseModal = () => {
+		setMessage("");
+	};
 	return (
 		<>
 			<div className='generalContainerRequests'>
@@ -63,30 +71,50 @@ function Solicitudes() {
 						<LoadingPage />
 					</div>
 				) : (
-					<div className='divCardsRequests'>
-						{request?.length > 0 ? (
-							request?.map((req, i) => (
-								<RequestCards
-									key={i}
-									location={locations?.[i]?.location_name}
-									date={travels?.[i]?.travel_date}
-									userName={users?.[i]?.name}
-									usersImg={images?.[i]?.image}
-									className='requestCardsRequests'
-									Accept={() =>
-										handlerAccept(users?.[i]?.id, travels?.[i]?.id, req.id)
-									}
-									Decline={() => handlerDecline(req.id)}
-									navigateUser={() => handleNavigateUser(users?.[i]?.id)}
-								/>
-							))
-						) : (
-							<div className='emptyTripRequest'>
-								<img src="../../public/emptyTripRequest.svg" alt="" />
-								<p>¡No tienes solicitudes para crear cuentas!</p>
-							</div>
+					<>
+						{message != "" && (
+							<MensajeModal
+								title={"¡Exito!"}
+								message={message}
+								onClose={handleCloseModal}
+							/>
 						)}
-					</div>
+						{errors &&
+							errors.map((error, i) => (
+								<MensajeModal
+									key={i}
+									title={"Ocurrio un error..."}
+									message={error}
+									onClose={handleCloseModal}
+								/>
+							))}
+						<div className='divCardsRequests'>
+							{request?.length > 0 ? (
+								request?.map((request, i) => (
+									<RequestCards
+										key={i}
+										location={locations[i].location_name}
+										date={travels[i].travel_date}
+										userName={users[i].name}
+										usersImg={images[i].image}
+										className='requestCardsRequests'
+										Accept={() => {
+											handlerAccept(users[i].id, travels[i].id, request.id);
+										}}
+										Decline={() => handlerDecline(request.id)}
+										navigateUser={() => {
+											handleNavigateUser(users[i].id);
+										}}
+									/>
+								))
+							) : (
+								<div className='emptyTripRequest'>
+									<img src={EmptyTripRequestImage} alt='' />
+									<p>¡No tienes solicitudes para aceptar!</p>
+								</div>
+							)}
+						</div>
+					</>
 				)}
 			</div>
 		</>
