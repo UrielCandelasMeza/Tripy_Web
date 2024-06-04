@@ -32,6 +32,9 @@ function ChatContainer({ currentChat, socket }) {
 	}, [currentChat]);
 	const handleSendMsg = async (event) => {
 		event.preventDefault();
+		if (message.trim().length <= 0) {
+			return;
+		}
 		if (user) {
 			const data = {
 				id_user1: user.id,
