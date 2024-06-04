@@ -4,34 +4,33 @@ import "../scss/Navbar.scss";
 import arrowDown from "../assets/arrow-down.svg";
 
 function Navbar() {
-
 	const navigate = useNavigate();
 
 	return (
 		<div className='navbar-container'>
 			<div className='about_us'>
-				<p onClick={() => navigate("/aboutUs")} style = {{cursor: 'pointer'}}>
+				<p onClick={() => navigate("/aboutUs")} style={{ cursor: "pointer" }}>
 					Acerca de Nosostros
-					<img src='../../images/arrow-down.svg' alt='' srcSet='' />
+					<img src={arrowDown} alt='' />
 				</p>
 			</div>
 			<div className='support'>
-				<p onClick={() => navigate("/support")} style = {{cursor: 'pointer'}}>
+				<p onClick={() => navigate("/support")} style={{ cursor: "pointer" }}>
 					Soporte
 					<img src={arrowDown} alt='' />
 				</p>
 			</div>
 			<div className='politicas'>
 				<Link to={"/terms"} style={{ textDecoration: "none", color: "white" }}>
-				<p>
-					Politicas
-					<img src={arrowDown} alt='' />
-				</p>
+					<p>
+						Politicas
+						<img src={arrowDown} alt='' />
+					</p>
 				</Link>
 			</div>
 			<div className='logo'>
 				<Link to={"/"} style={{ textDecoration: "none", color: "white" }}>
-				<p>TRIPY</p>
+					<p>TRIPY</p>
 				</Link>
 			</div>
 			<div className='register'>
