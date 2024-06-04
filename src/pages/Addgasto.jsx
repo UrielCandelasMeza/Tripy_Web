@@ -41,9 +41,9 @@ function Addgasto() {
 			alert(error);
 		}
 	});
-	const travels = travelsActive?.travels;
-	const locations_user1 = travelsActive?.locations_user1;
-	const locations_user2 = travelsActive?.locations_user2;
+	const travels = travelsActive ? travelsActive?.travels : [];
+	const locations_user1 = travelsActive ? travelsActive?.locations_user1 : [];
+	const locations_user2 = travelsActive ? travelsActive?.locations_user2 : [];
 	// const users1 = travelsActive?.usersU1;
 	// const users2 = travelsActive?.usersU2;
 	const handleCloseModal = () => {
@@ -99,13 +99,13 @@ function Addgasto() {
 									>
 										<option value=''>Seleccionar</option>
 										{locations_user1?.map((location, i) => (
-											<option value={travels[i].id} key={i}>
-												{location.location_name}
+											<option value={travels[i]?.id} key={i}>
+												{location?.location_name}
 											</option>
 										))}
 										{locations_user2?.map((location, i) => (
-											<option value={travels[i].id} key={i}>
-												{location.location_name}
+											<option value={travels[i]?.id} key={i}>
+												{location?.location_name}
 											</option>
 										))}
 									</select>
