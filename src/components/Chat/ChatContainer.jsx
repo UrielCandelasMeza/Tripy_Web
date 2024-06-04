@@ -98,10 +98,6 @@ function ChatContainer({ currentChat, socket }) {
 			</div>
 			<form onSubmit={handleSendMsg}>
 				<div className='input-messages'>
-					<div className='left-messages'>
-						<BsEmojiLaughing className='emojiIconChat' />
-						<IoAddOutline className='moreIconChat' />
-					</div>
 					<input
 						type='text'
 						className='new-message'
