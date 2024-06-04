@@ -27,13 +27,30 @@ function Addgasto() {
 	}, []);
 
 	const onSubmit = handleSubmit(async (data) => {
-		const obj = {
-			id_travel: data.id_travel,
-			id_user1: travels.find((travel) => travel.id === data.id_travel).id_user1,
-			id_user2: travels.find((travel) => travel.id === data.id_travel).id_user2,
-			expense: data.expense,
-			quantity: data.quantity,
-		};
+		// console.log(data);
+		let obj = {};
+		if (travels.length > 0) {
+			obj = {
+				id_travel: data.id_travel,
+				id_user1: travels.find((travel) => travel.id === data.id_travel)
+					?.id_user1,
+				id_user2: travels.find((travel) => travel.id === data.id_travel)
+					?.id_user2,
+				expense: data.expense,
+				quantity: data.quantity,
+			};
+		} else {
+			obj = {
+				id_travel: data.id_travel,
+				id_user1: sharedTravels.find((travel) => travel.id === data.id_travel)
+					?.id_user1,
+				id_user2: sharedTravels.find((travel) => travel.id === data.id_travel)
+					?.id_user2,
+				expense: data.expense,
+				quantity: data.quantity,
+			};
+		}
+
 		try {
 			await registerExpense(obj);
 			reset();
@@ -42,10 +59,10 @@ function Addgasto() {
 		}
 	});
 	const travels = travelsActive ? travelsActive?.travels : [];
+	const sharedTravels = travelsActive ? travelsActive?.sharedTravels : [];
 	const locations_user1 = travelsActive ? travelsActive?.locations_user1 : [];
 	const locations_user2 = travelsActive ? travelsActive?.locations_user2 : [];
-	// const users1 = travelsActive?.usersU1;
-	// const users2 = travelsActive?.usersU2;
+
 	const handleCloseModal = () => {
 		setMessage("");
 	};
@@ -104,7 +121,7 @@ function Addgasto() {
 											</option>
 										))}
 										{locations_user2?.map((location, i) => (
-											<option value={travels[i]?.id} key={i}>
+											<option value={sharedTravels[i]?.id} key={i}>
 												{location?.location_name}
 											</option>
 										))}
