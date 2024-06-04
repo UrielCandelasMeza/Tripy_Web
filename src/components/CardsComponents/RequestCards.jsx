@@ -24,9 +24,8 @@ function RequestCards({
 			</div>
 			<div className='divButtonRequestsCards'>
 				<IoCheckmarkCircle
-					className='checkIconRequestsCards'
-					onClick={Accept}
-				/>
+				className='checkIconRequestsCards1'
+				onClick={Accept}/>
 				<IoCloseCircle className='closeIconRequestsCards' onClick={Decline} />
 			</div>
 		</div>

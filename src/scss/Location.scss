@@ -1,71 +1,105 @@
 .generalContainerLocation {
-  display: flex;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
+	display: flex;
+	width: 100%;
+	height: 100vh;
+	overflow: hidden;
 }
 
 .divContentLocation,
 .sideBarLocation {
-  box-sizing: border-box;
-  display: inline-block;
-  vertical-align: top;
-  flex-shrink: 0;
+	box-sizing: border-box;
+	display: inline-block;
+	vertical-align: top;
+	flex-shrink: 0;
 }
 
 .divContentLocation {
-  width: 100%;
-  flex-shrink: 1;
-  overflow: auto;
-  overflow-x: hidden;
+	width: 100%;
+	flex-shrink: 1;
+	overflow: auto;
+	overflow-x: hidden;
 }
 
 .divContentLocation2 {
-  display: flex;
-  margin-left: 50px;
-  width: 92%;
+	margin-left: 5%;
+	width: 90%;
+	overflow-y: auto;
+	height: 100%;
 }
 
 .divImgLocation {
-  width: 100%;
-  background-color: rgb(242, 242, 242);
-  height: 375px;
+	width: 100%;
+	background-color: rgb(242, 242, 242);
+	height: 375px;
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
 }
 
 .imgLocation {
-  width: 100%;
-  background-color: rgb(242, 242, 242);
-  height: 300px;
-  object-fit: cover;
+	width: 100%;
+	background-color: rgb(242, 242, 242);
+	height: 300px;
 }
 
-
 .divLocationName {
-  width: 100%;
-  display: flex;
-  margin-top: 10px;
-  margin-left: 20px;
+	width: 38%;
+	display: flex;
+	background-color: #ffffff;
+	padding: 10px;
+	margin-top: 258px;
 }
 
 .divLocationName h1 {
-  margin: auto 10px auto 0;
+	margin: auto 10px auto 0;
 }
 
 .divLocationName p {
-  margin: 25px 0 auto 0;
+	margin: auto 10px auto 0;
 }
 
 .locationIconLocation {
-  font-size: 60px;
-  color: rgb(0, 0, 0);
+	font-size: 60px;
+	color: rgb(0, 0, 0);
+	margin: auto 10px auto 0;
 }
 
 .divDetailsLocation2 {
-  margin-top: 30px;
+	margin-top: 30px;
+	display: flex;
+}
+
+.divDetailsLocation2 .divDescriptionLocation {
+	margin-left: 0px;
 }
 
 .divDetailsLocation2 div {
-  margin-bottom: 50px;
+	margin-bottom: 50px;
+	margin: auto;
+}
+
+.divTravelCardsTitle {
+	margin-top: 50px;
+	display: flex;
+}
+
+.divTravelCardsTitleLeft {
+	display: flex;
+	align-items: center;
+}
+
+.divTravelCardsTitleRight {
+	margin-left: auto;
+	align-items: center;
+	color: #000;
+}
+
+.iconTravelCards {
+	font-size: 30px;
+}
+
+.divTravelCardsTitle h3 {
+	margin-left: 10px;
 }
 
 .divTravelCardsLocationOG {
@@ -153,4 +187,167 @@
   border-radius: 50%;
   margin-right: 10px;
   object-fit: cover;
+=======
+	margin-top: 3vh;
+	width: 100%;
+	display: flex;
+	overflow-x: auto;
 }
+
+.divCommentaries {
+	margin-top: 20px;
+}
+
+.coments {
+	margin-top: -14px;
+	display: flex;
+	border-radius: 15px;
+}
+
+.inputComents {
+	background-color: #f5f6fa;
+	color: #000;
+	width: 100%;
+	height: 70px;
+	border: none;
+	padding: 15px;
+	border-radius: 15px;
+	resize: vertical;
+}
+
+.inputComents::placeholder {
+	font-size: 12px;
+}
+
+.inputComents:focus {
+	outline: none;
+}
+
+.btnComentsContainer {
+	width: 10%;
+	text-align: center;
+}
+
+.btnComentsContainer .buttonSubmitComents {
+	height: auto;
+	background-color: rgb(77, 197, 189);
+	border-radius: 30px;
+	padding: 10px;
+	border: none;
+}
+
+.divCommentaries h3 {
+	margin: 30px 0 0 0;
+}
+
+.divComentsCards {
+	min-height: 1000px;
+}
+
+.divComentsCardsUsers {
+	margin-top: 20px;
+}
+
+.divNoComentsCard {
+	align-self: center;
+	border-radius: 15px;
+	padding: 10px;
+	background-color: rgb(228, 231, 237);
+	margin-top: 20px;
+	width: 200px;
+	height: 200px;
+}
+
+.divNoComentsCard h3 {
+	font-size: 15px;
+}
+
+.pNoComentsTripy {
+	font-size: 12px;
+	color: rgb(139, 139, 139);
+	margin-top: 2px;
+}
+
+.pNoComents {
+	font-size: 14px;
+	margin-top: 5px;
+}
+.inputComents {
+	background-color: #f5f6fa;
+	color: #000;
+	width: 505px;
+	height: 80px;
+	border: none;
+	padding: 10px;
+	border-radius: 15px;
+	resize: vertical;
+}
+.inputComents:focus {
+	outline: none;
+}
+
+.buttonCancelComents {
+	background-color: transparent;
+	border-radius: 30px;
+	padding: 10px;
+	border: none;
+}
+.buttonCancelComents:hover {
+	background-color: #ff5757;
+	color: #fff;
+}
+.buttonSubmitComents {
+	background-color: #dafffb;
+	border-radius: 30px;
+	padding: 10px;
+	border: none;
+	cursor: pointer;
+}
+.coments {
+	display: flex;
+	flex-direction: column;
+	border-radius: 15px;
+}
+.coments2 {
+	display: flex;
+	flex-direction: row;
+	background-color: #fff;
+}
+.btnComentsContainer {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+}
+.buttonCancelComents {
+	margin-right: 10px;
+}
+.imgperfilComents {
+	width: 65px;
+	height: 65px;
+	border-radius: 50%;
+	margin-right: 10px;
+	object-fit: cover;
+}
+.divTravelCardsGG {
+	flex-direction: column;
+}
+.divComentsCards {
+	background-color: white;
+	padding: 20px 20px 20px 20px;
+	justify-content: center;
+	align-items: center;
+	margin-left: 80px;
+}
+.divComentsCardsUsers {
+	background-color: #f5f6fa;
+	border-radius: 10px;
+	height: max-content;
+	min-width: 40rem;
+	margin: 0 0 15px 0;
+	padding: 10px 0 10px 20px;
+}
+
+.divLoadingPage {
+	width: 100%;
+	height: 100%;
+

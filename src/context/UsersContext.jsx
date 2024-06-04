@@ -31,6 +31,9 @@ const UserProvider = ({ children }) => {
 	const [messages, setMessages] = useState([]);
 	const [travelsAndComents, setTravelsAndComents] = useState([]);
 	const [accountRequests, setAccountRequests] = useState([]);
+	const [loading, setLoading] = useState(false);
+	// const [message, setMessage] = useState("");
+	const [redirect, setRedirect] = useState(false);
 
 	const getUserRequest = async (id) => {
 		try {
@@ -71,9 +74,11 @@ const UserProvider = ({ children }) => {
 	};
 
 	const getUserContacts = async (id) => {
+		setLoading(true);
 		try {
 			const res = await getContacts(id);
 			setContacts(res.data);
+			setLoading(false);
 			return res.data;
 		} catch (error) {
 			console.log(error);
@@ -81,6 +86,7 @@ const UserProvider = ({ children }) => {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
+			setLoading(false);
 		}
 	};
 	const registerNewMessage = async (data) => {
@@ -109,41 +115,51 @@ const UserProvider = ({ children }) => {
 		}
 	};
 
-	const getTravelsComents = async (id) => {
+	const getTravelsComents = async (data) => {
+		setLoading(true);
 		try {
-			const res = await getComentsAndTravelsInactive(id);
+			const res = await getComentsAndTravelsInactive(data);
 			setTravelsAndComents(res.data);
+			setLoading(false);
 			return res.data;
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
+			setLoading(false);
 		}
 	};
 
 	const sendIdentity = async (data) => {
+		setLoading(true);
 		try {
 			const res = await identitySender(data);
+			setLoading(false);
+			setRedirect(true);
 			return res.data;
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
+			setLoading(false);
 		}
 	};
 
 	const getAllRequests = async () => {
+		setLoading(true);
 		try {
 			const res = await getAccountRequest();
 			setAccountRequests(res.data);
+			setLoading(false);
 			return res.data;
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
+			setLoading(false);
 		}
 	};
 
@@ -189,6 +205,8 @@ const UserProvider = ({ children }) => {
 				messages,
 				travelsAndComents,
 				accountRequests,
+				loading,
+				redirect,
 				setMessages,
 				getMessages,
 				getUserRequest,

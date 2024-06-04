@@ -12,16 +12,18 @@ import { CiSquareQuestion } from "react-icons/ci";
 import { useAuth } from "../../context/AuthContext";
 import "../../scss/SideBar.scss";
 
-function SideBar({ src, alt }) {
+function SideBar() {
 	const { user, logoutFunc, isAdmin } = useAuth();
 	return (
 		<>
 			<div className='sideBar'>
 				<div className='divUserSideBar'>
 					<div className='halfDivSideBar'>
-						<img src={src} alt={alt} className='profilePictureSideBar'></img>
-					</div>
-					<div className='halfDivSideBar'>
+						<img
+							src={user?.profileImg}
+							alt='Perfil'
+							className='profilePictureSideBar'
+						></img>
 						<Link to='/perfil' className='link'>
 							<h2>{user.userName}</h2>
 						</Link>

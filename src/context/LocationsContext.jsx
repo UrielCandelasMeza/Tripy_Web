@@ -26,8 +26,11 @@ const LocationProvider = ({ children }) => {
 	const [locations, setLocations] = useState([]);
 	const [location, setLocation] = useState({});
 	const [travels, setTravels] = useState([]);
+	const [locationName, setLocationName] = useState("");
+	const [loading, setLoading] = useState(false);
 	// const [locationsAndTransports, setLocationsAndTransports] = useState([]);
 	const registerNewLocation = async (location) => {
+		setLoading(true);
 		try {
 			const costint = parseFloat(location.cost);
 			const newLocation = {
@@ -40,11 +43,13 @@ const LocationProvider = ({ children }) => {
 				image2: location.image2,
 			};
 			await registerLocation(newLocation);
+			setLoading(false);
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
+			setLoading(false);
 		}
 	};
 
@@ -81,15 +86,18 @@ const LocationProvider = ({ children }) => {
 	};
 
 	const getTravelsImg2 = async (id) => {
+		setLoading(true);
 		try {
 			const res = await travelsImg2(id);
 			setTravels(res.data);
+			setLoading(false);
 			return res.data;
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
+			setLoading(false);
 		}
 	};
 
@@ -106,14 +114,17 @@ const LocationProvider = ({ children }) => {
 	};
 
 	const getLocations = async () => {
+		setLoading(true);
 		try {
 			const res = await getAllLocations();
 			setLocations(res.data);
+			setLoading(false);
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
+			setLoading(false);
 		}
 	};
 
@@ -128,6 +139,10 @@ const LocationProvider = ({ children }) => {
 			}
 			setErrors([error.response.data.message]);
 		}
+	};
+
+	const getLocationsPerName = async (name) => {
+		setLocationName(name);
 	};
 
 	useEffect(() => {
@@ -149,11 +164,14 @@ const LocationProvider = ({ children }) => {
 				getLocations,
 				getTravelsImg2,
 				getLocations_Transports,
+				getLocationsPerName,
 				locAndTransp,
 				travels,
 				errors,
 				location,
 				locations,
+				locationName,
+				loading,
 			}}
 		>
 			{children}
