@@ -23,7 +23,7 @@ function Solicitudes() {
 		if (user) {
 			getUserRequest(user.id);
 		}
-	}, []);
+	}, [user]);
 
 	const request = requests?.request;
 	const travels = requests?.travels;
@@ -31,7 +31,7 @@ function Solicitudes() {
 	const users = requests?.users;
 	const images = requests?.images;
 
-	const handlerAccept = (id_user2, id_travel, id_request) => {
+	const handleAccept = (id_user2, id_travel, id_request) => {
 		const data = {
 			id_user2,
 			id_request,
@@ -41,13 +41,14 @@ function Solicitudes() {
 		navigate("/main");
 	};
 
-	const handlerDecline = (id) => {
+	const handleDecline = (id) => {
 		const data = {
 			id_request: id,
 		};
 		deleteRequest(data);
 		navigate("/main");
 	};
+
 	const handleNavigateUser = (id) => {
 		navigate("/verperfil", { state: id });
 	};
@@ -62,30 +63,30 @@ function Solicitudes() {
 					<div className='divLoadingPage'>
 						<LoadingPage />
 					</div>
+				) : (
 					<div className='divCardsRequests'>
 						{request?.length > 0 ? (
-							request?.map((request, i) => (
+							request?.map((req, i) => (
 								<RequestCards
 									key={i}
-									location={locations[i].location_name}
-									date={travels[i].travel_date}
-									userName={users[i].name}
-									usersImg={images[i].image}
+									location={locations?.[i]?.location_name}
+									date={travels?.[i]?.travel_date}
+									userName={users?.[i]?.name}
+									usersImg={images?.[i]?.image}
 									className='requestCardsRequests'
 									Accept={() =>
-										handlerAccept(users[i].id, travels[i].id, request.id)
+										handleAccept(users?.[i]?.id, travels?.[i]?.id, req.id)
 									}
-									Decline={() => handlerDecline(request.id)}
-									navigateUser={() => handleNavigateUser(users[i].id)}
+									Decline={() => handleDecline(req.id)}
+									navigateUser={() => handleNavigateUser(users?.[i]?.id)}
 								/>
 							))
 						) : (
 							<div className='emptyTripRequest'>
-								<img src="../../public/emptyTripRequest.svg" alt="" srcset="" />
+								<img src="../../public/emptyTripRequest.svg" alt="" />
 								<p>¡No tienes solicitudes para crear cuentas!</p>
 							</div>
 						)}
-
 					</div>
 				)}
 			</div>
