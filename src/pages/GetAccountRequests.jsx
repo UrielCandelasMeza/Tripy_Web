@@ -6,21 +6,27 @@ import SideBar from "../components/MainComponents/SideBar";
 import LoadingPage from "../components/Loading/LoadingPage";
 import "../scss/GetAccountRequest.scss";
 
+import EmptyRequestImage from "../assets/emptyRequest.svg";
+
 function GetAccountRequests() {
 	const navigate = useNavigate();
 	const { getAllRequests, accountRequests, loading } = useUser();
+
 	useEffect(() => {
 		getAllRequests();
 	}, []);
+
 	const navigateToRequest = (position) => {
 		console.log(accountRequests[position]);
 		navigate("/seeRequest", { state: accountRequests[position] });
 	};
+
 	return (
 		<div className='generalContainer'>
 			<div className='sideBarGastos'>
 				<SideBar />
 			</div>
+
 			<>
 				{loading ? (
 					<div className='divLoadingPage'>
@@ -44,7 +50,12 @@ function GetAccountRequests() {
 									/>
 								))
 							) : (
-								<div>No hay solicitudes</div>
+								<div>
+									<div className='emptyRequest'>
+										<img src={EmptyRequestImage} alt='' />
+										<p>¡No tienes solicitudes para crear cuentas!</p>
+									</div>
+								</div>
 							)}
 						</div>
 					</div>

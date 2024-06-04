@@ -2,9 +2,21 @@ h1 {
   color: #1D1E20;
   font-size: 32px;
 }
+.divContent{
+  display: flex;
+  flex-direction: column;
+}
+.requestSectionContainer{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+}
 .requestTitle{
-  text-align: center;
+  text-align: rights;
   margin: 35px 0 0 0;
+  margin-left: 5rem;
 }
 .requests-container {
   display: flex;
@@ -13,6 +25,11 @@ h1 {
   flex-wrap: wrap;
   justify-content: center;
   margin: 105px 0 0 0;
+}
+.divContent{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 }
 
 .request-cards {
@@ -28,4 +45,34 @@ h1 {
 .linkCard{
   text-decoration: none;
   color: #1D1E20;
+}
+.emptyRequest{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.emptyRequest img{
+  width: 410px;
+  height: 410px;
+  margin-top: -2rem;
+}
+.emptyRequest p{
+  font-size: 30px;
+  color: #6B7888;
+  text-align: center;
+  margin-top: 2rem;
+
+}
+.divTitleRequestsAdmin {
+  display: flex;
+  align-items: center;
+  margin-top: 3.15rem;
+  margin-left: 3.15rem;
+}
+.divTitleRequestsAdmin h1 {
+  margin-left: 1rem;
+}
+.divTitleRequestsAdmin .titleIconRequests {
+  font-size: 90px;
 }

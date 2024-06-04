@@ -16,11 +16,13 @@ function Chat() {
 	const { user } = useAuth();
 	const { getUserContacts, contacts, loading } = useUser();
 	const [currentChat, setCurrentChat] = useState(undefined);
-	const host = "http://localhost:3000";
+	const host = import.meta.env.VITE_SOCKET_SERVER;
 
 	useEffect(() => {
 		if (user) {
-			socket.current = io(host);
+			socket.current = io(host, {
+				withCredentials: true,
+			});
 			socket.current.emit("add-user", user.id);
 		}
 	}, [user]);

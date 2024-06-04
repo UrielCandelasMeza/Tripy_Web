@@ -191,6 +191,7 @@ export const AuthProvider = ({ children }) => {
 	useEffect(() => {
 		async function checklogin() {
 			const token = Cookies.get("token");
+			console.log(token);
 			if (!token) {
 				setIsAuthenticated(false);
 				setUser(null);
@@ -200,7 +201,7 @@ export const AuthProvider = ({ children }) => {
 			}
 
 			try {
-				const res = await verifyToken(token);
+				const res = await verifyToken({ token });
 				if (!res.data) {
 					setUser(null);
 					setIsAuthenticated(false);

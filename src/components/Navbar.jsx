@@ -1,6 +1,8 @@
 import { Link, useNavigate } from "react-router-dom";
 import "../scss/Navbar.scss";
 
+import arrowDown from "../assets/arrow-down.svg";
+
 function Navbar() {
 
 	const navigate = useNavigate();
@@ -16,17 +18,21 @@ function Navbar() {
 			<div className='support'>
 				<p onClick={() => navigate("/support")} style = {{cursor: 'pointer'}}>
 					Soporte
-					<img src='../../images/arrow-down.svg' alt='' srcSet='' />
+					<img src={arrowDown} alt='' />
 				</p>
 			</div>
 			<div className='politicas'>
+				<Link to={"/terms"} style={{ textDecoration: "none", color: "white" }}>
 				<p>
 					Politicas
-					<img src='../../images/arrow-down.svg' alt='' srcSet='' />
+					<img src={arrowDown} alt='' />
 				</p>
+				</Link>
 			</div>
 			<div className='logo'>
+				<Link to={"/"} style={{ textDecoration: "none", color: "white" }}>
 				<p>TRIPY</p>
+				</Link>
 			</div>
 			<div className='register'>
 				<Link to={"/register"} style={{ textDecoration: "none" }}>

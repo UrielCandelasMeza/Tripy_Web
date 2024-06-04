@@ -17,6 +17,7 @@ function Location() {
 	const navigate = useNavigate();
 	const locationHook = useLocation();
 	const { registerComent } = useTravels();
+
 	const { register, handleSubmit, setValue } = useForm();
 
 	const element = locationHook?.state;

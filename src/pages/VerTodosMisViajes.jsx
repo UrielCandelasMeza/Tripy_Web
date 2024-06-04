@@ -6,6 +6,7 @@ import { useTravels } from "../context/TravelsContext";
 import SideBar from "../components/MainComponents/SideBar";
 import LoadingPage from "../components/Loading/LoadingPage";
 import TravelUsersCards from "../components/CardsComponents/TravelUsersCards";
+import MensajeModal from "../components/Mensaje";
 import "../scss/VerTodosMisViajes.scss";
 
 function VerTodosMisViajes() {
@@ -13,7 +14,14 @@ function VerTodosMisViajes() {
 
 	const { user } = useAuth();
 
-	const { getTravelsActive, travelsActive, loading } = useTravels();
+	const {
+		getTravelsActive,
+		travelsActive,
+		loading,
+		message,
+		setMessage,
+		reload,
+	} = useTravels();
 
 	useEffect(() => {
 		getTravelsActive(user.id);
@@ -31,6 +39,14 @@ function VerTodosMisViajes() {
 	const expensesInactive = travelsActive.expenses_inactive;
 	const locationsInactive = travelsActive.locations_inactive;
 
+	const handleCloseModal = () => {
+		setMessage("");
+	};
+
+	useEffect(() => {
+		getTravelsActive(user.id);
+	}, [reload]);
+
 	return (
 		<>
 			<div className='generalContainerMisViajes'>
@@ -43,6 +59,13 @@ function VerTodosMisViajes() {
 					</div>
 				) : (
 					<div className='divContentMisViajes'>
+						{message != "" ? (
+							<MensajeModal
+								title={"¡Exito!"}
+								message={message}
+								onClose={handleCloseModal}
+							/>
+						) : null}
 						<div className='divTitleMisViajes'>
 							<GiCommercialAirplane className='iconMisViajes' />
 							<h1>Mis viajes</h1>
@@ -87,6 +110,7 @@ function VerTodosMisViajes() {
 													state: { expenses: myExpenses[i]?.expenses },
 												})
 											}
+											id_user={user.id}
 										/>
 									))
 								) : (
@@ -125,7 +149,7 @@ function VerTodosMisViajes() {
 											}
 											onClick={() =>
 												navigate(`/gastos`, {
-													state: { expenses: myExpenses[i]?.expenses },
+													state: { expenses: sharedExpenses[i]?.expenses },
 												})
 											}
 										/>

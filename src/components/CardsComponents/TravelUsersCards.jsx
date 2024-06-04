@@ -14,22 +14,27 @@ function TravelUsersCards({
 	myTravel = false,
 	id_travel = null,
 	inactiveTravel = false,
+	id_user = null,
 }) {
 	const { deleteSomeTravel } = useTravels();
 
 	const killSomeTravel = async (id) => {
 		try {
-			await deleteSomeTravel(id);
+			const data = {
+				id_user,
+				id_travel: id,
+			};
+			await deleteSomeTravel(data);
 		} catch (error) {
 			console.log(error);
 		}
 	};
 
 	return (
-		<div className='mainContainerTravelUsers' onClick={onClick}>
+		<div className='mainContainerTravelUsers'>
 			<div className={`divTravelUserCard ${className}`}>
 				<p className='pTravelUserCardUserName'>{userName}</p>
-				<div className='divOtherInfoTravelUsersCard'>
+				<div className='divOtherInfoTravelUsersCard' onClick={onClick}>
 					<div className='divSharedExpensesTravelUsersCard'>
 						<p className='pTravelUserExpensesP'>
 							Gastos iniciales a compartir: {sharedExpenses}
