@@ -1,6 +1,7 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import AboutUsImage from "../assets/destino_3.svg";
+import TeamImage from "../assets/teamImg.jpg";
 import "../scss/AboutUs.scss";
 
 function AboutUs() {
@@ -23,7 +24,7 @@ function AboutUs() {
 				<div className='divContentAboutUs'>
 					<div
 						className='divImgAboutUs'
-						style={{ backgroundImage: "url(../../images/destino_3.svg)" }}
+						style={{ backgroundImage: `url(${AboutUsImage})` }}
 					></div>
 					<div className='divContentTextAboutUs'>
 						<div className='divTextAboutUs'>
@@ -80,7 +81,7 @@ function AboutUs() {
 					</div>
 					<div
 						className='divAboutUsRoosterTechImg'
-						style={{ backgroundImage: "url(../../images/teamImg.jpg)" }}
+						style={{ backgroundImage: `url(${TeamImage})` }}
 					></div>
 				</div>
 				<div className='divAboutUsFooter'>
