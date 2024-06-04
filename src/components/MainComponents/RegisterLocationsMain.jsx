@@ -6,6 +6,7 @@ import { useLocations } from "../../context/LocationsContext";
 import LoadingPage from "../Loading/LoadingPage";
 import GeneralInput from "../GeneralComponents/GeneralInput";
 import GeneralButton from "../GeneralComponents/GeneralButton";
+import MensajeModal from "../Mensaje";
 import "../../scss/RegisterLocationsMain.scss";
 
 function RegisteLocationsMain() {
@@ -44,7 +45,14 @@ function RegisteLocationsMain() {
 		registerNewLocation,
 		errors: locationAdminErrors,
 		loading,
+		message,
+		setMessage,
+		errors: locationErrors,
 	} = useLocations();
+
+	const handleCloseModal = () => {
+		setMessage("");
+	};
 
 	const onSubmit = async (values) => {
 		const formData = new FormData();
@@ -72,6 +80,22 @@ function RegisteLocationsMain() {
 					{locationAdminErrors.map((error, i) => (
 						<div key={i}>{error}</div>
 					))}
+					{message != "" && (
+						<MensajeModal
+							title={"¡Exito!"}
+							message={message}
+							onClose={handleCloseModal}
+						/>
+					)}
+					{locationErrors &&
+						locationErrors.map((error, i) => (
+							<MensajeModal
+								key={i}
+								title={"Ocurrio un error..."}
+								message={error}
+								onClose={handleCloseModal}
+							/>
+						))}
 					<div className='mainContainer'>
 						<h1>Añadir locación</h1>
 						<form onSubmit={handleSubmit(onSubmit)}>

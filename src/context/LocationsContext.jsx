@@ -28,6 +28,7 @@ const LocationProvider = ({ children }) => {
 	const [travels, setTravels] = useState([]);
 	const [locationName, setLocationName] = useState("");
 	const [loading, setLoading] = useState(false);
+	const [message, setMessage] = useState("");
 	// const [locationsAndTransports, setLocationsAndTransports] = useState([]);
 	const registerNewLocation = async (location) => {
 		setLoading(true);
@@ -43,13 +44,14 @@ const LocationProvider = ({ children }) => {
 				image2: location.image2,
 			};
 			await registerLocation(newLocation);
+			setMessage("Se creo la locacion");
 			setLoading(false);
 		} catch (error) {
+			setLoading(false);
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
-			setLoading(false);
 		}
 	};
 
@@ -165,6 +167,7 @@ const LocationProvider = ({ children }) => {
 				getTravelsImg2,
 				getLocations_Transports,
 				getLocationsPerName,
+				setMessage,
 				locAndTransp,
 				travels,
 				errors,
@@ -172,6 +175,7 @@ const LocationProvider = ({ children }) => {
 				locations,
 				locationName,
 				loading,
+				message,
 			}}
 		>
 			{children}
