@@ -73,7 +73,7 @@ function SideBar() {
 						<Link to='/añadirGasto' className='link'>
 							<p>
 								<IoCashOutline className='iconSideBar' />
-								Añadir Gasto
+								Añadir gasto
 							</p>
 						</Link>
 					</div>
@@ -101,7 +101,7 @@ function SideBar() {
 								<Link to='/addlocations' className='link'>
 									<p>
 										<CiSquareQuestion className='iconSideBar' />
-										Registrar Locaciones
+										Registrar locaciones
 									</p>
 								</Link>
 							</div>
