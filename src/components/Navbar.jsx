@@ -1,18 +1,22 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "../scss/Navbar.scss";
 
 import arrowDown from "../assets/arrow-down.svg";
 
 function Navbar() {
+
+	const navigate = useNavigate();
+
 	return (
 		<div className='navbar-container'>
 			<div className='about_us'>
-				<p>
-					Acerca de Nosostros <img src={arrowDown} alt='' />
+				<p onClick={() => navigate("/aboutUs")} style = {{cursor: 'pointer'}}>
+					Acerca de Nosostros
+					<img src='../../images/arrow-down.svg' alt='' srcSet='' />
 				</p>
 			</div>
 			<div className='support'>
-				<p>
+				<p onClick={() => navigate("/support")} style = {{cursor: 'pointer'}}>
 					Soporte
 					<img src={arrowDown} alt='' />
 				</p>

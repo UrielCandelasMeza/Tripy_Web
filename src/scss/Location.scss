@@ -36,12 +36,6 @@
 	background-repeat: no-repeat;
 }
 
-.imgLocation {
-	width: 100%;
-	background-color: rgb(242, 242, 242);
-	height: 300px;
-}
-
 .divLocationName {
 	width: 38%;
 	display: flex;
@@ -94,6 +88,11 @@
 	margin-left: auto;
 	align-items: center;
 	color: #000;
+}
+
+.divTravelCardsTitleRight a {
+	cursor: pointer;
+	text-decoration: underline;
 }
 
 .iconTravelCards {
@@ -193,6 +192,7 @@
 	width: 100%;
 	display: flex;
 	overflow-x: auto;
+	column-gap: 5%;
 }
 
 .divCommentaries {

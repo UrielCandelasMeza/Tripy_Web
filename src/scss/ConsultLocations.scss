@@ -1,8 +1,8 @@
 .divConsultTravelCards {
   display: flex;
   flex-wrap: wrap;
-  gap: 5%;
-  max-height: 100%;
+  gap: 7%;
+  height: 100%;
 }
 
 .divConsultTravelCard {
@@ -11,7 +11,7 @@
   flex: 0 1 calc(33.33% - 5%);
 }
 
-@media (max-width: 1900px) {
+@media (max-width: 1500px) {
   .divConsultTravelCard {
     flex: 0 1 calc(50% - 5%);
   }
