@@ -201,7 +201,7 @@ export const AuthProvider = ({ children }) => {
 			}
 
 			try {
-				const res = await verifyToken(token);
+				const res = await verifyToken({ token });
 				if (!res.data) {
 					setUser(null);
 					setIsAuthenticated(false);
