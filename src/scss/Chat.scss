@@ -262,16 +262,11 @@
   background-color: rgb(255, 255, 255);
 }
 
-.left-messages {
-  margin-right: auto;
-  display: flex;
-}
-
 .right-messages {
   margin: auto 10px auto auto;
   display: flex;
+  width: 5%;
 }
-
 
 .new-message {
   margin: auto 10px auto 6px;
@@ -295,6 +290,7 @@
 
 .sendIconChat{
     font-size: 20px;
+    color: black;
 }
 
 .emojiIconChat, .moreIconChat  {
