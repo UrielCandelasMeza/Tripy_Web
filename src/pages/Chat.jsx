@@ -20,10 +20,17 @@ function Chat() {
 
 	useEffect(() => {
 		if (user) {
+			console.log("Attempting to connect to socket server at:", host);
 			socket.current = io(host, {
 				withCredentials: true,
 			});
-			socket.current.emit("add-user", user.id);
+			socket.current.on("connect", () => {
+				console.log("Connected to socket server:", socket.current.id);
+				socket.current.emit("add-user", user.id);
+			});
+			socket.current.on("connect_error", (error) => {
+				console.error("Connection error:", error);
+			});
 		}
 	}, [user]);
 
