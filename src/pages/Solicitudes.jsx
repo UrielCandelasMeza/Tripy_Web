@@ -23,7 +23,7 @@ function Solicitudes() {
 		if (user) {
 			getUserRequest(user.id);
 		}
-	}, [user]);
+	}, []);
 
 	const request = requests?.request;
 	const travels = requests?.travels;
@@ -31,7 +31,7 @@ function Solicitudes() {
 	const users = requests?.users;
 	const images = requests?.images;
 
-	const handleAccept = (id_user2, id_travel, id_request) => {
+	const handlerAccept = (id_user2, id_travel, id_request) => {
 		const data = {
 			id_user2,
 			id_request,
@@ -41,14 +41,13 @@ function Solicitudes() {
 		navigate("/main");
 	};
 
-	const handleDecline = (id) => {
+	const handlerDecline = (id) => {
 		const data = {
 			id_request: id,
 		};
 		deleteRequest(data);
 		navigate("/main");
 	};
-
 	const handleNavigateUser = (id) => {
 		navigate("/verperfil", { state: id });
 	};
@@ -75,9 +74,9 @@ function Solicitudes() {
 									usersImg={images?.[i]?.image}
 									className='requestCardsRequests'
 									Accept={() =>
-										handleAccept(users?.[i]?.id, travels?.[i]?.id, req.id)
+										handlerAccept(users?.[i]?.id, travels?.[i]?.id, req.id)
 									}
-									Decline={() => handleDecline(req.id)}
+									Decline={() => handlerDecline(req.id)}
 									navigateUser={() => handleNavigateUser(users?.[i]?.id)}
 								/>
 							))
