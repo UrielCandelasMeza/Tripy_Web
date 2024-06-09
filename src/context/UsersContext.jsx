@@ -11,6 +11,8 @@ import {
 	declineRequest,
 	getAccountRequest,
 	identitySender,
+	addNewTicket,
+	getAllTickets,
 } from "../api/users";
 
 export const UserContext = createContext();
@@ -34,6 +36,7 @@ const UserProvider = ({ children }) => {
 	const [loading, setLoading] = useState(false);
 	// const [message, setMessage] = useState("");
 	const [redirect, setRedirect] = useState(false);
+	const [tickets, setTickets] = useState([]);
 
 	const getUserRequest = async (id) => {
 		try {
@@ -187,6 +190,28 @@ const UserProvider = ({ children }) => {
 		}
 	};
 
+	const addTicket = async (data) => {
+		try {
+			await addNewTicket(data);
+		} catch (error) {
+			if (Array.isArray(error.response.data)) {
+				return setErrors(error.response.data);
+			}
+			setErrors([error.response.data.message]);
+		}
+	};
+	const getTickets = async () => {
+		try {
+			const res = await getAllTickets();
+			setTickets(res.data);
+		} catch (error) {
+			if (Array.isArray(error.response.data)) {
+				return setErrors(error.response.data);
+			}
+			setErrors([error.response.data.message]);
+		}
+	};
+
 	useEffect(() => {
 		if (errors.length > 0) {
 			const timmer = setTimeout(() => {
@@ -207,6 +232,7 @@ const UserProvider = ({ children }) => {
 				accountRequests,
 				loading,
 				redirect,
+				tickets,
 				setMessages,
 				getMessages,
 				getUserRequest,
@@ -219,6 +245,8 @@ const UserProvider = ({ children }) => {
 				acceptAccountReq,
 				declineAccountReq,
 				getAllRequests,
+				addTicket,
+				getTickets,
 			}}
 		>
 			{children}

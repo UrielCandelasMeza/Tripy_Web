@@ -42,6 +42,7 @@ import NotFoundPage from "./pages/NotFoundPage";
 import VerTodosLosViajesLoc from "./pages/VerTodosLosViajesLoc";
 import AboutUs from "./pages/AboutUs";
 import Support from "./pages/Support";
+import SupportFormulary from "./pages/SupportFormulary";
 
 function App() {
 	return (
@@ -59,12 +60,13 @@ function App() {
 								<Route path='/verifyID' element={<VerifyID />} />
 								<Route path='/success' element={<SuccessPage />} />
 								<Route path='/redirectRoute' element={<RedirectRoute />} />
+								<Route path='/aboutUs' element={<AboutUs />} />
+								<Route path='/support' element={<Support />} />
+								<Route path='/supportForm' element={<SupportFormulary />} />
 								<Route element={<OTPRoute />}>
 									<Route path='/verify' element={<VerifyOTP />} />
 									<Route path='/changeEmail' element={<ChangeEmail />} />
 								</Route>
-								<Route path='/aboutUs' element={<AboutUs />} />
-								<Route path='/support' element={<Support />} />
 								<Route element={<ProtectedRoute />}>
 									<Route path='/main' element={<Main />} />
 									<Route path='/location' element={<Location />} />
@@ -79,7 +81,10 @@ function App() {
 									<Route path='/gastos' element={<Gastos />} />
 									<Route path='/reseñaUsuario' element={<ReseñaUsuario />} />
 									<Route path='/solicitudes' element={<Solicitudes />} />
-									<Route path='/verTodosLosViajesLoc' element={<VerTodosLosViajesLoc />} />
+									<Route
+										path='/verTodosLosViajesLoc'
+										element={<VerTodosLosViajesLoc />}
+									/>
 									<Route
 										path='/viajescompartidos'
 										element={<Viajescompartidos />}

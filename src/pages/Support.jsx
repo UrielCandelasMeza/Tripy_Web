@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { IoSearchOutline } from "react-icons/io5";
 import "../scss/Support.scss";
@@ -22,6 +22,8 @@ function Support() {
 				return <EditProfile />;
 			case "startChat":
 				return <StartChat />;
+			case "form":
+				return <SupportForm />;
 			default:
 				return <DefaultContent setCurrentPage={setCurrentPage} />;
 		}
@@ -33,6 +35,7 @@ function Support() {
 		"Agregar gasto a un viaje",
 		"Editar perfil",
 		"Empezar un chat",
+		"Formulario de soporte",
 	];
 
 	const handleChange = (e) => {
@@ -64,6 +67,8 @@ function Support() {
 			setCurrentPage("editProfile");
 		} else if (searchValue === "Empezar un chat") {
 			setCurrentPage("startChat");
+		} else if (searchValue === "Formulario de soporte") {
+			setCurrentPage("form");
 		}
 	}, [searchValue]);
 
@@ -108,17 +113,25 @@ function Support() {
 						>
 							Empezar un chat con otro usuario
 						</div>
+						<div
+							className='divArtSupport'
+							onClick={() => setCurrentPage("form")}
+						>
+							Formulario de Soporte
+						</div>
 					</div>
 					<div className='divContentSupport'>
 						<div className='divHeaderSupport'>
 							<div className='divOtherOption'>
-								<p>Si no encuentras lo que buscas:</p>
+								<p>
+									Tienes otro problema? Contactanos por medio de nuestro
+									Formulario:
+								</p>
 								<p
-									onClick={() => navigate("/supportTicket")}
+									onClick={() => navigate("/supportForm")}
 									className='linkTicket'
 								>
-									{" "}
-									Ticket
+									Formulario de Soporte
 								</p>
 							</div>
 							<p>Soporte</p>
@@ -173,6 +186,13 @@ const StartChat = () => (
 		<h1>Empezar un chat con otro usuario</h1>
 		<p>Contenido sobre cómo empezar un chat con otro usuario...</p>
 	</div>
+);
+
+const SupportForm = () => (
+	<>
+		<h1>Formulario de Soporte</h1>
+		<Link to='/supportForm'>Formulario de Soporte</Link>
+	</>
 );
 
 const DefaultContent = ({ setCurrentPage }) => (
