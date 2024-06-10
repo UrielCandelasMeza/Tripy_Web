@@ -13,6 +13,14 @@ import {
 	identitySender,
 	addNewTicket,
 	getAllTickets,
+	getAllProgrammers,
+	addTicketToProgrammer,
+	changeTicketPriority,
+	changeStatusTicket,
+	getMyTickets,
+	getClosedTickets,
+	addNewUpdate,
+	getUpdates,
 } from "../api/users";
 
 export const UserContext = createContext();
@@ -37,6 +45,8 @@ const UserProvider = ({ children }) => {
 	// const [message, setMessage] = useState("");
 	const [redirect, setRedirect] = useState(false);
 	const [tickets, setTickets] = useState([]);
+	const [programmers, setProgrammers] = useState([]);
+	const [updates, setUpdates] = useState([]);
 
 	const getUserRequest = async (id) => {
 		try {
@@ -212,6 +222,98 @@ const UserProvider = ({ children }) => {
 		}
 	};
 
+	const getProgrammers = async () => {
+		try {
+			const res = await getAllProgrammers();
+			setProgrammers(res.data);
+		} catch (error) {
+			if (Array.isArray(error.response.data)) {
+				return setErrors(error.response.data);
+			}
+			setErrors([error.response.data.message]);
+		}
+	};
+
+	const addTicketProgrammer = async (data) => {
+		try {
+			await addTicketToProgrammer(data);
+		} catch (error) {
+			if (Array.isArray(error.response.data)) {
+				return setErrors(error.response.data);
+			}
+			setErrors([error.response.data.message]);
+		}
+	};
+
+	const changePriority = async (data) => {
+		try {
+			await changeTicketPriority(data);
+		} catch (error) {
+			if (Array.isArray(error.response.data)) {
+				return setErrors(error.response.data);
+			}
+			setErrors([error.response.data.message]);
+		}
+	};
+
+	const getProgrammerTickets = async (id) => {
+		try {
+			const res = await getMyTickets(id);
+			setTickets(res.data);
+		} catch (error) {
+			if (Array.isArray(error.response.data)) {
+				return setErrors(error.response.data);
+			}
+			setErrors([error.response.data.message]);
+		}
+	};
+
+	const changeStatus = async (data) => {
+		try {
+			await changeStatusTicket(data);
+		} catch (error) {
+			if (Array.isArray(error.response.data)) {
+				return setErrors(error.response.data);
+			}
+			setErrors([error.response.data.message]);
+		}
+	};
+
+	const getTicketsClosed = async () => {
+		try {
+			const res = await getClosedTickets();
+			setTickets(res.data);
+		} catch (error) {
+			if (Array.isArray(error.response.data)) {
+				return setErrors(error.response.data);
+			}
+			setErrors([error.response.data.message]);
+		}
+	};
+
+	const createUpdate = async (data) => {
+		try {
+			await addNewUpdate(data);
+		} catch (error) {
+			if (Array.isArray(error.response.data)) {
+				return setErrors(error.response.data);
+			}
+			setErrors([error.response.data.message]);
+		}
+	};
+
+	const getAllUpdates = async () => {
+		try {
+			const res = await getUpdates();
+			setUpdates(res.data);
+		} catch (error) {
+			if (Array.isArray(error.response.data)) {
+				return setErrors(error.response.data);
+			}
+			setErrors([error.response.data.message]);
+		}
+	};
+
 	useEffect(() => {
 		if (errors.length > 0) {
 			const timmer = setTimeout(() => {
@@ -233,6 +335,8 @@ const UserProvider = ({ children }) => {
 				loading,
 				redirect,
 				tickets,
+				programmers,
+				updates,
 				setMessages,
 				getMessages,
 				getUserRequest,
@@ -247,6 +351,14 @@ const UserProvider = ({ children }) => {
 				getAllRequests,
 				addTicket,
 				getTickets,
+				getProgrammers,
+				addTicketProgrammer,
+				changePriority,
+				getProgrammerTickets,
+				changeStatus,
+				getTicketsClosed,
+				createUpdate,
+				getAllUpdates,
 			}}
 		>
 			{children}

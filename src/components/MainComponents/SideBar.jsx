@@ -13,7 +13,7 @@ import { useAuth } from "../../context/AuthContext";
 import "../../scss/SideBar.scss";
 
 function SideBar() {
-	const { user, logoutFunc, isAdmin } = useAuth();
+	const { user, logoutFunc, isAdmin, isProgrammer } = useAuth();
 	return (
 		<>
 			<div className='sideBar'>
@@ -87,9 +87,21 @@ function SideBar() {
 						</Link>
 					</div>
 
-					{isAdmin && (
+					{isProgrammer && (
 						<>
 							<div className='divOneOptionsSideBar'>
+								<Link to='/getProgTickets' className='link'>
+									<p>
+										<CiSquareQuestion className='iconSideBar' />
+										VerTickets
+									</p>
+								</Link>
+							</div>
+						</>
+					)}
+					{isAdmin && (
+						<>
+							<div className='divOptionsSideBarAdmin'>
 								<Link to='/getAccountRequests' className='link'>
 									<p>
 										<CiSquareQuestion className='iconSideBar' />
@@ -97,11 +109,27 @@ function SideBar() {
 									</p>
 								</Link>
 							</div>
-							<div className='divOneOptionsSideBar'>
+							<div className='divOptionsSideBarAdmin'>
 								<Link to='/addlocations' className='link'>
 									<p>
 										<CiSquareQuestion className='iconSideBar' />
 										Registrar locaciones
+									</p>
+								</Link>
+							</div>
+							<div className='divOptionsSideBarAdmin'>
+								<Link to='/getTickets' className='link'>
+									<p>
+										<CiSquareQuestion className='iconSideBar' />
+										VerTickets
+									</p>
+								</Link>
+							</div>
+							<div className='divOptionsSideBarAdmin'>
+								<Link to='/createUpdate' className='link'>
+									<p>
+										<CiSquareQuestion className='iconSideBar' />
+										Añadir Actualizaciones
 									</p>
 								</Link>
 							</div>

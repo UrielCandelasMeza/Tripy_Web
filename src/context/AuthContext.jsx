@@ -29,6 +29,7 @@ export const AuthProvider = ({ children }) => {
 	const [loading, setLoading] = useState(true);
 	const [errors, setErrors] = useState([]);
 	const [isAdmin, setIsAdmin] = useState(false);
+	const [isProgrammer, setIsProgrammer] = useState(false);
 	const [isOnProcessing, setIsOnProcessing] = useState(false);
 	const [provUser, setProvUser] = useState(null);
 	const [loading2, setLoading2] = useState(false);
@@ -70,6 +71,9 @@ export const AuthProvider = ({ children }) => {
 			if (res.data.isAdmin) {
 				setIsAdmin(true);
 			}
+			if (res.data.isProgrammer) {
+				setIsProgrammer(true);
+			}
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
@@ -85,6 +89,7 @@ export const AuthProvider = ({ children }) => {
 			setUser(null);
 			setLoading(false);
 			setIsAdmin(false);
+			setIsProgrammer(false);
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
@@ -215,6 +220,9 @@ export const AuthProvider = ({ children }) => {
 				if (res.data.isAdmin) {
 					setIsAdmin(true);
 				}
+				if (res.data.isProgrammer) {
+					setIsProgrammer(true);
+				}
 			} catch (error) {
 				setIsAuthenticated(false);
 				setUser(null);
@@ -269,6 +277,7 @@ export const AuthProvider = ({ children }) => {
 				provUser,
 				loading2,
 				allowRedirect,
+				isProgrammer,
 				changeEmailFunc,
 				resendOTPFunc,
 				verifyOTPFunc,

@@ -43,6 +43,13 @@ import VerTodosLosViajesLoc from "./pages/VerTodosLosViajesLoc";
 import AboutUs from "./pages/AboutUs";
 import Support from "./pages/Support";
 import SupportFormulary from "./pages/SupportFormulary";
+import GetTickets from "./pages/GetTickets";
+import UpdateTicket from "./pages/UpdateTicket";
+import ProgrammerRoute from "./auth/ProgrammerRoutes";
+import ProgrammerTickets from "./pages/ProgrammerTickets";
+import UpdateProgrammerTicket from "./pages/UpdateProgrammerTicket";
+import CreateUpdate from "./pages/CreateUpdate";
+import UpdateWall from "./pages/UpdateWall";
 
 function App() {
 	return (
@@ -63,10 +70,13 @@ function App() {
 								<Route path='/aboutUs' element={<AboutUs />} />
 								<Route path='/support' element={<Support />} />
 								<Route path='/supportForm' element={<SupportFormulary />} />
+								<Route path='/updates' element={<UpdateWall />} />
+
 								<Route element={<OTPRoute />}>
 									<Route path='/verify' element={<VerifyOTP />} />
 									<Route path='/changeEmail' element={<ChangeEmail />} />
 								</Route>
+
 								<Route element={<ProtectedRoute />}>
 									<Route path='/main' element={<Main />} />
 									<Route path='/location' element={<Location />} />
@@ -106,6 +116,7 @@ function App() {
 										path='/verTodosMisViajes'
 										element={<VerTodosMisViajes />}
 									/>
+
 									<Route element={<AdminRoute />}>
 										<Route path='/addlocations' element={<AddLocations />} />
 										<Route
@@ -113,6 +124,20 @@ function App() {
 											element={<GetAccountRequests />}
 										/>
 										<Route path='/seeRequest' element={<GetRequest />} />
+										<Route path='/getTickets' element={<GetTickets />} />
+										<Route path='/updateTicket' element={<UpdateTicket />} />
+										<Route path='/createUpdate' element={<CreateUpdate />} />
+									</Route>
+
+									<Route element={<ProgrammerRoute />}>
+										<Route
+											path='/getProgTickets'
+											element={<ProgrammerTickets />}
+										/>
+										<Route
+											path='/updateProgTicket'
+											element={<UpdateProgrammerTicket />}
+										/>
 									</Route>
 								</Route>
 							</Routes>

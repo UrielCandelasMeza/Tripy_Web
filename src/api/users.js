@@ -39,3 +39,21 @@ export const addNewTicket = (data) =>
 	});
 
 export const getAllTickets = () => axios.get("/ticket/all");
+
+export const getAllProgrammers = () => axios.get("/programmers/all");
+
+export const changeTicketPriority = (data) =>
+	axios.put("/ticket/priority", data);
+
+export const changeStatusTicket = (data) => axios.put("/ticket/status", data);
+
+export const addTicketToProgrammer = (data) =>
+	axios.post("/ticket/programmer", data);
+
+export const getMyTickets = (id) => axios.get("/programmer/tickets/all", id);
+
+export const getClosedTickets = () => axios.get("/tickets/closed/all");
+
+export const addNewUpdate = (data) => axios.post("/update/new", data);
+
+export const getUpdates = () => axios.get("/update/all");
