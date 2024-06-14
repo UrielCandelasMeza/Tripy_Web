@@ -47,17 +47,19 @@ function LoginPage() {
 		} catch (error) {}
 	};
 
-  return (
-    <div className="container">
-      <div className="divMensaje">
-        <h1 style={{ color: 'white' }}>¡Bienvenido a Tripy!</h1>
-        <Link to={'/'} style={{ textDecoration: 'none' }}><img src="../../public/logo_tripy.svg"/></Link>
-      </div>
-      <div className="divLogin">
-        <div className="divLogin2">
-          {loginErrors.map((error, i) => (
-            <div key={i}>{error}</div>
-          ))}
+	return (
+		<div className='container'>
+			<div className='divMensaje'>
+				<h1 style={{ color: "white" }}>¡Bienvenido a Tripy!</h1>
+				<Link to={"/"} style={{ textDecoration: "none" }}>
+					<img src='../../public/logo_tripy.svg' />
+				</Link>
+			</div>
+			<div className='divLogin'>
+				<div className='divLogin2'>
+					{loginErrors.map((error, i) => (
+						<div key={i}>{error}</div>
+					))}
 
 					<h1>Iniciar Sesión</h1>
 					<p>Ingresa tus datos para continuar</p>
@@ -68,6 +70,7 @@ function LoginPage() {
 							hookFormFunc={register}
 							name='email'
 							placeholder='Correo Electrónico'
+							className='inputPassword'
 						/>
 						{errors.email && <p>El email es requerido</p>}
 						<GeneralInput
