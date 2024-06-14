@@ -71,8 +71,8 @@ function VerTodosMisViajes() {
 							<h1>Mis viajes</h1>
 						</div>
 						<div className='divTravelCardsMisViajesOG'>
-							<div className='divTravelCardsMisViajes'>
-								<h3>Mis viajes</h3>
+							<div className='divTravelCardsMisViajesCompartidos'>
+								<h3>Mis viajes compartidos</h3>
 								{myTravels?.length > 0 ? (
 									myTravels?.map((travel, i) => (
 										<TravelUsersCards
@@ -118,7 +118,7 @@ function VerTodosMisViajes() {
 								)}
 							</div>
 							<div className='divTravelCardsMisViajesCompartidos'>
-								<h3>Mis viajes compartidos</h3>
+								<h3>Mis viajes externos compartidos</h3>
 								{sharedTravels?.length > 0 ? (
 									sharedTravels?.map((travel, i) => (
 										<TravelUsersCards

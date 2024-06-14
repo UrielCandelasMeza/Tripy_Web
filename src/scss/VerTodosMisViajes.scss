@@ -33,25 +33,18 @@
 .divTravelCardsMisViajesOG {
   margin-top: 80px;
   display: flex;
+  height: 100%;
 }
 
 .divTravelCardsMisViajesOG h3 {
   margin-bottom: 3vh;
 }
 
-.divTravelCardsMisViajes {
-  width: 40%;
-  max-height: 65vh;
-  overflow-y: auto;
-  scrollbar-width: thin;
-}
-
 .divTravelCardsMisViajesCompartidos {
   width: 40%;
-  max-height: 65vh;
+  max-height: 100vh;
   overflow-y: auto;
   scrollbar-width: thin;
-  margin-left: 20vh;
 }
 
 .travelUsersCardMisViajes {
