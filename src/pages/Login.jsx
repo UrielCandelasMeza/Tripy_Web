@@ -83,6 +83,7 @@ function LoginPage() {
 							hookFormFunc={register}
 							name='email'
 							placeholder='Correo Electrónico'
+							className='inputPassword'
 						/>
 						{errors.email && <p className='pErrors'>El email es requerido</p>}
 						<GeneralInput
