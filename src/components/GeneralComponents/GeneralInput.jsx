@@ -5,11 +5,12 @@ function GeneralInput({
 	name,
 	onChangeHandler,
 	className,
+	rules = {},
 }) {
 	return (
 		<input
 			type={dataType}
-			{...hookFormFunc(name, { required: true })}
+			{...hookFormFunc(name, { ...rules, required: true })}
 			placeholder={placeholder}
 			onChange={onChangeHandler}
 			className={className}

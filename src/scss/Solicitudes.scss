@@ -16,7 +16,7 @@
   .divContentRequests {
     margin-top: 50px;
     margin-left: 50px;
-    width: 65%;
+    width: 70%;
 
   }
 
@@ -29,13 +29,48 @@
 
   .divTitleRequests {
     display: flex;
+    align-items: center;
+  }
+  .divTitleRequests h1 {
+    margin-left: 1rem;
   }
 
   .divTitleRequests .titleIconRequests {
-    font-size: 90px;
+    font-size: 40px;
+    margin-right: 15px;
   }
 
   .requestCardsRequests {
     margin-top: 20px;
     vertical-align: top;
   }
+
+.emptyTripRequest{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.emptyTripRequest img{
+  width: 400px;
+  height: 400px;
+  margin-bottom: 2rem;
+}
+.emptyTripRequest p{
+  font-size: 30px;
+  color: #6B7888;
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.emptyTripRequest .reload_btn{
+  background-color: #176B87;
+  width: 270px;
+  height: 55px;
+  font-size: 20px;
+  margin-top: 1rem;
+}
+.divLoadingPage {
+  width: 100%;
+  height: 100%;
+}

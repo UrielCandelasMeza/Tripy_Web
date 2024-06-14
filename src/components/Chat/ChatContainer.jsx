@@ -32,6 +32,9 @@ function ChatContainer({ currentChat, socket }) {
 	}, [currentChat]);
 	const handleSendMsg = async (event) => {
 		event.preventDefault();
+		if (message.trim().length <= 0) {
+			return;
+		}
 		if (user) {
 			const data = {
 				id_user1: user.id,
@@ -95,10 +98,6 @@ function ChatContainer({ currentChat, socket }) {
 			</div>
 			<form onSubmit={handleSendMsg}>
 				<div className='input-messages'>
-					<div className='left-messages'>
-						<BsEmojiLaughing className='emojiIconChat' />
-						<IoAddOutline className='moreIconChat' />
-					</div>
 					<input
 						type='text'
 						className='new-message'

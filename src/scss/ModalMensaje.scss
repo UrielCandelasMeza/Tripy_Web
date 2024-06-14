@@ -1,0 +1,76 @@
+.toast {
+    position: fixed;
+    top: 50px;
+    right: 20px;
+    z-index: 1000;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    width: 300px;
+    animation: toast-show 0.5s forwards;
+
+    &.hide {
+      animation: toast-hide 0.5s forwards;
+    }
+  
+    @keyframes toast-show {
+      from {
+        transform: translateY(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+  
+    @keyframes toast-hide {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(100%);
+        opacity: 0;
+      }
+    }
+  }
+  
+  .toast-content {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+  }
+  
+  .toast-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  
+  .toast-header strong {
+    font-weight: bold;
+    font-size: 16px;
+  }
+  
+  .toast-close {
+    background-color: transparent;
+    border: none;
+    font-size: 30px;
+    text-align: right;
+    cursor: pointer;
+  }
+  
+  .toast-close:hover {
+    color: #176B87;
+  }
+  
+  .toast-body {
+    font-size: 14px;
+    font-weight: 600;
+    color: #000000;
+    text-align: left;
+    margin-bottom: 15px;
+  }

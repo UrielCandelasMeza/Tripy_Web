@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -6,10 +7,14 @@ import { useAuth } from "../context/AuthContext";
 import GeneralButton from "../components/GeneralComponents/GeneralButton";
 import GeneralInput from "../components/GeneralComponents/GeneralInput";
 import "../scss/Login.scss";
-import { useEffect } from "react";
+
+import Logo from "../assets/logo_tripy.svg";
+import LogoGoogle from "../assets/Logo_Google.svg";
 
 function LoginPage() {
 	const navigate = useNavigate();
+
+	const [loading, setLoading] = useState(false);
 
 	const {
 		register,
@@ -26,9 +31,13 @@ function LoginPage() {
 	} = useAuth();
 	const onSubmit = handleSubmit(async (data) => {
 		try {
+			setLoading(true);
 			await signin(data);
 			navigate("/main");
-		} catch (error) {}
+			setLoading(false);
+		} catch (error) {
+			setLoading(false);
+		}
 	});
 	useEffect(() => {
 		if (isAuthenticated) {
@@ -43,8 +52,12 @@ function LoginPage() {
 	}, [isOnProcessing]);
 	const googleAuth = async () => {
 		try {
+			setLoading(true);
 			await googleAuthFunc();
-		} catch (error) {}
+			setLoading(false);
+		} catch (error) {
+			setLoading(false);
+		}
 	};
 
 	return (
@@ -52,7 +65,7 @@ function LoginPage() {
 			<div className='divMensaje'>
 				<h1 style={{ color: "white" }}>¡Bienvenido a Tripy!</h1>
 				<Link to={"/"} style={{ textDecoration: "none" }}>
-					<img src='../../public/logo_tripy.svg' />
+					<img src={Logo} />
 				</Link>
 			</div>
 			<div className='divLogin'>
@@ -71,8 +84,9 @@ function LoginPage() {
 							name='email'
 							placeholder='Correo Electrónico'
 							className='inputPassword'
+							className='inputPassword'
 						/>
-						{errors.email && <p>El email es requerido</p>}
+						{errors.email && <p className='pErrors'>El email es requerido</p>}
 						<GeneralInput
 							dataType='password'
 							hookFormFunc={register}
@@ -80,17 +94,20 @@ function LoginPage() {
 							placeholder='Contraseña'
 							className='inputPassword'
 						/>
-						{errors.password && <p>La contraseña es requerida</p>}
+						{errors.password && (
+							<p className='pErrors'>La contraseña es requerida</p>
+						)}
 
 						<GeneralButton
 							type='submit'
 							text='Continuar'
-							className='login_btn'
+							className={loading ? "btnLoginLoading" : "btnLogin"}
+							disabled={loading}
 						/>
 					</form>
 					<div className='divGoogle'>
 						<button className='google_btn' onClick={googleAuth}>
-							<img src='../../public/Logo_Google.svg' />
+							<img src={LogoGoogle} alt='Google Logo' />
 							Iniciar sesión con Google
 						</button>
 					</div>

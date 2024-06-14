@@ -4,71 +4,95 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import GeneralInput from "../components/GeneralComponents/GeneralInput";
 import GeneralButton from "../components/GeneralComponents/GeneralButton";
+import LoadingPage from "../components/Loading/LoadingPage";
 import "../scss/VerifyOTP.scss";
+
+import OTPImage from "../assets/OTP_img.svg";
+import VectorImage from "../assets/Vector.png";
+
 function VerifyOTP() {
 	const navigate = useNavigate();
-	const { verifyOTPFunc, resendOTPFunc, isAuthenticated, provUser } = useAuth();
+	const {
+		verifyOTPFunc,
+		resendOTPFunc,
+		isAuthenticated,
+		provUser,
+		loading2,
+		allowRedirect,
+		setLoading2,
+	} = useAuth();
 
 	const { register, handleSubmit } = useForm();
 
 	const onSubmit = handleSubmit(async (data) => {
 		try {
 			await verifyOTPFunc(data);
-			navigate("/verifyID");
+			setLoading2(false);
 		} catch (error) {}
 	});
+
 	useEffect(() => {
 		if (isAuthenticated) {
 			navigate("/main");
 		}
 	}, [isAuthenticated]);
+
+	useEffect(() => {
+		if (allowRedirect) {
+			navigate("/verifyID");
+		}
+	}, [allowRedirect]);
+
 	return (
 		<div className='containerOTP'>
-			<p className='title'>Verificar</p>
-			<img src='../../public/OTP_img.svg' alt='' srcSet='' />
-			<form onSubmit={onSubmit}>
-				<label>
-					<p className='text_intro'>
-						Introduce el código de verificación que te ha sido enviado a:
-					</p>
-					<p className='example'>ejemplo@gmail.com</p>
-					<p className='changeEmail'>
-						<Link
-							to={"/changeEmail"}
-							style={{ textDecoration: "none", color: "#8F959E" }}
-						>
-							Cambiar dirección de correo electónico
-						</Link>
-					</p>
-					<div className='input_container'>
-						<GeneralInput
-							className='input_OTP'
-							dataType={"number"}
-							placeholder='OTP'
-							name='otp'
-							hookFormFunc={register}
-						/>
-					</div>
-				</label>
-				<label>
-					<p className='resend'>
-						<a onClick={() => resendOTPFunc(provUser?.email)}>
-							¿No lo recibiste?
-							<br />
-							Enviar de nuevo código de verificación
-						</a>
-					</p>
-				</label>
-				<label className='btn_verify'>
-					<GeneralButton text={"Verificar"} type={"submit"} />
-				</label>
-			</form>
-			<img
-				className='bottom_img'
-				src='../../public/Vector.png'
-				alt=''
-				srcSet=''
-			/>
+			{loading2 ? (
+				<div className='divLoading'>
+					<LoadingPage />
+				</div>
+			) : (
+				<>
+					<p className='title'>Verificar</p>
+					<img src={OTPImage} alt='' />
+					<form onSubmit={onSubmit}>
+						<label>
+							<p className='text_intro'>
+								Introduce el código de verificación que te ha sido enviado a:
+							</p>
+							<p className='example'>{provUser?.email}</p>
+							<p className='changeEmail'>
+								<Link
+									to={"/changeEmail"}
+									style={{ textDecoration: "none", color: "#8F959E" }}
+								>
+									Cambiar dirección de correo electónico
+								</Link>
+							</p>
+							<div className='input_container'>
+								<GeneralInput
+									className='input_OTP'
+									dataType={"number"}
+									placeholder='OTP'
+									name='otp'
+									hookFormFunc={register}
+								/>
+							</div>
+						</label>
+						<label>
+							<p className='resend'>
+								<a onClick={() => resendOTPFunc(provUser?.email)}>
+									¿No lo recibiste?
+									<br />
+									Enviar de nuevo código de verificación
+								</a>
+							</p>
+						</label>
+						<label className='btn_verify'>
+							<GeneralButton text={"Verificar"} type={"submit"} />
+						</label>
+					</form>
+					<img className='bottom_img' src={VectorImage} alt='' />
+				</>
+			)}
 		</div>
 	);
 }

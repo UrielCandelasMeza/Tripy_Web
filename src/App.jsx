@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import Home from "./pages/Home";
+import TermsConditions from "./pages/TermsConditions";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Main from "./pages/Main";
@@ -36,6 +37,19 @@ import AdminRoute from "./auth/AdminRoutes";
 import GetRequest from "./pages/GetRequest";
 import RedirectRoute from "./auth/RedirectRoute";
 import AddLocations from "./pages/AddLocations";
+import SuccessPage from "./pages/SuccessPage";
+import NotFoundPage from "./pages/NotFoundPage";
+import VerTodosLosViajesLoc from "./pages/VerTodosLosViajesLoc";
+import AboutUs from "./pages/AboutUs";
+import Support from "./pages/Support";
+import SupportFormulary from "./pages/SupportFormulary";
+import GetTickets from "./pages/GetTickets";
+import UpdateTicket from "./pages/UpdateTicket";
+import ProgrammerRoute from "./auth/ProgrammerRoutes";
+import ProgrammerTickets from "./pages/ProgrammerTickets";
+import UpdateProgrammerTicket from "./pages/UpdateProgrammerTicket";
+import CreateUpdate from "./pages/CreateUpdate";
+import UpdateWall from "./pages/UpdateWall";
 
 function App() {
 	return (
@@ -45,12 +59,19 @@ function App() {
 					<UserProvider>
 						<BrowserRouter>
 							<Routes>
+								<Route path='*' element={<NotFoundPage />} />
 								<Route path='/' element={<Home />} />
+								<Route path='/terms' element={<TermsConditions />} />
 								<Route path='/register' element={<Register />} />
 								<Route path='/login' element={<Login />} />
 								<Route path='/verifyID' element={<VerifyID />} />
+								<Route path='/success' element={<SuccessPage />} />
 								<Route path='/redirectRoute' element={<RedirectRoute />} />
-								<Route path='/addlocations' element={<AddLocations />} />
+								<Route path='/aboutUs' element={<AboutUs />} />
+								<Route path='/support' element={<Support />} />
+								<Route path='/supportForm' element={<SupportFormulary />} />
+								<Route path='/updates' element={<UpdateWall />} />
+
 								<Route element={<OTPRoute />}>
 									<Route path='/verify' element={<VerifyOTP />} />
 									<Route path='/changeEmail' element={<ChangeEmail />} />
@@ -70,6 +91,10 @@ function App() {
 									<Route path='/gastos' element={<Gastos />} />
 									<Route path='/reseñaUsuario' element={<ReseñaUsuario />} />
 									<Route path='/solicitudes' element={<Solicitudes />} />
+									<Route
+										path='/verTodosLosViajesLoc'
+										element={<VerTodosLosViajesLoc />}
+									/>
 									<Route
 										path='/viajescompartidos'
 										element={<Viajescompartidos />}
@@ -91,12 +116,28 @@ function App() {
 										path='/verTodosMisViajes'
 										element={<VerTodosMisViajes />}
 									/>
+
 									<Route element={<AdminRoute />}>
+										<Route path='/addlocations' element={<AddLocations />} />
 										<Route
 											path='/getAccountRequests'
 											element={<GetAccountRequests />}
 										/>
 										<Route path='/seeRequest' element={<GetRequest />} />
+										<Route path='/getTickets' element={<GetTickets />} />
+										<Route path='/updateTicket' element={<UpdateTicket />} />
+										<Route path='/createUpdate' element={<CreateUpdate />} />
+									</Route>
+
+									<Route element={<ProgrammerRoute />}>
+										<Route
+											path='/getProgTickets'
+											element={<ProgrammerTickets />}
+										/>
+										<Route
+											path='/updateProgTicket'
+											element={<UpdateProgrammerTicket />}
+										/>
 									</Route>
 								</Route>
 							</Routes>

@@ -10,7 +10,7 @@ function OTPRoute() {
 	}
 
 	if (!loading && !isOnProcessing) {
-		return <Navigate to={"/main"} replace />;
+		return <Navigate to={"/login"} replace />;
 	}
 
 	return <Outlet />;

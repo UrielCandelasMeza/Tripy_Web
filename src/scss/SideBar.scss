@@ -1,7 +1,7 @@
 .sideBar {
-  background-color: rgb(81, 109, 129);
-  width: 260px;
-  height: 100vh;
+  background-color: rgb(7, 27, 46);
+  width: 35vh;
+  height: 100%;
   color: white;
 }
 
@@ -10,21 +10,23 @@
 }
 
 .divUserSideBar .halfDivSideBar {
-  text-align: center;
-  width: 45%;
+  width:100%;
   box-sizing: border-box;
-  display: inline-block;
+  display: inline-flex;
   margin-top: 50px;
 }
 
 .divUserSideBar .profilePictureSideBar{
     border-radius: 999px;
     background-color: gray;
+    width: 90px;
+    height: 90px;
+    margin-left: 20px;
 }
-
 .link {
   text-decoration: none;
   color: white;
+  margin: auto 0 auto 20px;
 }
 #logOut {
   text-decoration: none;
@@ -32,15 +34,15 @@
 }
 
 .divOptionsSideBar {
-  margin: 25vh auto 15vh 20px;
+  margin: 18vh auto 15vh 20px;
 }
 
 .divOptionsSideBarAdmin {
-  margin: 25vh auto 10vh 20px;
+  margin: auto auto 3vh 20px;
 }
 
 .divOneOptionsSideBar {
-  margin-bottom: 40px;
+  margin-bottom: 8%;
 }
 
 .divLogOutSideBar {
@@ -49,9 +51,4 @@
 
 .iconSideBar {
     margin-right: 10px;
-}
-@media  (max-width: 1500px) {
-  .sideBar {
-    height:130vh;
-  }
 }

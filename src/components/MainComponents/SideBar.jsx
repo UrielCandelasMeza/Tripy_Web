@@ -12,16 +12,18 @@ import { CiSquareQuestion } from "react-icons/ci";
 import { useAuth } from "../../context/AuthContext";
 import "../../scss/SideBar.scss";
 
-function SideBar({ src, alt }) {
-	const { user, logoutFunc, isAdmin } = useAuth();
+function SideBar() {
+	const { user, logoutFunc, isAdmin, isProgrammer } = useAuth();
 	return (
 		<>
 			<div className='sideBar'>
 				<div className='divUserSideBar'>
 					<div className='halfDivSideBar'>
-						<img src={src} alt={alt} className='profilePictureSideBar'></img>
-					</div>
-					<div className='halfDivSideBar'>
+						<img
+							src={user?.profileImg}
+							alt='Perfil'
+							className='profilePictureSideBar'
+						></img>
 						<Link to='/perfil' className='link'>
 							<h2>{user.userName}</h2>
 						</Link>
@@ -71,7 +73,7 @@ function SideBar({ src, alt }) {
 						<Link to='/añadirGasto' className='link'>
 							<p>
 								<IoCashOutline className='iconSideBar' />
-								Añadir Gasto
+								Añadir gasto
 							</p>
 						</Link>
 					</div>
@@ -85,9 +87,21 @@ function SideBar({ src, alt }) {
 						</Link>
 					</div>
 
-					{isAdmin && (
+					{isProgrammer && (
 						<>
 							<div className='divOneOptionsSideBar'>
+								<Link to='/getProgTickets' className='link'>
+									<p>
+										<CiSquareQuestion className='iconSideBar' />
+										VerTickets
+									</p>
+								</Link>
+							</div>
+						</>
+					)}
+					{isAdmin && (
+						<>
+							<div className='divOptionsSideBarAdmin'>
 								<Link to='/getAccountRequests' className='link'>
 									<p>
 										<CiSquareQuestion className='iconSideBar' />
@@ -95,11 +109,27 @@ function SideBar({ src, alt }) {
 									</p>
 								</Link>
 							</div>
-							<div className='divOneOptionsSideBar'>
+							<div className='divOptionsSideBarAdmin'>
 								<Link to='/addlocations' className='link'>
 									<p>
 										<CiSquareQuestion className='iconSideBar' />
-										Registrar Locaciones
+										Registrar locaciones
+									</p>
+								</Link>
+							</div>
+							<div className='divOptionsSideBarAdmin'>
+								<Link to='/getTickets' className='link'>
+									<p>
+										<CiSquareQuestion className='iconSideBar' />
+										VerTickets
+									</p>
+								</Link>
+							</div>
+							<div className='divOptionsSideBarAdmin'>
+								<Link to='/createUpdate' className='link'>
+									<p>
+										<CiSquareQuestion className='iconSideBar' />
+										Añadir Actualizaciones
 									</p>
 								</Link>
 							</div>

@@ -1,6 +1,7 @@
-function GeneralButton({ text, type, className, onClickHandler }) {
+
+function GeneralButton({ text, type, className, onClickHandler, disabled=false }) {
 	return (
-		<button type={type} onClick={onClickHandler} className={className}>
+		<button disabled={disabled} type={type} onClick={onClickHandler} className={className} >
 			{text}
 		</button>
 	);

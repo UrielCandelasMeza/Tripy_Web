@@ -1,26 +1,28 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-
-import "../scss/Chat.scss";
-
 import { IoSearch, IoFilter, IoHomeOutline } from "react-icons/io5";
 import { io } from "socket.io-client";
+import { useUser } from "../context/UsersContext";
+import { useAuth } from "../context/AuthContext";
 import Contacts from "../components/Chat/Contacts";
 import ChatContainer from "../components/Chat/ChatContainer";
 import MainPage from "../components/Chat/MainPage";
-import { useUser } from "../context/UsersContext";
-import { useAuth } from "../context/AuthContext";
+import LoadingPage from "../components/Loading/LittleLoading";
+
+import "../scss/Chat.scss";
 
 function Chat() {
 	const socket = useRef();
 	const { user } = useAuth();
-	const { getUserContacts, contacts } = useUser();
+	const { getUserContacts, contacts, loading } = useUser();
 	const [currentChat, setCurrentChat] = useState(undefined);
-	const host = "http://localhost:3000";
+	const host = import.meta.env.VITE_SOCKET_SERVER;
 
 	useEffect(() => {
 		if (user) {
-			socket.current = io(host);
+			socket.current = io(host, {
+				withCredentials: true,
+			});
 			socket.current.emit("add-user", user.id);
 		}
 	}, [user]);
@@ -56,13 +58,17 @@ function Chat() {
 								<input
 									type='text'
 									className='search-contact-input'
-									placeholder='Search or start a new chat'
+									placeholder='Buscar'
 								/>
 							</div>
 							<IoFilter className='filter-Icon' />
 						</div>
 					</div>
-					<Contacts contacts={contacts} changeChat={handleChatChange} />
+					{loading ? (
+						<LoadingPage />
+					) : (
+						<Contacts contacts={contacts} changeChat={handleChatChange} />
+					)}
 				</div>
 				{currentChat === undefined ? (
 					<MainPage />

@@ -14,6 +14,7 @@ import {
 	getTravelsI,
 	registerNewTravel,
 	getExpenses,
+	buscador,
 } from "../api/travels.js";
 
 export const TravelContext = createContext();
@@ -33,9 +34,9 @@ const TravelProvider = ({ children }) => {
 	const [travelsInactive, setTravelsInactive] = useState([]);
 	const [travelsActive, setTravelsActive] = useState([]);
 	const [requests, setRequests] = useState([]);
-
-	// const socket = io("http://localhost:3000");
-
+	const [loading, setLoading] = useState(false);
+	const [message, setMessage] = useState("");
+	const [busqueda, setBusqueda] = useState([]);
 	const getSomeTravel = async (id) => {
 		try {
 			const res = await getTravel(id);
@@ -63,19 +64,23 @@ const TravelProvider = ({ children }) => {
 	};
 
 	const getTravelsActive = async (id) => {
+		setLoading(true);
 		try {
 			const res = await getTravelsA(id);
 			setTravelsActive(res.data);
+			setLoading(false);
 			return res.data;
 		} catch (error) {
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
+			setLoading(false);
 		}
 	};
 
 	const registerNewTravelFunc = async (travel) => {
+		setLoading(true);
 		try {
 			const newTravel = {
 				id_user1: travel.id_user1,
@@ -87,9 +92,13 @@ const TravelProvider = ({ children }) => {
 				extra: travel.extra,
 				companions: travel.companions,
 			};
-			await registerNewTravel(newTravel);
+			const res = await registerNewTravel(newTravel);
+			setLoading(false);
+			setMessage(res?.data);
+			return res;
 		} catch (error) {
-			console.log(error);
+			// console.log(error);
+			setLoading(false);
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
@@ -98,46 +107,66 @@ const TravelProvider = ({ children }) => {
 	};
 
 	const addRequest = async (data) => {
+		setLoading(true);
 		try {
 			const res = await addTravelRequest(data);
+			setMessage(res.data);
+			setLoading(false);
 			return res.data;
 		} catch (error) {
-			setErrors([error.response.data]);
-		}
-	};
-
-	const addTravelSecondUser = async (data) => {
-		try {
-			await addSecondUser(data);
-		} catch (error) {
-			setErrors([error.response.data]);
-		}
-	};
-
-	const deleteRequest = async (id) => {
-		try {
-			await declineRequest(id);
-		} catch (error) {
-			setErrors([error.response.data]);
-		}
-	};
-
-	const getUserRequest = async (id) => {
-		try {
-			const res = await getRequest(id);
-			setRequests(res.data);
-			return res.data;
-		} catch (error) {
+			setLoading(false);
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
 		}
 	};
-	const deleteSomeTravel = async (id) => {
+
+	const addTravelSecondUser = async (data) => {
 		try {
-			await deleteTravel(id);
+			const res = await addSecondUser(data);
+			getUserRequest(data.id_user1);
+			setMessage(res.data);
 		} catch (error) {
+			setErrors([error.response.data]);
+		}
+	};
+
+	const deleteRequest = async (data) => {
+		try {
+			const res = await declineRequest({ id_request: data.id_request });
+			getUserRequest(data.id_user);
+			setMessage(res.data);
+		} catch (error) {
+			setErrors([error.response.data]);
+		}
+	};
+
+	const getUserRequest = async (id) => {
+		setLoading(true);
+		try {
+			const res = await getRequest(id);
+			setRequests(res.data);
+			setLoading(false);
+			return res.data;
+		} catch (error) {
+			if (Array.isArray(error.response.data)) {
+				return setErrors(error.response.data);
+			}
+			setErrors([error.response.data.message]);
+			setLoading(false);
+		}
+	};
+	const deleteSomeTravel = async (obj) => {
+		setLoading(true);
+		try {
+			const res = await deleteTravel(obj.id_travel);
+			setMessage(res.data);
+			setLoading(false);
+			getTravelsActive(obj.id_user);
+			return res;
+		} catch (error) {
+			setLoading(false);
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
@@ -157,9 +186,13 @@ const TravelProvider = ({ children }) => {
 	};
 
 	const registerExpense = async (data) => {
+		setLoading(true);
 		try {
-			await addNewExpense(data);
+			const res = await addNewExpense(data);
+			setMessage(res.data);
+			setLoading(false);
 		} catch (error) {
+			setLoading(false);
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
@@ -179,6 +212,18 @@ const TravelProvider = ({ children }) => {
 		}
 	};
 
+	const buscarPalabra = async (word) => {
+		try {
+			const res = await buscador(word);
+			setBusqueda(res.data);
+		} catch (error) {
+			if (Array.isArray(error.response.data)) {
+				return setErrors(error.response.data);
+			}
+			setErrors([error.response.data.message]);
+		}
+	};
+
 	useEffect(() => {
 		if (errors.length > 0) {
 			const timmer = setTimeout(() => {
@@ -188,20 +233,10 @@ const TravelProvider = ({ children }) => {
 		}
 	}, [errors]);
 
-	/* useEffect(() => {
-    socket.on('send_request', (data) => {
-      setDatosDesdeBD(data)
-    })
-    return () => {
-      socket.disconnect()
-    }
-  }, [socket]) */
-
 	return (
 		<TravelContext.Provider
 			value={{
 				registerNewTravelFunc,
-				// editSomeTravel,
 				getSomeTravel,
 				deleteSomeTravel,
 				getTravelsInactive,
@@ -213,13 +248,18 @@ const TravelProvider = ({ children }) => {
 				setRequests,
 				registerExpense,
 				getExpensesFunc,
+				registerComent,
+				setMessage,
+				buscarPalabra,
 				requests,
 				travelsActive,
 				travelsInactive,
 				expenses,
 				errors,
 				travel,
-				registerComent,
+				loading,
+				message,
+				busqueda,
 			}}
 		>
 			{children}

@@ -1,14 +1,15 @@
 import { useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useUser } from "../context/UsersContext";
-import GeneralZoomedImage from "../components/GeneralComponents/GeneralZoomedImage";
 import { useForm } from "react-hook-form";
-import "../scss/GetRequest.scss";
+import GeneralZoomedImage from "../components/GeneralComponents/GeneralZoomedImage";
 import SideBar from "../components/MainComponents/SideBar";
+import "../scss/GetRequest.scss";
 
 function GetRequest() {
 	const [show, setShow] = useState(false);
 	const location = useLocation();
+	const navigate = useNavigate();
 	const { acceptAccountReq, declineAccountReq } = useUser();
 	const { register, handleSubmit } = useForm();
 
@@ -20,17 +21,18 @@ function GetRequest() {
 			id: element?.id,
 		};
 		declineAccountReq(dataToSend, element?.id);
+		navigate("/getAccountRequests");
 	});
 
 	return (
 		<div className='generalContainer'>
-			<div className='sideBarGastos'>{ <SideBar />}</div>
+			<div className='sideBarGastos'>{<SideBar />}</div>
 			<div className='requestContainer'>
 				<h1 className='title-request'>Usuario a aceptar: </h1>
-				<p>{element?.name}</p>
-				<p>{element?.lastName}</p>
-				<p>{element?.secondLastName}</p>
-				<p>{element?.email}</p>
+				<p>Nombre: {element?.name}</p>
+				<p>Apellido Paterno: {element?.lastName}</p>
+				<p>Apellido Materno: {element?.secondLastName}</p>
+				<p>Correo Electronico: {element?.email}</p>
 				<div className='gallery'>
 					<GeneralZoomedImage
 						src={element?.imageUser}
@@ -52,7 +54,10 @@ function GetRequest() {
 					<label>
 						<button
 							className='btn-accept'
-							onClick={() => acceptAccountReq(element?.id)}
+							onClick={() => {
+								acceptAccountReq(element?.id);
+								navigate("/getAccountRequests");
+							}}
 						>
 							Aceptar Solicitud
 						</button>
