@@ -17,22 +17,15 @@ function Main() {
 	};
 
 	useEffect(() => {
-		buscarPalabra(search);
-	}, [search]);
-
-	const handleSubmit = (e) => {
-		getLocationsPerName(search);
-	};
-
-	useEffect(() => {
-		handleSubmit(search);
+		if (search.trim() !== "") {
+			buscarPalabra({ params: search });
+			getLocationsPerName(search);
+		}
 	}, [search]);
 
 	useEffect(() => {
 		getLocations();
 	}, []);
-
-	console.log(busqueda);
 
 	return (
 		<>
@@ -58,10 +51,27 @@ function Main() {
 							</div>
 						</div>
 						<div className='generalContentMain'>
-							<p className='pContentMain'>Escoge un destino</p>
-							<div className='divConsultTravelCards'>
-								<ConsultLocations searchParam={search} />
-							</div>
+							{search != "" && busqueda != null ? (
+								<>
+									{busqueda?.users?.map((user, i) => (
+										<ul key={i}>
+											<li>{user.userName}</li>
+										</ul>
+									))}
+									{busqueda?.locations?.map((location, i) => (
+										<ul key={i}>
+											<li>{location.location_name}</li>
+										</ul>
+									))}
+								</>
+							) : (
+								<>
+									<p className='pContentMain'>Escoge un destino</p>
+									<div className='divConsultTravelCards'>
+										<ConsultLocations searchParam={search} />
+									</div>
+								</>
+							)}
 						</div>
 					</div>
 				)}
