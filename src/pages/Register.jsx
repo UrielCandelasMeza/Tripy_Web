@@ -51,6 +51,9 @@ function RegisterPage() {
 	const onSubmit = handleSubmit(async (values) => {
 		signup(values);
 	});
+
+	const noSpecialCharsPattern = /^[a-zA-Z0-9]+$/;
+
 	return (
 		<div>
 			<div className='container'>
@@ -76,7 +79,7 @@ function RegisterPage() {
 									<div className='divForm'>
 										<div className='input-group'>
 											<div className='half-width2Nom'>
-												<p>Nombres(s)</p>
+												<p>Nombre</p>
 											</div>
 											<div className='half-width2'>
 												<GeneralInput
@@ -84,7 +87,17 @@ function RegisterPage() {
 													hookFormFunc={register}
 													name='name'
 													className='inputName'
+													rules={{
+														required: "El nombre es requerido",
+														pattern: {
+															value: noSpecialCharsPattern,
+															message: "No se permiten caracteres especiales",
+														},
+													}}
 												/>
+												{errors.name && (
+													<p className='pErrors'>{errors.name.message}</p>
+												)}
 											</div>
 										</div>
 
@@ -96,7 +109,17 @@ function RegisterPage() {
 													hookFormFunc={register}
 													name='lastName'
 													className='inputApp'
+													rules={{
+														required: "El apellido paterno es requerido",
+														pattern: {
+															value: noSpecialCharsPattern,
+															message: "No se permiten caracteres especiales",
+														},
+													}}
 												/>
+												{errors.lastName && (
+													<p className='pErrors'>{errors.lastName.message}</p>
+												)}
 											</div>
 											<div className='half-width' id='half-widthApp'>
 												<p>Apellido Materno</p>
@@ -105,12 +128,26 @@ function RegisterPage() {
 													hookFormFunc={register}
 													name='secondLastName'
 													className='inputApm'
+													rules={{
+														required: "El apellido materno es requerido",
+														pattern: {
+															value: noSpecialCharsPattern,
+															message: "No se permiten caracteres especiales",
+														},
+													}}
 												/>
+												{errors.secondLastName && (
+													<p className='pErrors'>
+														{errors.secondLastName.message}
+													</p>
+												)}
 											</div>
 										</div>
 
 										<div
-											className={errors.name ? "input-group2" : "input-group"}
+											className={
+												errors.userName ? "input-group2" : "input-group"
+											}
 										>
 											<div className='half-width2Nom'>
 												<p>Nombre de usuario</p>
@@ -121,15 +158,21 @@ function RegisterPage() {
 													hookFormFunc={register}
 													name='userName'
 													className='inputUsuario'
+													rules={{
+														required: "El nombre de usuario es requerido",
+														pattern: {
+															value: noSpecialCharsPattern,
+															message: "No se permiten caracteres especiales",
+														},
+													}}
 												/>
-
-												{errors.name && (
-													<p className='pErrors'>
-														El nombre de usuario es requerido
-													</p>
+												{errors.userName && (
+													<p className='pErrors'>{errors.userName.message}</p>
 												)}
 											</div>
+										</div>
 
+										<div className='input-group'>
 											<div className='half-width2Nom'>
 												<p>Correo Electrónico</p>
 											</div>
@@ -139,13 +182,15 @@ function RegisterPage() {
 													hookFormFunc={register}
 													name='email'
 													className='inputEmail'
+													rules={{ required: "El email es requerido" }}
 												/>
-
 												{errors.email && (
-													<p className='pErrors'>El email es requerido</p>
+													<p className='pErrors'>{errors.email.message}</p>
 												)}
 											</div>
+										</div>
 
+										<div className='input-group'>
 											<div className='half-width2Nom'>
 												<p>Contraseña</p>
 											</div>
@@ -155,13 +200,22 @@ function RegisterPage() {
 													hookFormFunc={register}
 													name='password'
 													className='inputPassword'
+													rules={{
+														required: "La contraseña es requerida",
+														minLength: {
+															value: 8,
+															message:
+																"La contraseña debe tener al menos 8 caracteres",
+														},
+													}}
 												/>
-
 												{errors.password && (
-													<p className='pErrors'>La contraseña es requerida</p>
+													<p className='pErrors'>{errors.password.message}</p>
 												)}
 											</div>
+										</div>
 
+										<div className='input-group'>
 											<div className='half-width2Nom'>
 												<p>Verificar contraseña</p>
 											</div>
@@ -171,15 +225,24 @@ function RegisterPage() {
 													hookFormFunc={register}
 													name='confirmPassword'
 													className='inputPassword'
+													rules={{
+														required:
+															"La confirmación de la contraseña es requerida",
+														minLength: {
+															value: 8,
+															message:
+																"La confirmación de la contraseña debe tener al menos 8 caracteres",
+														},
+													}}
 												/>
 											</div>
-
 											{errors.confirmPassword && (
 												<p className='pErrors'>
-													La confirmacion de la contraseña es requerida
+													{errors.confirmPassword.message}
 												</p>
 											)}
 										</div>
+
 										<div className='btn_container'>
 											<GeneralButton
 												text='Registrarse'

@@ -4,15 +4,21 @@ import ConsultLocations from "../components/MainComponents/ConsultLocations";
 import LoadingPage from "../components/Loading/LoadingPage";
 import SideBar from "../components/MainComponents/SideBar";
 import { useLocations } from "../context/LocationsContext";
+import { useTravels } from "../context/TravelsContext";
 import "../scss/Main.scss";
 
 function Main() {
 	const [search, setSearch] = useState("");
 	const { getLocationsPerName, loading, getLocations } = useLocations();
+	const { busqueda, buscarPalabra } = useTravels();
 
 	const handleInputChange = (event) => {
 		setSearch(event.target.value);
 	};
+
+	useEffect(() => {
+		buscarPalabra(search);
+	}, [search]);
 
 	const handleSubmit = (e) => {
 		getLocationsPerName(search);
@@ -25,6 +31,8 @@ function Main() {
 	useEffect(() => {
 		getLocations();
 	}, []);
+
+	console.log(busqueda);
 
 	return (
 		<>

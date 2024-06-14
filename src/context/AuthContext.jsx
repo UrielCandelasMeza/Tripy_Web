@@ -56,11 +56,11 @@ export const AuthProvider = ({ children }) => {
 			setProvUser(res.data);
 			setLoading2(false);
 		} catch (error) {
+			setLoading2(false);
 			if (Array.isArray(error.response.data)) {
 				return setErrors(error.response.data);
 			}
 			setErrors([error.response.data.message]);
-			setLoading2(false);
 		}
 	};
 	const signin = async (user) => {

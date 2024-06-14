@@ -14,6 +14,7 @@ import {
 	getTravelsI,
 	registerNewTravel,
 	getExpenses,
+	buscador,
 } from "../api/travels.js";
 
 export const TravelContext = createContext();
@@ -35,6 +36,7 @@ const TravelProvider = ({ children }) => {
 	const [requests, setRequests] = useState([]);
 	const [loading, setLoading] = useState(false);
 	const [message, setMessage] = useState("");
+	const [busqueda, setBusqueda] = useState([]);
 	const getSomeTravel = async (id) => {
 		try {
 			const res = await getTravel(id);
@@ -210,6 +212,18 @@ const TravelProvider = ({ children }) => {
 		}
 	};
 
+	const buscarPalabra = async (word) => {
+		try {
+			const res = await buscador(word);
+			setBusqueda(res.data);
+		} catch (error) {
+			if (Array.isArray(error.response.data)) {
+				return setErrors(error.response.data);
+			}
+			setErrors([error.response.data.message]);
+		}
+	};
+
 	useEffect(() => {
 		if (errors.length > 0) {
 			const timmer = setTimeout(() => {
@@ -236,6 +250,7 @@ const TravelProvider = ({ children }) => {
 				getExpensesFunc,
 				registerComent,
 				setMessage,
+				buscarPalabra,
 				requests,
 				travelsActive,
 				travelsInactive,
@@ -244,6 +259,7 @@ const TravelProvider = ({ children }) => {
 				travel,
 				loading,
 				message,
+				busqueda,
 			}}
 		>
 			{children}
